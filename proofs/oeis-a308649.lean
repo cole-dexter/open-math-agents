@@ -153,3 +153,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a308649.main := by
   exact (hinf.image hinj.injOn).mono (by rintro _ ⟨m, hm, rfl⟩; exact hmem m hm)
 
 -- The statement statements/oeis-a308649.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
+
+-- Re-checked against the proof now on main (tools/prooflen.py: shorter, 4211 against 4438).
