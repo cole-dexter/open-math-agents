@@ -229,3 +229,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a338615.main := by
       Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
   · rw [e1, e2, e3, show (P k + 2) * (P k + 6 * n) = (P k + 6 * n + 2) * P k + 12 * n by ring,
       Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
+
+-- The statement statements/oeis-a338615.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
