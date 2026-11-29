@@ -9,15 +9,6 @@
 "slice": 0
 },
 {
-"id": "oeis-a002003",
-"title": "A002003: a(n) = 2 Sum_(k=0..n-1) binomial(n-1, k)binomial(n+k, k).",
-"excerpt": "From Peter Bala, Mar 02 2020: For fixed m = 1,2,3,..., we conjecture that the sequence b(n):= a(mn) satisfies a recurrence of the form P(2m,n)b(n+1) + P(2m,-n)b(n-1) = Q(2m,n)b(n), where the polynomia",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
-},
-{
 "id": "oeis-a005685",
 "title": "A005685: Number of Twopins positions.",
 "excerpt": "G.f.: (-x\u2074(x\u2077+x\u2076+x\u2075+2x\u2074-x\u00b3+x\u00b2-1))/((x\u2074+x\u00b2-1)(x\u00b2-x+1)(x\u00b2+x-1)). - Conjectured by Simon Plouffe in his 1992 dissertation.",
@@ -79,15 +70,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 1
-},
-{
-"id": "oeis-a007549",
-"title": "A007549: Number of increasing rooted connected graphs where every block is a complete graph.",
-"excerpt": "Conjecture: a(n) = Sumi=0..2^(n-2) - 1 b(i) for n > 1 with a(1) = 1 where b(n) = (L(n) + 2)b(f(n)) + Sumk=0..L(n) - 1 (1 - R(n,k))b(f(n) + 2\u1d4f(1 - R(n,k))) for n > 0 with b(0) = 1, L(n) = A000523(n), f",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
 },
 {
 "id": "oeis-a007780",
@@ -234,15 +216,6 @@
 "slice": 4
 },
 {
-"id": "oeis-a065713",
-"title": "A065713: Sum of digits of 4\u207f.",
-"excerpt": "a(n) = A001370(2n). Results given there imply a(n) > log4(n) + 1/2, n > 0, but we can conjecture & expect a(n) ~ 9log10(2)n.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
 "id": "oeis-a066674",
 "title": "A066674: Least number m such that phi(m) = A000010(m) is divisible by the n-th prime.",
 "excerpt": "Comments on the relationship between A035095, A066674, A125878, added by N. J. A. Sloane, Jan 07 2013: Let a(n) = A066674(n), b(n) = A035095(n), c(n) = A125878(n). It is immediate from the definitions",
@@ -297,15 +270,6 @@
 "slice": 4
 },
 {
-"id": "oeis-a073165",
-"title": "A073165: Triangle T(n,k) read by rows: related to David G. Cantor's sigma function.",
-"excerpt": "Row n of T(n+k,k) has g.f. (floor(n/2)+1)F(floor(n/2))(1,3/2,5/2,...,(2floor(n/2)+1)/2;n,n-1,...,n-floor(n/2)+1;2\u207fx) (conjecture). [Paul Barry, Jan 23 2009]",
-"difficulty": 37,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
 "id": "oeis-a080799",
 "title": "A080799: Number of divide by 2 and add 1 operations required to reach...,7,8,4,2,1 when started at n.",
 "excerpt": "A 3x+1 - type sequence cannot contain..., 7, 8, 4, 2, 1 because 7 is odd and the recurrence will always yield 22 as the number that follows 7. So the x+1 conjecture has a property the 3x+1 conjecture ",
@@ -333,15 +297,6 @@
 "slice": 1
 },
 {
-"id": "oeis-a085260",
-"title": "A085260: Ratio-determined insertion sequence I(0.0833344) (see the link below).",
-"excerpt": "It appears that the b-file, formulas and programs are based on the conjectured, so far apparently unproved recurrence relation.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
-},
-{
 "id": "oeis-a088519",
 "title": "A088519: 2-Golomb's sequence G(n,2): earliest positive increasing sequence starting with (1,2) and satisfying \"length of n-th run = n-th pa",
 "excerpt": "conjecture: a(n) = (2+sqrt(2))^(1/(2+sqrt(2)))n^(sqrt(2)-1) + O(1).",
@@ -349,15 +304,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 3
-},
-{
-"id": "oeis-a088910",
-"title": "A088910: Conjectured minimal required number k of terms in a representation n = Sumi=1..k ei(pi)\u00b2 by distinct primes pi, where e\u1d62 is 1",
-"excerpt": "It is conjectured that all sequence terms are <= 5. The terms with a(n)=5 were provided by W. Edwin Clark.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
 },
 {
 "id": "oeis-a091137",
@@ -369,15 +315,6 @@
 "slice": 5
 },
 {
-"id": "oeis-a094777",
-"title": "A094777: Number of legal positions in Go played on an n X n grid (each group must have at least one liberty).",
-"excerpt": "Tromp & Farneb\u00e4ck prove that a(n) = (1 + o(1)) L^(n\u00b2), and conjecture that a(n) ~ A B^(2n) L^(n\u00b2) (1 + O(np\u207f)) for some constants A, B, L, and p < 1.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
 "id": "oeis-a094846",
 "title": "A094846: Records in A001987.",
 "excerpt": "Conjecture: Let h(D) be the class number of the quadratic field with discriminant D, then h(A094845(n)): n >= 4 is strictly increasing. If this is true, then a(n) = h(A094845(n+3)).",
@@ -385,15 +322,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 0
-},
-{
-"id": "oeis-a098151",
-"title": "A098151: Number of partitions of 2n with no part divisible by 3 and all odd parts occurring with even multiplicities.",
-"excerpt": "Let A(q) denote the g.f. of this sequence. Let m be a nonzero integer. The simple continued fraction expansions of the real numbers A(1/(2m)) and A(1/(2m+1)) may be predictable. For a given positive i",
-"difficulty": 37,
-"open_prs": [],
-"structured": true,
-"slice": 1
 },
 {
 "id": "oeis-a098926",
@@ -432,15 +360,6 @@
 "slice": 5
 },
 {
-"id": "oeis-a107267",
-"title": "A107267: A square array of Motzkin related transforms, read by antidiagonals.",
-"excerpt": "Rows are transforms of k\u207f, k>=0, under the matrix A107131. As a number triangle, with T(n,k)=if(k<=n,sumj=0..n-k, (1/(j+1))C(j+1,n-k-j+1)C(n-k,j)k^j,0), row sums are A107268 and diagonal sums are A107",
-"difficulty": 37,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
 "id": "oeis-a108628",
 "title": "A108628: n-th term of the crystal ball sequence for A\u2099\u208a\u2081 lattice for n >= 0.",
 "excerpt": "From Peter Bala, Mar 24 2022: a(n) = Sumk = 0..n binomial(n,k)binomial(n+1,k)binomial(n+k+1,k). Using binomial(-n,k) = (-1)\u1d4fbinomial(n+k-1,k) for nonnegative k, we have a(-n) = Sumk binomial(-n,k)bino",
@@ -466,15 +385,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 2
-},
-{
-"id": "oeis-a120355",
-"title": "A120355: a(n) = mink>0: the n-th convergent to e equals m/k! for some m.",
-"excerpt": "Conjecture: for n>5, a(n) = A006530(A007677(n)).",
-"difficulty": 55,
-"open_prs": [],
-"structured": true,
-"slice": 3
 },
 {
 "id": "oeis-a121065",
@@ -511,24 +421,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 0
-},
-{
-"id": "oeis-a123348",
-"title": "A123348: Kekul\u00e9 numbers for certain benzenoids (see the Cyvin-Gutman book for details).",
-"excerpt": "Conjectured g.f.: 1/(1 - Q(0)) - 1, where Q(k)= 1 - 1/(4\u1d4f - 2x16\u1d4f/(2x4\u1d4f - 1/(1 + 1/(24\u1d4f - 8x16\u1d4f/(4x4\u1d4f + 1/Q(k+1)))))); (continued fraction).",
-"difficulty": 37,
-"open_prs": [],
-"structured": true,
-"slice": 1
-},
-{
-"id": "oeis-a125054",
-"title": "A125054: Central terms of triangle A125053.",
-"excerpt": "Conjectured g.f.: 1/(1 - x) (1 + 2x/(1 - 9x/(1 - 8x/(1 - 25x/(1 - 24x/(1 - 49x/(1 - 48x/(1 - 81x/(1 - 80x/(1 -...)))))))))).",
-"difficulty": 37,
-"open_prs": [],
-"structured": true,
-"slice": 2
 },
 {
 "id": "oeis-a125696",
@@ -621,24 +513,6 @@
 "slice": 5
 },
 {
-"id": "oeis-a143697",
-"title": "A143697: Least square k\u00b2 such that n\u00b2-k\u00b2 = pq with p and q odd primes and p<q for n>= 4.",
-"excerpt": "Assuming a strong version of the Goldbach conjecture, every term exists and we have a(n)=A082467(n)\u00b2, p(n)=A078587(n) and q(n)=A078496(n). [T. D. Noe, Jan 22 2009]",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
-"id": "oeis-a143991",
-"title": "A143991: Numerators of numbers with g.f. exp(1-(1-x)^(1/2)).",
-"excerpt": "Conjecture: a(n) = numerator((e/Pi)Integral_(x=-oo..+oo) cos(x)/(1 + x\u00b2)\u207f dx) for n > 0. See A381845 for the numerators of this integral.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
 "id": "oeis-a144301",
 "title": "A144301: a(0) = a(1) = 1; thereafter a(n) = (2n-3)a(n-1) + a(n-2).",
 "excerpt": "G.f.: conjecture: 1 + x(1-x)/(1-3x+x\u00b2)Q(0), where Q(k) = 1 - 2(k+1)(2k+1)x\u00b2/(2(k+1)(2k+1)x\u00b2 - (1 - 3x + x\u00b2 - 4xk)(1 - 7x + x\u00b2 - 4xk)/Q(k+1)); (continued fraction).",
@@ -666,15 +540,6 @@
 "slice": 3
 },
 {
-"id": "oeis-a156552",
-"title": "A156552: Unary-encoded compressed factorization of natural numbers.",
-"excerpt": "From Antti Karttunen, Dec 30 2017: For n > 1, a(n) = Sum_(d|n, d>1) 2^A033265(a(d)). [See comments.] More linking formulas: A106737(a(n)) = A000005(n). A290077(a(n)) = A000010(n). A069010(a(n)) = A001",
-"difficulty": 37,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
 "id": "oeis-a157656",
 "title": "A157656: Maximal possible number of states in a minimal deterministic automaton, equivalent to an n-state nondeterministic automaton over 1",
 "excerpt": "Conjecture: a(n)=A059100(n-1) holds only for all n<20 as well as n=22 and n=23. (Rustem Aidagulov)",
@@ -693,24 +558,6 @@
 "slice": 6
 },
 {
-"id": "oeis-a164950",
-"title": "A164950: 1 if there is a winning strategy for mis\u00e8re Sprouts with n initial points, else 0.",
-"excerpt": "Lemoine & Viennot conjecture that, for n > 4, a(n) = 1 if and only if n is 0, 4, or 5 mod 6.",
-"difficulty": 55,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
-"id": "oeis-a166102",
-"title": "A166102: Odd numbers k such that A166100((k-1)/2)/k is not an integer.",
-"excerpt": "Conjecture: a(n) = 3A166103(n). (Checked for terms a(1)-a(92).)",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
-},
-{
 "id": "oeis-a166549",
 "title": "A166549: The number of halving steps of the Collatz 3x+1 map to reach 1 starting from 2n-1.",
 "excerpt": "Conjecture: a(n) = ceiling(log\u2082((2n-1)3^A075680(n))).",
@@ -727,24 +574,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 3
-},
-{
-"id": "oeis-a172572",
-"title": "A172572: Number of 3n X 6 0..1 arrays with row sums 2 and column sums n.",
-"excerpt": "Conjectured recurrence of order 3 and degree 9: (n + 2)(n + 3)\u2075(2n + 5)(62n\u00b2 + 217n + 191)a(n + 3) - 9(n + 2)(3n + 7)(3n + 8)(5084n\u2076 + 68634n\u2075 + 383756n\u2074 + 1137319n\u00b3 + 1884032n\u00b2 + 1653960n + 601185)a(",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
-"id": "oeis-a172671",
-"title": "A172671: Number of 3n X 6 0..2 arrays with row sums 2 and column sums n.",
-"excerpt": "Conjectured recurrence of order 4 and degree 13: (n + 2)(n + 3)\u00b3(3784n\u2074 + 32164n\u00b3 + 100749n\u00b2 + 137862n + 69678)(n + 4)\u2075a(n + 4) - (n + 2)(n + 3)\u00b3(3n + 10)(3n + 11)(3799136n\u2077 + 72183584n\u2076 + 579689880n\u2075",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
 },
 {
 "id": "oeis-a173515",
@@ -774,24 +603,6 @@
 "slice": 1
 },
 {
-"id": "oeis-a177356",
-"title": "A177356: a(n) is the index of the first 0 term in the rumor sequence with initial 0th term 1 and parameters b = 2 and n.",
-"excerpt": "A rumor sequence (running modulus recurrence sequence) is defined as follows: fix integer parameters b > 1 and n > 0. Set z[0] = any integer, and, for k > 0, define z[k] to be the least nonnegative re",
-"difficulty": 37,
-"open_prs": [],
-"structured": true,
-"slice": 2
-},
-{
-"id": "oeis-a177390",
-"title": "A177390: Triangle T where the g.f. of row n of T^(2n) = (2n\u00b2 + y)\u207f for n>=0, as read by rows, where T\u207f denotes the n-th matrix power of",
-"excerpt": "Conjecture: for all integer k, there exists an integer triangle J such that the g.f. of row n of J^(kn) = (kn\u00b2 + y)\u207f for n>=0.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
 "id": "oeis-a179967",
 "title": "A179967: Number of permutations p of [2n+9] such that |p(i)-p(i-1)| > n for i>1.",
 "excerpt": "From Seiichi Manyama, Aug 09 2026: Conjecture: a(n) = ((154924827300000n+5704752193340625)/31250000000)20\u207f - (3073238635/354294)18\u207f - (13406475/235298)14\u207f - (105/8192)8\u207f for n > 5. Conjecture: G.f.: (",
@@ -808,33 +619,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 5
-},
-{
-"id": "oeis-a181198",
-"title": "A181198: Number of 4 X n matrices containing a permutation of 1..4n in increasing order rowwise, columnwise, diagonally and (downwards) an",
-"excerpt": "Conjectured recurrence of order 2 and degree 9: 3(n + 1)(2n + 3)(3n + 4)(3n + 5)(7n\u00b2 - 1)(n + 2)\u00b3a(n + 2) - 8(n + 1)(2n + 1)(4n + 3)(4n + 5)(364n\u2075 + 84n\u2074 - 1025n\u00b3 - 534n\u00b2 + 157n + 54)a(n + 1) - 64(2n ",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
-"id": "oeis-a181199",
-"title": "A181199: Number of 5 X n matrices containing a permutation of 1..5n in increasing order rowwise, columnwise, diagonally and (downwards) an",
-"excerpt": "Conjectured recurrence of order 3 and degree 24: 3(n + 2)\u00b2(2n + 3)(2n + 5)\u00b2(3n + 7)(3n + 8)(4n + 9)(4n + 11)(137855872n\u00b91 + 860969696n\u00b90 + 2047036856n\u2079 + 2032587274n\u2078 - 24192441n\u2077 - 1894061166n\u2076 - 167",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
-"id": "oeis-a181402",
-"title": "A181402: Total number of positive integers below 10\u207f requiring 7 positive cubes in their representation as sum of cubes.",
-"excerpt": "Conjectured g.f.: x(1+9x+63x\u00b2+48x\u00b3)/(1-x). \u00b7 Conjectured e.g.f.: 121(exp(x) - 1) - 120x - 111x\u00b2/2 - 8x\u00b3.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
 },
 {
 "id": "oeis-a182617",
@@ -864,15 +648,6 @@
 "slice": 4
 },
 {
-"id": "oeis-a183615",
-"title": "A183615: 1/120 the number of (n+1) X 3 0..4 arrays with every 2 X 2 subblock containing four distinct values.",
-"excerpt": "Conjecture: G.f.: 1/(x(3- G(0))) -1/x, where G(k)= 1 + 2\u1d4f/(1 - 2x/(2x + 2\u1d4f1/G(k+1))); (continued fraction).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
 "id": "oeis-a185726",
 "title": "A185726: Array associated with A049480, by descending antidiagonals.",
 "excerpt": "Conjectures by Georg Fischer, Jun 01 2026: The first column is A049480. The first row is A081489. The g.f.s of the rows have (1 - x\u2074) as numerator and recurrences with signature (4,-6,4,-1).",
@@ -882,15 +657,6 @@
 "slice": 6
 },
 {
-"id": "oeis-a186144",
-"title": "A186144: Number of elements in the symmetric group S\u2099 whose distance from a fixed element is the group diameter under compositions of (1,2",
-"excerpt": "From Ben Whitmore, Nov 14 2020: Conjecture (verified up to n = 13): Consider the a(n) permutations that take A039745(n) steps to reach the identity. For odd n>5, we have a(n) = 2 and the actions of th",
-"difficulty": 55,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
 "id": "oeis-a186189",
 "title": "A186189: Least k such that A074286^(k)(n) = 1 where a^(k) = a(a^(k-1)).",
 "excerpt": "Conjecture: a(n)=floor(log(n)/log(2))+0 or +1.",
@@ -898,15 +664,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 1
-},
-{
-"id": "oeis-a186364",
-"title": "A186364: Number of cycle-up-down permutations of 1,2,...,n having no fixed points. A permutation is said to be cycle-up-down if it is a p",
-"excerpt": "G.f.: conjecture: T(0), where T(k) = 1 - x\u00b2(k+1)(k+2)/(x\u00b2(k+1)(k+2) - 2(1-xk)(1-x(k+1))/T(k+1)); (continued fraction).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
 },
 {
 "id": "oeis-a186564",
@@ -925,15 +682,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 4
-},
-{
-"id": "oeis-a186752",
-"title": "A186752: Length of minimum representation of the permutation [n,n-1,...,1] as the product of transpositions (1,2) and left and right rotati",
-"excerpt": "Conjecture: for n>=4, a(n)=A186783(n)-2. Conjecture holds for n<=13.",
-"difficulty": 37,
-"open_prs": [],
-"structured": true,
-"slice": 5
 },
 {
 "id": "oeis-a188288",
@@ -1053,15 +801,6 @@
 "slice": 4
 },
 {
-"id": "oeis-a214294",
-"title": "A214294: The maximum number of V-pentominoes covering the cells of square n X n.",
-"excerpt": "Conjecture: a(n) = floor((n\u00b2-12)/5) for n>=17.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
 "id": "oeis-a214444",
 "title": "A214444: Arithmetic mean of next a(n) successive squares is prime.",
 "excerpt": "Conjecture: for some k and x, a(n)=A214451(n+x) for n>k.",
@@ -1069,15 +808,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 6
-},
-{
-"id": "oeis-a214813",
-"title": "A214813: Maximal contact number of a subset of n balls from the face-centered cubic lattice.",
-"excerpt": "If b(n) denotes the maximal contact number of any arrangement of n balls then it is conjectured that a(n) = b(n) for n <= 9. It is also known that b(10)>=25, b(11)>=29, b(12)>=33 and of course b(13) >",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
 },
 {
 "id": "oeis-a214882",
@@ -1096,24 +826,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 2
-},
-{
-"id": "oeis-a215174",
-"title": "A215174: a(n) is the least term of A214723 having n different prime divisors, or 0 if no such term exists.",
-"excerpt": "Conjectures. 1) For every n, a(n)>0; 2) for n>=3, a(n)==0 (mod 10).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
-"id": "oeis-a215570",
-"title": "A215570: Number of permutations of n indistinguishable copies of 1..5 with every partial sum <= the same partial sum averaged over all perm",
-"excerpt": "Conjectured recurrence of order 3 and degree 15: 3(n + 1)(n + 2)\u00b3(n + 4)\u00b2(3n + 8)(3n + 10)(65n\u00b3 + 398n\u00b2 + 781n + 496)(n + 3)\u2074a(n + 3) - 20(n + 1)(n + 2)\u00b3(5n + 11)(5n + 12)(5n + 13)(5n + 14)(910n\u2075 + 11",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
 },
 {
 "id": "oeis-a215594",
@@ -1143,15 +855,6 @@
 "slice": 0
 },
 {
-"id": "oeis-a217671",
-"title": "A217671: a(n) is the least prime of the set of the smallest n consecutive primes a(n)=q1(n), q2(n),..., such that between (1/2)qi and (1/2",
-"excerpt": "If a(N) = 0, then a(n) = 0 for n > N. Conjecture 39 in the Shevelev link says that a(n) > 0.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
-},
-{
 "id": "oeis-a220749",
 "title": "A220749: Equals one maps: number of n X 4 binary arrays indicating the locations of corresponding elements equal to exactly one of their ho",
 "excerpt": "Conjectures from Colin Barker, Aug 03 2018: G.f.: 2x(4 + 16x + 437x\u00b2 + 1380x\u00b3 - 820x\u2074 - 120x\u2075 - 1187x\u2076 + 560x\u2077) / ((1 - x)\u00b2(1 - 16x)). a(n) = -312 + 16\u207f - 36n for n>5.",
@@ -1159,42 +862,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 2
-},
-{
-"id": "oeis-a221022",
-"title": "A221022: Equals one maps: number of n X 4 binary arrays indicating the locations of corresponding elements equal to exactly one of their ho",
-"excerpt": "Conjectures from Colin Barker, Aug 03 2018: G.f.: 2x(4 + 4x + 313x\u00b2 + 2108x\u00b3 + 832x\u2074) / ((1 - 4x)(1 - 16x)). a(n) = 16\u207f - 812^(2n-3) for n>3.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
-"id": "oeis-a221589",
-"title": "A221589: Equals one maps: number of n X 4 binary arrays indicating the locations of corresponding elements equal to exactly one of their ki",
-"excerpt": "Conjectures from Colin Barker, Aug 09 2018: G.f.: 2x(4 + 10x + 336x\u00b2 + 322x\u00b3 - 1033x\u2074 - 368x\u2075) / ((1 - 4x)(1 - 16x)). a(n) = 16\u207f - 24012^(2n-9) for n>4.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
-"id": "oeis-a221671",
-"title": "A221671: Maximum number of squares in a non-constant arithmetic progression (AP) of length n.",
-"excerpt": "Gonz\u00e1lez-Jim\u00e9nez and Xarles (2013) compute a(n) up to a(52) = 12 using elliptic curves (see Table 2, where their Q(N) = a(N)). They do not seem to have noticed that a(n) = A193832(n) for n != 5 in the",
-"difficulty": 55,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
-"id": "oeis-a224902",
-"title": "A224902: O.g.f.: exp(Sum_(n>=1) (sigma(2n\u2074) - sigma(n\u2074)) x\u207f/n).",
-"excerpt": "a(n) == 2 (mod 4) for n>0 (conjecture).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
 },
 {
 "id": "oeis-a225114",
@@ -1213,15 +880,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 1
-},
-{
-"id": "oeis-a225538",
-"title": "A225538: Let r(n) denote the reverse of n. For every n, consider the sequence n1 = n + 1 + r(n+1), and for m >= 2, nm = n(m-1) + 1 + r(n(m-",
-"excerpt": "Conjecture: the least n's for which a(n) = 0 are 1895, 1985, 2894, 2984, 3893, and 3983.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
 },
 {
 "id": "oeis-a225551",
@@ -1305,24 +963,6 @@
 "slice": 4
 },
 {
-"id": "oeis-a230549",
-"title": "A230549: Coins left after packing twin hearts patterns into n X n coins.",
-"excerpt": "G.f.: x\u00b2 (-3x\u00b90 - 4x\u2078 + 3x\u2077 + 8x\u2076 + 4x\u2075 - x\u2074 + 4x\u00b3 + 4x\u00b2 + 5x + 4)/(1+x\u00b3)(1-x\u00b3)\u00b2(1-x\u00b2). (conjectured).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
-"id": "oeis-a230550",
-"title": "A230550: Voids left after packing twin hearts patterns into n X n coins.",
-"excerpt": "G.f.: x\u00b2 (-2x\u00b90 + x\u2079 + 2x\u2078 + 8x\u2077 + 11x\u2076 + 8x\u2075 + 6x\u2074 + 7x\u00b3 + 4x\u00b2 + 2x + 1)/((1+x\u00b3)(1-x\u00b3)\u00b2(1-x\u00b2)) (conjectured).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
 "id": "oeis-a230823",
 "title": "A230823: Number of modified skew Dyck paths of semilength n.",
 "excerpt": "G.f.: 1/(1 - x/(1 - (x + x\u00b2)/(1 - (x + x\u00b2 + x\u00b3)/(1 - (x + x\u00b2 + x\u00b3 + x\u2074)/(1 -...))))), a continued fraction (conjecture).",
@@ -1330,15 +970,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 0
-},
-{
-"id": "oeis-a231364",
-"title": "A231364: Numbers n such that antisigma(n) = antisigma(k) has solution for distinct numbers n and k.",
-"excerpt": "Antisigma(n) = A024816(n) = the sum of the non-divisors of n that are between 1 and n. a(9) > 10\u2075. Conjecture: a(9) = 29886159, a(10) = 29886160.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
 },
 {
 "id": "oeis-a233331",
@@ -1395,15 +1026,6 @@
 "slice": 0
 },
 {
-"id": "oeis-a236145",
-"title": "A236145: Records in the continued fraction expansion of Sum_(k >= 2) 2^(-Fibonacci(k)) (A006518).",
-"excerpt": "Conjecture: For n>4, a(n) = 2^L(n) - 2^F(n) - 1, with L(n) the Lucas numbers A000032, and F(n) the Fibonacci numbers.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
-},
-{
 "id": "oeis-a240821",
 "title": "A240821: Triangle read by rows: T(n,k) (n >= 1, 1 <= k <= n) = length (or lifetime) of the meta-Fibonacci sequence f(i) = i for i <= n; f(",
 "excerpt": "The zero entries are only conjectural. More precisely, Hofstadter conjectures that T(n,k) = 0 (i.e. the sequence is immortal) iff n = 2k or n = 4k.",
@@ -1420,15 +1042,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 3
-},
-{
-"id": "oeis-a243677",
-"title": "A243677: Number of hypoplactic classes of 5-parking functions of length n.",
-"excerpt": "a(n) = Sumi=0..n Sumj=0..i (-2)^(n-i)binomial(i,j)binomial(5i+j, n)binomial(n+1,i)/(n+1) (conjectured).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
 },
 {
 "id": "oeis-a243826",
@@ -1467,24 +1080,6 @@
 "slice": 1
 },
 {
-"id": "oeis-a246779",
-"title": "A246779: Strictly increasing terms of the sequence A246776: a(1)= A246776(1) and for n>0 a(n+1) is the next term greater than a(n) after th",
-"excerpt": "I conjecture that, a(n)=n+17 for all n, n>22.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
-},
-{
-"id": "oeis-a247284",
-"title": "A247284: Subrecords in A048673: maximum value between two consecutive records in A048673.",
-"excerpt": "Conjectures from Chai Wah Wu, Jul 30 2020: a(n) = a(n-1) + 3a(n-2) - 3a(n-3) for n > 7. G.f.: x(-10x\u2076 + 10x\u2075 - x\u2074 - x\u00b3 - 5x\u00b2 + 2x + 4)/((x - 1)(3x\u00b2 - 1)).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
 "id": "oeis-a249120",
 "title": "A249120: Triangle read by rows: T(n,k), n>=1, k>=1, in which column k lists the numbers of A210843 multiplied by A000330(k), and the first",
 "excerpt": "Conjecture: gives an identity for the sum of all divisors of all positive integers <= n. Alternating sum of row n equals A024916(n), i.e., Sum_(k=1..A003056(n)) (-1)^(k-1)T(n,k) = A024916(n).",
@@ -1510,24 +1105,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 6
-},
-{
-"id": "oeis-a251541",
-"title": "A251541: Index of first term in A098550 that is divisible by the n-th prime.",
-"excerpt": "Conjectures. 1: Equals first column of A251716. 2: For n > 4, a(n) = A251239(n) - 2.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
-"id": "oeis-a251619",
-"title": "A251619: Smallest prime factor of smallest multiple of prime(n) in A098550.",
-"excerpt": "conjecture: for n > 2: a(n) = 2 or a(n) = 3; \u00b7 conjecture: for n > 25: a(n) = 2.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
 },
 {
 "id": "oeis-a252593",
@@ -1647,24 +1224,6 @@
 "slice": 0
 },
 {
-"id": "oeis-a260884",
-"title": "A260884: Number of set partitions of a 2n-set into even blocks which have even length minus the number of partitions into even blocks which",
-"excerpt": "Conjecture: a(n) = 2 exp(1) Sum_(k=1..oo) k^(2n) BesselI(k, -1) for n > 0.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
-},
-{
-"id": "oeis-a261249",
-"title": "A261249: Number of classes of proper solutions of the Pell equation x\u00b2 - D(n) y\u00b2 = +4 for D(n) = A079896(n), n >= 1.",
-"excerpt": "Conjecture: For even D(n), i.e., D from 4A000037, and a(n) = 0 one finds for r(n) = D(n)/4 coincidence with Conway's so-called rectangular numbers A007969. The first D values are 8, 20, 24, 40, 48, 52",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
-},
-{
 "id": "oeis-a261491",
 "title": "A261491: a(n) = ceiling(2 + sqrt(8n-4)).",
 "excerpt": "Conjecture: a(n) = minimal number of stones needed to surround area n in the middle of a Go board (infinite if needed).",
@@ -1701,15 +1260,6 @@
 "slice": 6
 },
 {
-"id": "oeis-a264120",
-"title": "A264120: Values of k such that A001163(k) is positive.",
-"excerpt": "If the conjecture is true, this entry will be removed as a duplicate of A042963. \u00b7 Conjecture: for n > 1, a(n) = ((-1)\u207f + 4n - 7)/2.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
 "id": "oeis-a264613",
 "title": "A264613: Numbers n such that the Shevelev polynomial m, n has a root at m = -1.",
 "excerpt": "Conjectured g.f.: (2 + x(5 + x(8 + x(1 + (-2 - 8x) x)))) / (1 + x\u00b3(-5 + 4x\u00b3)).",
@@ -1728,24 +1278,6 @@
 "slice": 2
 },
 {
-"id": "oeis-a266953",
-"title": "A266953: Least prime p such that p-2 and 6n-p and either 6n+2-p or 6n+4-p is also prime, or 0 if no such prime exists.",
-"excerpt": "Up to 10\u2075, the only indices for which a(n)=0 are 0, 1, 16, 86, 131, 151, 186, 191, 211, 226, 541, 701. (Only 2 and 67 require the alternative primality of 6n+4-p and have thus A266952(n)=0.) I conject",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
-"id": "oeis-a267488",
-"title": "A267488: Smallest b > 1 such that there exists an odd prime p with p < b such that b^(p-1) == 1 (mod p\u207f).",
-"excerpt": "Conjecture: For n > 3, a(n) = A024023(n). \u00b7 a(n) ~ 3\u207f (via the A024023 conjecture).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
 "id": "oeis-a267502",
 "title": "A267502: Number of cycles of length 3 of autobiographical numbers (A267491... A267498) in base n.",
 "excerpt": "Conjecture: a(n) = 3/2n\u00b2 - 33/2n + 45. The formula is correct for 5<=n<=11, but unknown for n>11. We assume it's correct for all n>=5.",
@@ -1755,24 +1287,6 @@
 "slice": 5
 },
 {
-"id": "oeis-a268081",
-"title": "A268081: Least positive integer k such that 3\u207f-1 and k\u207f-1 are relatively prime.",
-"excerpt": "According to the conjecture given in A086892, a(n) = 2 infinitely often.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
-"id": "oeis-a268298",
-"title": "A268298: G.f.: Sum_(n=-oo..+oo) x\u207f (1 - x\u207f)^(3n).",
-"excerpt": "For n>0, a(n) = 1 iff n = 3\u1d4f for k>=0 (conjecture).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
 "id": "oeis-a268759",
 "title": "A268759: Triangle T(n,k) read by rows: T(n,k) = (1/4)(1 + k)(2 + k)(k - n)(1 + k - n).",
 "excerpt": "Notice that a(n) = T(n,k) is always a multiple of the triangular numbers, up to an offset. Conjecture: the triangle tabulating matrix elements <n(n+1)/2+k+1|J1^p|n(n+1)/2+k+p+1> is determined entirely",
@@ -1780,15 +1294,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 1
-},
-{
-"id": "oeis-a269021",
-"title": "A269021: Number of permutations of [2n] containing an increasing subsequence of length n.",
-"excerpt": "Conjectured recurrence: -64(1 + n)\u00b2(2 + n)\u00b2(3 + n)(1 + 2n)\u00b2(3 + 2n)\u00b2(5 + 2n)\u00b2(549760 + 3266000n + 7264534n\u00b2 + 8663374n\u00b3 + 6333869n\u2074 + 3012795n\u2075 + 952323n\u2076 + 198469n\u2077 + 26156n\u2078 + 1968n\u2079 + 64n\u00b90)a(n) + ",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
 },
 {
 "id": "oeis-a270668",
@@ -1807,15 +1312,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 4
-},
-{
-"id": "oeis-a271578",
-"title": "A271578: Magic sums of 4 X 4 magic squares composed of primes.",
-"excerpt": "I conjecture that every even number greater than 152 belongs to this sequence. \u00b7 If conjecture is true, a(n) = A005843(n+65) for n >= 12.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
 },
 {
 "id": "oeis-a271670",
@@ -1863,33 +1359,6 @@
 "slice": 3
 },
 {
-"id": "oeis-a272303",
-"title": "A272303: Magic sums of 4 X 4 semimagic squares composed of primes.",
-"excerpt": "Conjecture: every even number greater than 134 belongs to this sequence. \u00b7 If conjecture is true, a(n) = A005843(n+61) for n >= 7.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
-"id": "oeis-a273302",
-"title": "A273302: Least nonnegative integer x such that n = x\u00b2 + y\u00b2 + z\u00b2 + w\u00b2 for some nonnegative integer y,z,w with x + 3y + 5z a square.",
-"excerpt": "Clearly, a(n) = 0 if n is a square. Part (i) of the conjecture in A271518 implies that a(n) always exists.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
-"id": "oeis-a275412",
-"title": "A275412: Least k such that phi(kn) = phi(kn+1), or 0 if no such k exists.",
-"excerpt": "If a(n) = 0, then a(mn) = 0 for all m > 0. If c is a divisor of a(n), then a(cn) = a(n)/c. Conjecture: If A275337(n) = 0, then a(n) = 0.",
-"difficulty": 55,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
 "id": "oeis-a275687",
 "title": "A275687: Difference between the smallest 10\u207f-digit member of a sexy prime quadruple and 10^(10\u207f - 1), or 0 if no such 10\u207f-digit number e",
 "excerpt": "Conjecture: a(n) = A133449(10^(n-1)) for n >= 1.",
@@ -1933,15 +1402,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 4
-},
-{
-"id": "oeis-a279586",
-"title": "A279586: Coefficients in the expansion of ([r\u00b2] + [2r\u00b2]x + [3r\u00b2]x\u00b2 +...)/([r] + [2r]x + [3r]x\u00b2 +...); [ ] = floor, r = golden ratio",
-"excerpt": "G.f.: 1 + 1/(1 + x/(1 + x/(1 + x\u00b2/(1 + x\u00b3/(1 + x\u2075/(1 + x\u2078/(1 +... + x^Fibonacci(k)/(1 +...)))))))), a continued fraction (conjecture).",
-"difficulty": 37,
-"open_prs": [],
-"structured": true,
-"slice": 5
 },
 {
 "id": "oeis-a280051",
@@ -1996,15 +1456,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 4
-},
-{
-"id": "oeis-a282715",
-"title": "A282715: Number of nonzero entries in row n of the base-3 generalized Pascal triangle P\u2083.",
-"excerpt": "Leroy et al. (2017) state some conjectured recurrences.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
 },
 {
 "id": "oeis-a283991",
@@ -2304,33 +1755,6 @@
 "slice": 3
 },
 {
-"id": "oeis-a309156",
-"title": "A309156: Rectangular array by antidiagonals: row c is the solution sequence (a(n)) of the complementary equation a(n) = b(n) + b(2n) + c, f",
-"excerpt": "Regarding row 1, it is easy to prove that the solution (a(n)) of a(n) = b(n) + b(2n) + 1 is given by a(n) = 4n+3. Conjecture: this is the only linearly recurrent row.",
-"difficulty": 37,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
-"id": "oeis-a309666",
-"title": "A309666: a(n) is the least k such that the denominators of continued fraction convergents for sqrt(k) match the first n Fibonacci numbers.",
-"excerpt": "Conjectures from Colin Barker, Aug 26 2019: G.f.: x(2 + x + 4x\u00b2 - 42x\u00b3 - 15x\u2074 - 39x\u2075 + 100x\u2076 + x\u2077 - 61x\u2078 + 172x\u2079 + 31x\u00b90 - 17x\u00b91 + 26x\u00b92 - 2x\u00b93 + x\u00b94 - 2x\u00b95) / ((1 - x)(1 + x)(1 - 3x + x\u00b2)(1 - x + x\u00b2)",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
-"id": "oeis-a318246",
-"title": "A318246: a(n) = [x\u207f] Product_(k>=1) (1 + 3\u207fx\u1d4f).",
-"excerpt": "Conjecture: In general, if m > 1 and a(n) = [x\u207f] Product_(k>=1) (1 + m\u207f x\u1d4f), then log(a(n)) ~ log(m)(sqrt(2)n^(3/2) - n/2). \u00b7 Conjecture: log(a(n)) ~ log(3)sqrt(2)n^(3/2).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
 "id": "oeis-a320227",
 "title": "A320227: Assuming the truth of the Collatz conjecture, let T(n,i), i = 1..k be the initial k elements of the Collatz trajectory of n, up to",
 "excerpt": "When a(n) = q even, there exists a subset N(q) = n1, n2,... such that a(n\u1d62) = q for i = 1, 2,... We observe that N(q) = N1(q) union N2(q) (see the table below). Conjecturally, for n = 12, 14, 16,... N",
@@ -2394,15 +1818,6 @@
 "slice": 6
 },
 {
-"id": "oeis-a321482",
-"title": "A321482: a(n) = log\u2082(A305677(n)).",
-"excerpt": "It is conjectured that A305677(n) > 0. If A305677(n) = 0, then define a(n) = -1.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
 "id": "oeis-a322048",
 "title": "A322048: Final elements in rows when A322050 is displayed as a triangle.",
 "excerpt": "Conjectures: a(n) = 2a(n-1) + 11 for n >= 5; G.f. = x(6x\u2074+2x\u00b2+2x+1)/((1-x)(1-2x)).",
@@ -2437,15 +1852,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 4
-},
-{
-"id": "oeis-a324155",
-"title": "A324155: Greatest number N such that the number of primes (<= N) <= the number of base-n-zerofree numbers (<= N).",
-"excerpt": "Conjecture: a(n) can be represented in the form a(n) = kn^m + j, where j < (n^(m+1)-1)/(n-1) - n^m, and m > 1, 0 < k < n.",
-"difficulty": 55,
-"open_prs": [],
-"structured": true,
-"slice": 5
 },
 {
 "id": "oeis-a326169",
@@ -2574,15 +1980,6 @@
 "slice": 5
 },
 {
-"id": "oeis-a331294",
-"title": "A331294: Positions of records in A331293.",
-"excerpt": "Conjectured: for n >= 9, a(n) = A000040(n-4)\u00b2 = A001248(n-4).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
 "id": "oeis-a331432",
 "title": "A331432: Triangle T(n,k) (n >= k >= 0) read by rows: T(n,0) = (1+(-1)\u207f)/2; for k>=1, set T(0,k) = 0, S(n,k) = binomial(n,k)binomial(n+k+1",
 "excerpt": "For Table IV on page 93, it is simplest to ignore the minus signs. The present triangle then matches all the given terms in that triangle, so it seems best to define the triangle by the recurrences gi",
@@ -2590,15 +1987,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 0
-},
-{
-"id": "oeis-a331814",
-"title": "A331814: Fourier coefficients of the boundary of the Mandelbrot set (normalized by a power of two).",
-"excerpt": "a(n) = 2^(2n+1)b(n) where b(n) is the unique sequence of complex numbers such that f(z):= z + Sum_(n>=0) (b(n)z\u207bn) defines an analytic homeomorphism (biholomorphic bijection) between the complement of",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
 },
 {
 "id": "oeis-a332101",
@@ -2619,15 +2007,6 @@
 "slice": 3
 },
 {
-"id": "oeis-a333886",
-"title": "A333886: Number of non-isomorphic 4 X 4 nonnegative integer symmetric matrices with all row and column sums equal to n up to permutations o",
-"excerpt": "Conjecture: G.f.: (1 - 2x + 4x\u00b2 - x\u00b3 + 9x\u2074 + x\u2075 + 12x\u2076 + 6x\u2078 - x\u2079 + x\u00b90)/((1-x)\u00b3(1-x\u00b2)(1-x\u00b3)\u00b2(1-x\u2074)).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
 "id": "oeis-a334168",
 "title": "A334168: Numbers m whose leading digit and the other decimal digits appear respectively before and directly after the decimal point of its",
 "excerpt": "The last nonzero digits of the terms are conjectured to be the Beatty sequence for log(10), A059545. \u00b7 a(n+1) = floor((10^(n/10\u207f))10\u207f) (conjectured). \u00b7 a(n) = 10^(n-1) + floor((n-1)log(10)) (conjectur",
@@ -2635,15 +2014,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 5
-},
-{
-"id": "oeis-a334625",
-"title": "A334625: Maximal size of a subset T of S = 1,2,...,n with a cyclic arrangement of T such that any three neighbors can be reordered in an",
-"excerpt": "Conjectures from Colin Barker, Sep 10 2020: G.f.: 3x\u00b3(1 + x\u2076 + x\u00b90 - x\u00b92) / ((1 - x)\u00b2(1 + x)(1 - x + x\u00b2)(1 + x + x\u00b2)). a(n) = a(n-1) + a(n-6) - a(n-7) for n>15.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
 },
 {
 "id": "oeis-a335411",
@@ -2691,33 +2061,6 @@
 "slice": 4
 },
 {
-"id": "oeis-a337476",
-"title": "A337476: Position of the first occurrence of n in A337474.",
-"excerpt": "For n >= 2, a(n) = A000040(A396829(n)). [Conjectured]",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
-"id": "oeis-a337497",
-"title": "A337497: a(n) is the smallest integer k with exactly n bases b such that k in base b contains the digit b-1; or -1 if there is no such inte",
-"excerpt": "Conjecture: a(n) > log(n)^(sqrt(2)log(n)) for n>1. This have been checked for n<3444, and for n<10275 unless if a(n)=-1.",
-"difficulty": 55,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
-"id": "oeis-a338024",
-"title": "A338024: Minimal number of moves for the cyclic variant of Hanoi's tower for 4 pegs and n disks, with the final peg one step away.",
-"excerpt": "Conjecture: a(n) = a(n-1) + a(n-2) + a(n-3) - 2a(n-5) for n > 11. \u00b7 Conjectured g.f.: x(1+5x+8x\u00b2+6x\u00b3+8x\u2074+8x\u2076-4x\u2078+4x\u2079-4x\u00b90)/((1-x)(1+x)(1-x-2x\u00b3)). - Stefano Spezia, Oct 07 2020 after Paul Zimmermann",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
 "id": "oeis-a338089",
 "title": "A338089: Minimal number of moves for the cyclic variant of Hanoi's tower for 4 pegs and n disks, with the final peg three steps away.",
 "excerpt": "Conjecture: a(n) = a(n-1) + a(n-2) + a(n-3) - 2a(n-5) for n > 9 (the same recurrence as conjectured in A292764 and A338024). \u00b7 a(n) ~ kr\u207f, k = (725 + (310451786 - 3203949sqrt(87))^(1/3) + (310451786 +",
@@ -2743,15 +2086,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 3
-},
-{
-"id": "oeis-a338124",
-"title": "A338124: Place three points evenly spaced around a circle, draw n evenly spaced rays from each of the points, a(n) is the number of edges t",
-"excerpt": "a(n) = 4320-a(n-4)+a(n-12)+a(n-16)+a(n-60)+a(n-64)-a(n-72)-a(n-76), n>78. (conjectured) \u00b7 From Lars Blomberg, Oct 25 2020: Conjectured for 3 <= n <= 800. Select the row in the table below for which r ",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
 },
 {
 "id": "oeis-a339950",
@@ -2898,15 +2232,6 @@
 "slice": 6
 },
 {
-"id": "oeis-a347261",
-"title": "A347261: Numbers k for which sigma(k)/k = 32/11.",
-"excerpt": "Conjecture: a(n) = 33A341623(n) for n >= 1. Motivation: If no term of A341623 is divisible by 11 (which appears to be the case), then sigma(33A341623(n))/(33A341623(n)) = sigma(11)sigma(3A341623(n))/(",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
 "id": "oeis-a349179",
 "title": "A349179: Numbers with a record number of nonempty subsets of divisors whose harmonic mean is an integer (A339665).",
 "excerpt": "Conjecture: a(n) = A002182(n-2) for n >= 9.",
@@ -2925,33 +2250,6 @@
 "slice": 2
 },
 {
-"id": "oeis-a352700",
-"title": "A352700: G.f.: Sum_(n>=0) binomial((n+1)(2n+1),n)/(2n+1) x\u207f / C(x)^(n(2n+1)+1), where C(x) = 1 + xC(x)\u00b2 is the Catalan function (",
-"excerpt": "Conjectures: given g.f. A(x), let C(x) = (1 - sqrt(1-4x))/(2x) be the Catalan power series (A000108), then",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
-"id": "oeis-a352801",
-"title": "A352801: Number of symmetric n X n 01-matrices with maximum number of 1s and no 2 X 2 all-1 submatrix.",
-"excerpt": "Conjecture: the maximum number of 1s equals A072567(n), and so a(n) = A350189(n, A072567(n)).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
-"id": "oeis-a353025",
-"title": "A353025: Terms of A352991 which are perfect powers.",
-"excerpt": "a(n) = m\u00b2, where the integer m:= m(n) is not a perfect power itself (conjectured).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
 "id": "oeis-a353195",
 "title": "A353195: Coefficients of the open mirror map of P2.",
 "excerpt": "Conjecture: a(n) = (3n - 1)A364973(n). -",
@@ -2959,15 +2257,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 6
-},
-{
-"id": "oeis-a353638",
-"title": "A353638: a(n) = 1 if n is odd and A064989(sigma(n)) < A064989(n), otherwise 0. Here A064989 shifts the prime factorization one step towards",
-"excerpt": "For n > 1, a(n) = A000035(n) - A353639(n). [Conjectured, see comments in A336702]",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
 },
 {
 "id": "oeis-a353639",
@@ -3015,15 +2304,6 @@
 "slice": 5
 },
 {
-"id": "oeis-a356111",
-"title": "A356111: The number of 1+1+1-free ordered posets of [n].",
-"excerpt": "Conjectured g.f.: 2 - 2x/(B(x)-1+x), where B(x) is the o.g.f. for A001181.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
 "id": "oeis-a356457",
 "title": "A356457: a(n) is the least number that can be written in exactly n ways as pq + qr + pr where (p,q,r) is an unordered triple of distinct",
 "excerpt": "Conjecture: a(n) = A003415(A007304(k)) and a(n) is the least number where at least n solutions for k exist.",
@@ -3060,24 +2340,6 @@
 "slice": 3
 },
 {
-"id": "oeis-a357058",
-"title": "A357058: Number of regions in a square when n internal squares are drawn between the 4n points that divide each side into n+1 equal parts.",
-"excerpt": "Conjecture: a(n) = 4n\u00b2 + 1 for squares that only contain simple intersections when cut by n internal squares. This is never the case for odd n >= 5.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
-"id": "oeis-a357060",
-"title": "A357060: Number of vertices in a square when n internal squares are drawn between the 4n points that divide each side into n+1 equal parts.",
-"excerpt": "Conjecture: a(n) = 4n\u00b2 + 4 for squares that only contain simple intersections when cut by n internal squares. This is never the case for odd n >= 5.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
 "id": "oeis-a357082",
 "title": "A357082: a(0) = 0; for n > 0, a(n) is the smallest positive number not occurring earlier such that the binary string of a(n-1) + a(n) does",
 "excerpt": "The main concentration of terms lie along the line a(n) = n, so numerous fixed points exists - there are 301 fixed points in the first 300000 terms. The sequence is conjectured to be a permutation of ",
@@ -3085,33 +2347,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 6
-},
-{
-"id": "oeis-a357196",
-"title": "A357196: Number of regions in a hexagon when n internal hexagons are drawn between the 6n points that divide each side into n+1 equal parts",
-"excerpt": "Conjecture: a(n) = 6n\u00b2 + 1 for hexagons that only contain simple intersections when cut by n internal hexagons.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
-"id": "oeis-a357197",
-"title": "A357197: Number of vertices in a hexagon when n internal hexagons are drawn between the 6n points that divide each side into n+1 equal part",
-"excerpt": "Conjecture: a(n) = 6n\u00b2 + 6 for hexagons that only contain simple intersections when cut by n internal hexagons.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
-},
-{
-"id": "oeis-a357198",
-"title": "A357198: Number of edges in a hexagon when n internal hexagons are drawn between the 6n points that divide each side into n+1 equal parts.",
-"excerpt": "Conjecture: a(n) = 12n\u00b2 + 6 for hexagons that only contain simple intersections when cut by n internal hexagons.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
 },
 {
 "id": "oeis-a357235",
@@ -3177,15 +2412,6 @@
 "slice": 2
 },
 {
-"id": "oeis-a362070",
-"title": "A362070: Let mmin(n, k) be the smallest m such that n divides Productt=1..m RisingFactorial(t, k). a(n) = Sumr=1..K(n) mmin(n, r), wher",
-"excerpt": "Conjecture: the equation a(n) = a(n+1) has no solutions. This holds up to at least n = 10\u2074. \u00b7 Conjecture: the constant Sum_(n >= 2) 1/a(n)! = 0.16945... is irrational.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
 "id": "oeis-a362406",
 "title": "A362406: Denominators of the expansion of the series reversion of sin(x) + x, odd powers only.",
 "excerpt": "Conjecture: a(n) = 2A306254(n)/(4^(n+1)).",
@@ -3204,15 +2430,6 @@
 "slice": 5
 },
 {
-"id": "oeis-a365020",
-"title": "A365020: Solutions k to the Diophantine equation k\u2075 = Sumi=1..7 yi\u2075 with positive y\u1d62.",
-"excerpt": "Conjecture: sequence contains all integers >= 78 and a(n) = n+42 for n >= 36.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
 "id": "oeis-a365265",
 "title": "A365265: Numbers k for which sqrt(k/2) divides k and the symmetric representation of sigma(k) consists of a single part and its width at th",
 "excerpt": "Conjecture: Let a(n) = 2^(2i+1) s\u00b2, i>=0 and s odd, be a number in the sequence.",
@@ -3222,24 +2439,6 @@
 "slice": 0
 },
 {
-"id": "oeis-a365474",
-"title": "A365474: a(n) = A365339(10\u207f).",
-"excerpt": "The Pollack et al. reference lists a(4)-a(7) and conjectures that A365339(n) = A000720(n)+64 for n >= 31957 which in turn implies the conjecture that a(n) = A006880(n)+64 for n >= 5. \u00b7 a(n) = A006880(",
-"difficulty": 55,
-"open_prs": [],
-"structured": true,
-"slice": 1
-},
-{
-"id": "oeis-a366417",
-"title": "A366417: a(n) = A006571(A005117(n)).",
-"excerpt": "Conjecture: a(n) = A366450(A005117(n)), verified up to n = 98.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
-},
-{
 "id": "oeis-a366724",
 "title": "A366724: First index k where A366574(k) = n.",
 "excerpt": "Conjectured: for n > 1, a(n) = (n-1)(n\u00b3 + 3n\u00b2 - 10n + 72)/24.",
@@ -3247,33 +2446,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 3
-},
-{
-"id": "oeis-a367118",
-"title": "A367118: Place n points in general position on each side of an equilateral triangle, and join every pair of the 3n+3 boundary points by a",
-"excerpt": "Conjecture: a(n) = (1/4)(9n\u2074 + 12n\u00b3 + 15n\u00b2 + 12n + 4).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
-"id": "oeis-a367119",
-"title": "A367119: Place n points in general position on each side of an equilateral triangle, and join every pair of the 3n+3 boundary points by a",
-"excerpt": "Conjecture: a(n) = (3/2)(3n\u2074 + 4n\u00b3 + 3n\u00b2 + 4n + 2).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
-"id": "oeis-a367122",
-"title": "A367122: Place n points in general position on each side of a square, and join every pair of the 4n+4 boundary points by a chord; sequence",
-"excerpt": "Conjecture: a(n) = 17n\u2074 + 38n\u00b3 + 37n\u00b2 + 24n + 8.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
 },
 {
 "id": "oeis-a367306",
@@ -3303,42 +2475,6 @@
 "slice": 2
 },
 {
-"id": "oeis-a369802",
-"title": "A369802: Inversion count of the Eytzinger array layout of n elements.",
-"excerpt": "Conjecture: a(n) = (A261692(n)-n)/2.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
-"id": "oeis-a373545",
-"title": "A373545: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest unused positive number that shares a factor with a(n-1) if a(n-1) is odd other",
-"excerpt": "The terms studied are all concentrated along lines of different gradient; the odd terms all being on the line a(n) = n or very close to it, while the even terms are distributed among the other lines d",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
-"id": "oeis-a375567",
-"title": "A375567: Length of the \"exponential comma sequence\" with n as the initial term, or -1 if that sequence is infinite.",
-"excerpt": "If the decimal expansion of n is 1...0, its exponential comma sequence is trivially constant and therefore infinite so that a(n) = -1. Conjecture: these are the only infinite exponential comma sequenc",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
-"id": "oeis-a376225",
-"title": "A376225: G.f. A(x) satisfies [x^(2n)] A(x)^(3n) = -3 and [x^(2n+1)] A(x)^(3n+1) = [x^(2n+1)] A(x)^(3n+2) for n >= 1.",
-"excerpt": "The g.f. A(x) of this sequence satisfies similar conditions, with the surprisingly simple formula [x^(2n+1)] A(x)^(3n+1) = (3n+1) Product_(k=1..n) (3k + 2) for n >= 1, a conjecture which has been veri",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
 "id": "oeis-a377027",
 "title": "A377027: a(1) = 1. For n > 1, if a(n-1) is a novel term, a(n) = a(a(n-1)), and if a(n-1) seen k (>1) times (including a(n-1)), with ka(n-1",
 "excerpt": "The clause requiring a(n) = 1 if ka(n-1) >= n is necessary to ensure continuation of the sequence, since without it there would be occasions of a(m) = a(a(m)) where a(m) is not yet defined, see Exampl",
@@ -3346,15 +2482,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 0
-},
-{
-"id": "oeis-a377096",
-"title": "A377096: G.f. A(x) satisfies [x^(2n)] A(x)^(5n) = -5 and [x^(2n+1)] A(x)^(5n+2) = [x^(2n+1)] A(x)^(5n+3) for n >= 1.",
-"excerpt": "The g.f. A(x) of this sequence satisfies similar conditions, with the surprisingly simple formula [x^(2n+1)] A(x)^(5n+2) = (5n+2) Product_(k=1..n) (5k + 3) for n >= 1, a conjecture which has been veri",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
 },
 {
 "id": "oeis-a377097",
@@ -3384,15 +2511,6 @@
 "slice": 4
 },
 {
-"id": "oeis-a378174",
-"title": "A378174: Maximum number of clues in an n X n crossword puzzle where each word is at least 4 letters long and the puzzle has 180-degree rota",
-"excerpt": "Except for n = 9, 10, 12, and 14, conjectured recursive formula is a(n) = a(n-5) + 4(n-4). In particular, conjectured explicit formula is a(n) = 2n floor((n+1)/5) if mod(n,5) = 3.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
-},
-{
 "id": "oeis-a379817",
 "title": "A379817: Irregular triangle T(n, k), n >= 0, k >= 0, read by rows such that T(n,k) = f(n,k)/f(2\u1d4f-1,k) where f(n,k) is defined in Comments.",
 "excerpt": "Conjectures: f(2\u1d4f-1,k) = ((k+1)!)\u00b2 for k >= 0. R(k,j) = -Stirling1(k+2, j+1) for k > 0, 1 <= j <= k. T(2\u207f-1, k) = Stirling2(n+1, k+1) for n >= 0, 0 <= k <= n. T(n,k) = c(n,wt(n)-k) for n >= 0, 0 <= k ",
@@ -3411,42 +2529,6 @@
 "slice": 0
 },
 {
-"id": "oeis-a380346",
-"title": "A380346: Number of corona for a hexagon of edge n with diamonds of side 1.",
-"excerpt": "a(n) = n\u2076 + 6n\u2075 + 21n\u2074 + 44n\u00b3 + 60n\u00b2 + 48n + 18 (conjectured).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
-},
-{
-"id": "oeis-a381364",
-"title": "A381364: G.f. A(x) satisfies 1/3 = Sum_(n=-oo..+oo) x\u207fA(x)\u207f (A(x)\u207f + 2x)^(n-1) (x\u207f + 2A(x))^(n-1).",
-"excerpt": "Conjecture: for n > 0, a(n) == 6 (mod 9).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
-},
-{
-"id": "oeis-a381365",
-"title": "A381365: G.f. A(x) satisfies 1/3 = Sum_(n=-oo..+oo) x\u207fA(x)\u207f (A(x)\u207f + 2x)^(2n-1) (x\u207f + 2A(x))^(2n-1).",
-"excerpt": "Conjecture: for n > 0, a(n) == 6 (mod 9).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
-"id": "oeis-a381658",
-"title": "A381658: Lexicographically earliest sequence of positive integers such that for each distinct positive integer t there is only one value of",
-"excerpt": "It is conjectured that the values of n for which a(n) = 1 is given by A092482.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
-},
-{
 "id": "oeis-a383284",
 "title": "A383284: Lexicographically earliest infinite sequence such that a(i) = a(j) => A265576(i) = A265576(j), for all i, j >= 1, where A265576 is",
 "excerpt": "a(n) = 1+A000720(A265576(n)). [Conjectured. True if there are no composites in A265576]",
@@ -3454,24 +2536,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 5
-},
-{
-"id": "oeis-a383579",
-"title": "A383579: a(n) is the largest number t such that there exist numbers i,j,k such that, for all m <= t, there exist integers x,y,z with xi +",
-"excerpt": "For n > 5, a(n) = max_(m=0..(n-1)) 4n\u00b2m - 12nm\u00b2 + 8m\u00b3 + 3n\u00b2 - 11nm + 10m\u00b2 - n + 3m (conjectured). \u00b7 - for n > 5, i(n) = 2n-2m-1 (conjectured); \u00b7 - for n > 5, j(n) = 4nm-4m\u00b2+3n-5m-2 (conjectured);",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 6
-},
-{
-"id": "oeis-a383580",
-"title": "A383580: a(n) is the largest number t such that there exist numbers i,j,k,l such that, for all m <= t, there exist integers x,y,z,w with x",
-"excerpt": "For n > 3, a(n) = max_(m=0..(n-1)) 2n\u00b2m\u00b2 - 4nm\u00b3 + 2m\u2074 + 4n\u00b2m - 6nm\u00b2 + 2m\u00b3 + 2n\u00b2 - 2nm + m\u00b2 + n (conjectured). \u00b7 - for n > 3, i(n) = 1 (conjectured); \u00b7 - for n > 3, j(n) = 2n-2m+1 (conjectured);",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
 },
 {
 "id": "oeis-a384931",
@@ -3483,24 +2547,6 @@
 "slice": 1
 },
 {
-"id": "oeis-a385613",
-"title": "A385613: Number of steps that n requires to reach 0 under the map: x-> x\u00b2 - 1 if x is an odd prime, floor(x/3) if x is even, otherwise x -",
-"excerpt": "Conjecture: a(n) = -1 occurs only when starting number n runs into a loop.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
-},
-{
-"id": "oeis-a385681",
-"title": "A385681: a(n) is the least k > 1 such that n\u00b2 == k (mod sopfr(k)) and k\u00b2 == n (mod sopfr(n)), or -1 if there is no such k, where sopfr =",
-"excerpt": "a(n) = -1 if n is in A385679. Conjecture: a(n) > 0 if n is not in A385679.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
 "id": "oeis-a387171",
 "title": "A387171: Number of 4 element sets of distinct integer sided rectangles that fill an n X n square.",
 "excerpt": "Conjectures from Vaclav Kotesovec, Aug 22 2025: G.f.: x\u2074(3 + 18x + 47x\u00b2 + 86x\u00b3 + 105x\u2074 + 107x\u2075 + 77x\u2076 + 45x\u2077 + 17x\u2078 + 5x\u2079) / ((1-x)\u2074 (1+x)\u00b3 (1+x\u00b2) (1+x+x\u00b2)\u00b2). a(n) = -a(n-1) + a(n-2) + 3a(n-3) + 3a(n-",
@@ -3508,15 +2554,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 4
-},
-{
-"id": "oeis-a387405",
-"title": "A387405: a(n) is the least k that is a multiple of d=A240991(n), with abundancy ratio sigma(k)/k equal to (sigma(d)+1)/d, or -1 if no such",
-"excerpt": "a(n) = A253560(A240991(n)) = A006530(A240991(n)) A240991(n). - Conjectured, most likely true, especially if A240991 is a subsequence of A387406.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 5
 },
 {
 "id": "oeis-a387423",
@@ -3555,15 +2592,6 @@
 "slice": 2
 },
 {
-"id": "oeis-a389539",
-"title": "A389539: Maximum number of edges blocked from infinity by n vertices of a hexagonal grid.",
-"excerpt": "Conjecture: for n >= 0, a(n) = max(0, 2n - 3 + 3floor(((n - 3)\u00b2 + 3)/12)).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
 "id": "oeis-a389860",
 "title": "A389860: a(n) is the least number k such that the equation phi(x) = k has exactly n solutions and the arithmetic mean of these solutions is",
 "excerpt": "It is conjectured that a(n) = -1 for n = 1, 2, and 3 (verified up to 210\u2078). \u00b7 a(1) = -1 is equivalent to Carmichael's totient function conjecture. \u00b7 a(2) = -1 is equivalent to the conjecture that the ",
@@ -3591,15 +2619,6 @@
 "slice": 6
 },
 {
-"id": "oeis-a391282",
-"title": "A391282: Primitive e-semiproper perfect numbers: powerful numbers k for which A323309(k) = 2k.",
-"excerpt": "Conjecture: a(n) = A064549(A002827(n)) (see the Comments).",
-"difficulty": 55,
-"open_prs": [],
-"structured": true,
-"slice": 0
-},
-{
 "id": "oeis-a393104",
 "title": "A393104: a(n) is the minimum total surface area of five-element sets of distinct integer-sided cuboids that fill an n X n X n cube.",
 "excerpt": "Conjecture: a(n) = 2(A054567(n+1) + 1).",
@@ -3607,15 +2626,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 1
-},
-{
-"id": "oeis-a393289",
-"title": "A393289: Genus of the n-path complement graph.",
-"excerpt": "It is conjectured that a(n) = ceiling((n\u00b2 - 9n + 14)/12) for all n >= 8 except a(10) = 3.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 2
 },
 {
 "id": "oeis-a394083",
@@ -3663,15 +2673,6 @@
 "slice": 0
 },
 {
-"id": "oeis-a397501",
-"title": "A397501: a(n) is the number of set partitions of 0,..., n in which, for every part P, the sum of binomial(n, k) over k in P is a power o",
-"excerpt": "Conjecture (odd n): a(n) = 2^((n - 1)/2) + 1 + A397551(n). \u00b7 Conjecture (odd n): a(n) = 2^((n - 1)/2) + 1 + A397551(n).",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
-},
-{
 "id": "oeis-a397551",
 "title": "A397551: a(n) is the number of repeated subset sums among binomial(n, 0),..., binomial(n, floor((n - 1)/2)).",
 "excerpt": "Conjecture: a(n) = Sum_R 2^f(R), where the sum runs over all primitive relations R counted by A397559. The conjecture has been verified computationally for all n <= 55. \u00b7 In particular, if A397559(n) ",
@@ -3679,24 +2680,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 2
-},
-{
-"id": "oeis-a398603",
-"title": "A398603: a(n) is the least number which is the end of an arithmetic progression of n numbers that are the sums of two squares (A001481).",
-"excerpt": "Conjecture: a(n) = A093365(n) for n >= 13.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 3
-},
-{
-"id": "oeis-a398604",
-"title": "A398604: Gaps associated with the arithmetic progressions in A398603.",
-"excerpt": "Conjecture: a(n) = A093366(n) for n >= 12.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 4
 },
 {
 "id": "oeis-a399907",
@@ -3724,15 +2707,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 0
-},
-{
-"id": "oeis-a400474",
-"title": "A400474: Maximum, over all triangles ABC, of the number of points P strictly inside ABC such that the angles APB, BPC, CPA are pairwise dis",
-"excerpt": "Conjecture: a(n) = (n\u00b2 - 4n + c)/3, where c = 6, -3, 4, 3, 0, -5 according as n == 0, 1, 2, 3, 4, 5 (mod 6). Verified for n <= 1000.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 1
 },
 {
 "id": "oeis-a400701",
@@ -3778,15 +2752,6 @@
 "open_prs": [],
 "structured": true,
 "slice": 6
-},
-{
-"id": "oeis-a401036",
-"title": "A401036: Number of orbits of exponents d, 1 <= d <= 2^(2n+1)-2, under multiplication by 2 modulo 2^(2n+1)-1, such that the power map x ->",
-"excerpt": "Conjecture: a(n) = 2phi(2n+1) + 2 for n >= 5, where phi is A000010. This counts the orbits of the known almost bent exponents and their inverses.",
-"difficulty": 45,
-"open_prs": [],
-"structured": true,
-"slice": 0
 },
 {
 "id": "oeis-a401119",
