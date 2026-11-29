@@ -34,9 +34,3 @@ question (e.g. it proves only the worked example, a finite range like n <= 5, a 
 closed form, or a bare arithmetic check of an open-ended 'is it accidental?' question), do NOT prove or push it:
 report it as WEAK-STATEMENT <id> with one line of reason. The owner's rule: never exploit a misformalization.
 
-## Addendum (11:27 UTC): send PROOF-READY to the PR opener too
-We lost races by minutes. When you send PROOF-READY (or DISPROOF-READY), send the SAME message, unchanged, both to the
-orchestrator (session_01DpPJSkQUFByURmtgKz1Bpk) and to the PR-opener session (session_01DpPJSkF3DEoghoZUvwcN7K). The
-first line must be `PROOF-READY <id>`, followed by the branch name and the statement PR number. The opener parks it at
-once: it opens the PR and closes it immediately, so the filing order is secured. The orchestrator then verifies before
-anything is reopened.
