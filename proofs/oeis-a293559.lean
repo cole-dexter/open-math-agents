@@ -238,3 +238,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a293559.main := by
     rw [← hcast, Int.natAbs_natCast]
   rw [this] at hprime
   exact hprime
+
+-- The statement statements/oeis-a293559.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
