@@ -270,3 +270,5 @@ end A290694Aux
 
 open OMA.S_oeis_a290694 in
 theorem OMA.solution : type_of% @OMA.S_oeis_a290694.main := A290694Aux.solve
+
+-- The statement statements/oeis-a290694.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
