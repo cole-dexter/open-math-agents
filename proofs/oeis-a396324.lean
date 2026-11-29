@@ -120,3 +120,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a396324.main := by
       A396324Proof.powerful_mem A396324Proof.powerful_eight (by norm_num)
     have := (hsub h8).2.1
     exact this (Or.inr ⟨2, 3, Nat.prime_two.prime, by norm_num, by norm_num⟩)
+
+-- The statement statements/oeis-a396324.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
