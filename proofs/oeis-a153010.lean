@@ -282,3 +282,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a153010.main := by
   · intro n hn
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 3 := ⟨n - 3, by omega⟩
     rw [a_eq]; rfl
+
+-- The statement statements/oeis-a153010.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
