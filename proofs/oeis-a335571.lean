@@ -344,3 +344,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a335571.main := by
   intro n hn
   obtain ⟨h1, h2, h3, h4⟩ := OMA.A335571Aux.good_mem n hn
   exact ⟨_, ⟨h1, h2, h3⟩, h4⟩
+
+-- The statement statements/oeis-a335571.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
