@@ -45,3 +45,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a054391.main := by
         (X - 1 + X * M) * (1 - X * M - (X * M) ^ 3 + X * M) := by
       linear_combination (1 - X * M - (X * M) ^ 3) * hAE + (X - X ^ 2 * M) * hM
     exact mul_left_cancel₀ hEne h
+
+-- The statement statements/oeis-a054391.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
