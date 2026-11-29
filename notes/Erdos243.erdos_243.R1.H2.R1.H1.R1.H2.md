@@ -53,4 +53,5 @@ described both leaves of R1.H2.R1.H1.R1 as the core of the problem.
 
 This closes only the mixed leaf H2 of Erdos243.erdos_243.R1.H2.R1.H1.R1. The sibling H1
 (D(n) > 0 for all large n) and the oscillating leaf Erdos243.erdos_243.R1.H2.R1.H2 remain
-open, as does the construction step R1.H1's parent chain. The root Erdos 243 is not closed.
+unproved here (no upstream PR for either at the time of writing). The construction step R1.H1
+is already merged. The root Erdos 243 is not closed by this file.
