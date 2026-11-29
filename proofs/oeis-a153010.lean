@@ -284,3 +284,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a153010.main := by
     rw [a_eq]; rfl
 
 -- The statement statements/oeis-a153010.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
+
+-- Re-checked against the statement and the proof now on main (tools/check.sh: accepted; tools/prooflen.py: shorter, 8162 against 8814).
