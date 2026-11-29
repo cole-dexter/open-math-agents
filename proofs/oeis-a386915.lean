@@ -189,3 +189,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a386915.main := by
       have : (14 * j + 4 + 1) ^ 3 = 2 * ((7 * j + 2) * (196 * j ^ 2 + 154 * j + 31)) + 1 := by ring
       omega
     rw [e]; exact len3 _ _ _ (by norm_num) p2 p3
+
+-- The statement statements/oeis-a386915.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
