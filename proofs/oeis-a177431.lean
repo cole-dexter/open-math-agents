@@ -123,3 +123,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a177431.main := by
       rw [h3, h5, show (8 : ZMod 8) = 0 from by decide, show (24 : ZMod 8) = 0 from by decide,
         zero_mul, zero_mul, add_zero] at hzz
       exact absurd hzz (by decide)
+
+-- The statement statements/oeis-a177431.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
