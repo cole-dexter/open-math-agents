@@ -138,3 +138,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a117972.main := by
   intro n hn
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   exact OMA.A117972.main' m (by omega)
+
+-- The statement statements/oeis-a117972.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
