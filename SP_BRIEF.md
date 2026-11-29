@@ -34,3 +34,9 @@ question (e.g. it proves only the worked example, a finite range like n <= 5, a 
 closed form, or a bare arithmetic check of an open-ended 'is it accidental?' question), do NOT prove or push it:
 report it as WEAK-STATEMENT <id> with one line of reason. The owner's rule: never exploit a misformalization.
 
+
+## Addendum (11:45 UTC): sud<k>.txt lists (SudharsanAnimations statement-only PRs)
+These statement PRs are by an author who files statements only, and they are not rejected. Third parties do sometimes race
+them, so re-check availability right before pushing. Go deeper than in the fresh lane: triage every item quickly, then
+spend up to about 2.5 h each on the 1-2 most promising faithful items. Our wins today from this author (a272904,
+a341743, a341262, a054391, a372864) took 1-3 h each.
