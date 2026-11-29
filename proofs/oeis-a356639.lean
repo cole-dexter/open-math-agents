@@ -179,3 +179,5 @@ open OMA.S_oeis_a356639 in
 theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a356639.main) := by
   rintro ⟨⟨c, -, -, hc⟩, -⟩
   exact OMA.A356639Disproof.no_int (c 58) (hc 58 (by norm_num))
+
+-- The statement statements/oeis-a356639.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
