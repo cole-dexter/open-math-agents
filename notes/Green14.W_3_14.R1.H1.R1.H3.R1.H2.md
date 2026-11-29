@@ -5,6 +5,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Step id: Green14.W_3_14.R1.H1.R1.H3.R1.H2
 - Lease: none
 - Proof branch: oma/Green14.W_3_14.R1.H1.R1.H3.R1.H2 (file proofs/Green14.W_3_14.R1.H1.R1.H3.R1.H2.lean, 288,132 bytes)
+- DUPLICATE, DO NOT SUBMIT: upstream PR 55484 by sprajs with this exact title was opened while this file was being checked (it was absent when work started).
 - Status: Verified locally with tools/oma.sh check (ACCEPTED, 24 min 44 s wall clock on the session container); upstream PR not yet opened
 
 ## Statement
