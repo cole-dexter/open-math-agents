@@ -917,3 +917,5 @@ open OMA.S_oeis_a296362 in
 theorem OMA.solution : type_of% @OMA.S_oeis_a296362.main := by
   rw [PowerSeries.eq_mul_inv_iff_mul_eq (by simp)]
   exact A296362H.main'
+
+-- The statement statements/oeis-a296362.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
