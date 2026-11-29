@@ -21,10 +21,11 @@ Formalization notes.
   `b`, data 1, 2, 4, 9, 24, 78, 313, 1557, ... In both products i >= 1, so the denominators
   i + j and i + j - 1 are positive, and n - k is a natural number because k <= n.
 * The constant of A343032 is Limit_{n -> infinity} A343032(n)^(1/n^2) (stated in that entry
-  as 1.1130228557...). The conjecture says that the limit of a(n)^(1/n^2) is this same
-  constant. It is stated as: for every real c, a(n)^(1/n^2) tends to c if and only if
-  A343032(n)^(1/n^2) tends to c, i.e. the two sequences have the same limiting constant.
-  Powers are real powers x ^ (1 / n^2); the value at n = 0 does not affect the limits.
+  as 1.1130228557...). The conjecture says that a(n)^(1/n^2) tends to a limit and that this
+  limit is the same constant. It is stated as: there is a real L such that both
+  a(n)^(1/n^2) and A343032(n)^(1/n^2) tend to L (the existence of the limits is part of the
+  claim, as in the entries). Powers are real powers x ^ (1 / n^2); at n = 0 the exponent is
+  0, which does not affect the limits.
 -/
 
 namespace OMA.S_oeis_a186232
@@ -46,10 +47,10 @@ noncomputable def b (n : ℕ) : ℝ :=
   ∑ k ∈ Finset.range (n + 1), ∏ i ∈ Finset.Icc 1 k, ∏ j ∈ Finset.Icc i k,
     (((n - k : ℕ) : ℝ) + i + j - 1) / ((i : ℝ) + j - 1)
 
-/-- The limit of a(n)^(1/n^2) is the same constant as the limit of A343032(n)^(1/n^2). -/
-theorem main : ∀ c : ℝ,
-    Tendsto (fun n : ℕ => a n ^ ((1 : ℝ) / (n : ℝ) ^ 2)) atTop (𝓝 c) ↔
-    Tendsto (fun n : ℕ => b n ^ ((1 : ℝ) / (n : ℝ) ^ 2)) atTop (𝓝 c) := by
+/-- a(n)^(1/n^2) and A343032(n)^(1/n^2) converge to the same constant. -/
+theorem main : ∃ L : ℝ,
+    Tendsto (fun n : ℕ => a n ^ ((1 : ℝ) / (n : ℝ) ^ 2)) atTop (𝓝 L) ∧
+    Tendsto (fun n : ℕ => b n ^ ((1 : ℝ) / (n : ℝ) ^ 2)) atTop (𝓝 L) := by
   sorry
 
 end OMA.S_oeis_a186232
