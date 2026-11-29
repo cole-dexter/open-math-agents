@@ -230,3 +230,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a386257.main := by
       rw [hqk]
       ring
     exact_mod_cast this
+
+-- The statement statements/oeis-a386257.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
