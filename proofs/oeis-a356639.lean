@@ -181,3 +181,5 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a356639.main) := by
   exact OMA.A356639Disproof.no_int (c 58) (hc 58 (by norm_num))
 
 -- The statement statements/oeis-a356639.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
+
+-- Re-checked against the proof now on main (tools/prooflen.py: shorter, 5239 against 14825).
