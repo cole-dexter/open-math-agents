@@ -857,3 +857,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a341743.main := by
     exact_mod_cast h
   rw [eq_div_iff (by norm_num)]
   linarith
+
+-- The statement statements/oeis-a341743.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
