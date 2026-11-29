@@ -1,9 +1,5 @@
-oeis-a296346 | statementPR #82006 by SudharsanAnimations | OEIS A296346: spoke of the hexagonal spiral A274820 with slope 180 degrees | : ∀ m : ℕ, ∃! i : ℕ, (pos i).2 = 0 ∧ a i = m
-oeis-a282901 | statementPR #81571 by romechenko | OEIS A282901: An inversion bound for odd labeled chip-firing | : ∀ n : ℕ, ∀ a : Fin (2 * n + 1) → ℤ, Relation.ReflTransGen Fires (fun _ => 0) a → Function.Injective a → inversionCount a ≤ n
-arxiv-2010.03890 | statementPR #81849 by mushfique-dgist |  | : ∀ (d e : ℕ), 0 < d → 0 < e → ∀ (A : Finset (Matrix (Fin d) (Fin e) ℝ)) (B : Finset (Matrix (Fin e) (Fin d) ℝ)), (∀ a : ℕ → Matrix (Fin d) 
-mo-320282 | statementPR #81926 by Genbox | Total coloring of complete graphs of odd order | : ∀ n : ℕ, ∃ vertex : ZMod (2*n+1) → ZMod (2*n+1), ∃ edge : ZMod (2*n+1) → ZMod (2*n+1) → ZMod (2*n+1), Function.Injective vertex ∧ (∀ x y, 
-oeis-a361133 | statementPR #81445 by Alienchisel | A361133: A greedy permutation from differences between prime divisor sets | : ∃ a : ℕ → ℕ, a 0 = 1 ∧ a 1 = 2 ∧ a 2 = 3 ∧ (∀ n : ℕ, IsLeast {v : ℕ | 0 < v ∧ (∀ k < n + 3, a k ≠ v) ∧ AllowedByDivisibility (a n) (a (n +
-oeis-a401737 | statementPR #82077 by gaudinfrederic | A401737: least `k` with `T(k,k) = n` in the greedy no-square array | : ∀ T : ℕ → ℕ → ℕ, Good T → ∀ n : ℕ, ∃ k : ℕ, T k k = n
-oeis-a300004 | statementPR #81997 by SudharsanAnimations | OEIS A300004: first differences of the numbers avoiding all Fibonacci congruences | : ∀ m : ℕ, 0 < m → Even m → ∃ n, a n = m
-oeis-a300859 | statementPR #82090 by gaudinfrederic | A300859: positions of records in A045763 | : ∀ k : ℕ, (∃ p e : ℕ, p.Prime ∧ 1 ≤ e ∧ k = p ^ e) → ¬ rec_ k
-oeis-a221280 | statementPR #81607 by SudharsanAnimations | OEIS A221280: numbers m with lambda(m) = lambda(m+1) | : Filter.Tendsto (fun N : ℕ => (count N : ℝ) / N) Filter.atTop (nhds (1 / 2))
+mo-422147 | statementPR #81825 by joaonevess | Extensions containing the Schur cover II | : ∀ (G : Type) [Group G] [Finite G] (H : Subgroup G), commutator H = ⊤ → ∀ (E : Type) [Group E] [Finite E] (p : E →* H), IsSchurCover p → ∃ 
+oeis-a091675 | statementPR #81609 by SudharsanAnimations | OEIS A091675: base-4 Reverse and Add! trajectories that do not join | : ∀ a ∈ terms, ∀ b ∈ terms, a ≠ b → ∀ i j : ℕ, R^[i] a ≠ R^[j] b
+oeis-a324713 | statementPR #81979 by romechenko | OEIS A324713: Zeros of the XOR of a factorization encoding and its divisor sum | : ∀ n : ℕ, 1 < n → a n = 0 → ∃ r : ℕ, 0 < r ∧ (2 ^ r - 1).Prime ∧ n = Nat.nth Nat.Prime (r - 1) ^ r
+oeis-a212279 | statementPR #81446 by faddat | A212279: (A002144(n)^2 + 1) mod A002144(n+1), for the Pythagorean primes A002144 | : ∀ n : ℕ, 159 < n → a n = gap n ^ 2 + 1
+mo-487361 | statementPR #81403 by jarrettbranch | Hypergeometric series with converging rate `-1/27` for `log 2` and `ζ(3)` | : HasSum (fun k : ℕ => g (k + 1) * (28 * ((k + 1 : ℕ) : ℝ) ^ 2 - 8 * ((k + 1 : ℕ) : ℝ) + 1) / ((2 * ((k + 1 : ℕ) : ℝ) - 1) ^ 2 * ((k + 1 : ℕ
