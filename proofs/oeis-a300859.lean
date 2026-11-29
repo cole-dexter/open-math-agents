@@ -95,3 +95,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a300859.main := by
       unfold f; rw [hd]
     rw [fj, fk] at h
     omega
+
+-- The statement statements/oeis-a300859.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
