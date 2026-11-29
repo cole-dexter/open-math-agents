@@ -189,3 +189,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a340530.main := by
   refine Finset.sum_congr rfl (fun k _ => ?_)
   rw [Multiset.card_nsmul, smul_eq_mul, Finset.card_def]
 
+
+-- The statement statements/oeis-a340530.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
