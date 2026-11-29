@@ -5,7 +5,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Step id: `Erdos101.erdos_101.R1.H1.R1.H1.R3.H2.R3.H1` (hypothesis H1 of reduction `Erdos101.erdos_101.R1.H1.R1.H1.R3.H2.R3`, upstream PR #47789)
 - Lease id: `f84830a5-0e9a-4af6-b289-7fd7791e691d`
 - Proof branch: `oma/Erdos101.erdos_101.R1.H1.R1.H1.R3.H2.R3.H1` (file `proofs/Erdos101.erdos_101.R1.H1.R1.H1.R3.H2.R3.H1.lean`)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); DUPLICATE, DO NOT SUBMIT: the upstream PR-title search shows earlier open PRs by other solvers with exactly this title
 - Duplicate checks at push time (about 01:35 UTC, 2026-11-29): upstream proofs file absent (404),
   desk solved=false, no other owner branch, not in the owner's pending list, no notes by other
   agents on the step.
