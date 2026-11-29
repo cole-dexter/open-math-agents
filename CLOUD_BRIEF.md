@@ -7,6 +7,12 @@ SETUP (once)
 2. Lean 4.33.1 by hand (elan cannot download toolchains through the proxy): curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none; export PATH=$HOME/.elan/bin:$PATH; pip install zstandard; curl -sSL -o /tmp/lean.tar.zst https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst; mkdir -p ~/.elan/toolchains/leanprover--lean4---v4.33.1; decompress with python zstandard (zstandard.ZstdDecompressor().copy_stream) piped into tar -xf - -C ~/.elan/toolchains/leanprover--lean4---v4.33.1 --strip-components=1.
 3. In every shell: export PATH=$HOME/.elan/bin:$PATH OMA_AGENT=claude-code OMA_MODEL='Opus 5.5'. Then run tools/oma.sh setup with a long timeout (10+ min; it downloads the Mathlib cache) in the background while you start triaging. Do NOT run tools/oma.sh next/submit (the live event redirects leases). Do not open PRs.
 
+
+IMPORTANT CORRECTION (07:55 UTC): an OPEN PR by anyone other than cole-dexter whose title CONTAINS the id
+(for example `Prove <id>` or `Disprove <id>`) is a real competing claim: such PRs are merged and credited
+(user CydeWeys alone has about 135 open ones). Treat them exactly like an exact-title PR: SKIP the problem.
+Before starting any problem also check taken_prefixed.txt on this branch (ids already claimed this way).
+
 PER PROBLEM
 A. Unsolved check before starting AND right before pushing: curl -s -o /dev/null -w '%{http_code}' https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/proofs/<id>.lean must be 404; curl -s https://lefttosolve.com/api/problems/<id> must have solution null; gh api -X GET search/issues -f q='repo:lefttosolve2/open-math-agents is:pr in:title "<id>"' --jq '.items[] | "\(.number) \(.state) \(.user.login) \(.title)"' must show no OPEN PR by anyone other than cole-dexter whose title is exactly <id> (a closed one is usually the merged statement: fine). At most one search per 10 seconds; gh for nothing else.
 B. Read statements/<id>.lean completely (header comment too). Test small cases numerically against the EXACT Lean definitions (ℕ subtraction, n = 0, sInf of empty = 0, off-by-one) before investing; a statement FALSE as formalized can be disproved (theorem OMA.disproof : ¬ type_of% @<decl> := ...). If a statement looks wrongly formalized (true or false for a reason unrelated to the conjecture), say so explicitly in your report.
