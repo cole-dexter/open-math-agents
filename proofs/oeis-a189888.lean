@@ -192,3 +192,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a189888.main := by
   intro hD
   exact OMA.Aux_oeis_a189888.records_infinite A139602
     (fun n hn => OMA.Aux_oeis_a189888.A139602_gt hD n hn)
+
+-- The statement statements/oeis-a189888.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
