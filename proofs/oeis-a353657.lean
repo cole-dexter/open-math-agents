@@ -289,3 +289,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a353657.main := by
     have h1 : M ≤ |M| := le_abs_self M
     have h2 : -M ≤ |M| := neg_le_abs M
     omega
+
+-- The statement statements/oeis-a353657.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
