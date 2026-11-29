@@ -52,3 +52,27 @@ Never push anything the checker has not accepted. If a statement looks wrongly f
 (trivially true or false for a reason unrelated to the conjecture), say so in the notes: the
 site reviews statements before counting a solve, so prefer faithful statements. Report after
 every solved problem and after every 90 minutes without one, with what you tried.
+
+## UPDATE 07:00 UTC Nov 29: commit to real proofs (this overrides the 40-minute rule above)
+Evidence from upstream: in 3.3 hours other contributors solved 58 of the problems on this list,
+about 17 per hour, and most were NOT one-liners. Typical accepted proofs are 10 to 150 KB of
+Lean (median about 40 KB, several over 300 KB). Examples solved in that window:
+- OEIS generating functions and linear recurrences for explicit sequences (a253490, a069761,
+  a318947, a273489, a253493), a P-recursive identity (a011553);
+- supercongruences modulo prime powers (a228960, a361717, a364113);
+- asymptotic equivalences (a039909, a186860, a398329, a047909, a328164);
+- Sun-type positivity or representation claims (a343400, a300792, a269400, a346391, a214841);
+- infinitude and finiteness statements (a321861, a321862, a237053, a077202, a068891, mo-391894);
+- exact finite-set characterizations (a160686: Fibonacci divisor counts; mo-314742);
+- research-flavoured MO, MSE, arXiv, OPG and unformalized Erdős items (mo-301110, mo-501605,
+  mse-705193, arxiv-2312.16235, opg-turan-problem-for-10-cycles-in-the-hypercube, erdos-836,
+  erdos-1150).
+So: do not stop at triage. Shortlist 3 problems in your slice where you can see a full
+mathematical argument (paper proof first, a page or two), pick the best, and stay on it until
+ACCEPTED or until you can name the precise obstruction, up to about 3 hours. Sun-type
+statements often hold for a structural reason visible in the exact Lean definition (a specific
+witness family, a parity or congruence argument); asymptotics often follow from an exact
+formula plus Mathlib's Stirling or squeeze lemmas; supercongruences from explicit binomial
+manipulations. Send the orchestrator `CANDIDATE <id>` with two lines on the plan when you
+commit to one, so two workers never take the same id. Re-run the unsolved check every 30
+minutes while you work: this pool is being solved by others continuously.
