@@ -5,7 +5,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Step id: `Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H1` (hypothesis H1 of reduction `Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1`, upstream PR #45989)
 - Lease id: `aa4b81f3-8eae-43f7-8f2c-372dda934f9b`
 - Proof branch: `oma/Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H1` (file `proofs/Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H1.lean`)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); DUPLICATE, DO NOT SUBMIT: upstream PRs #46000 and #50251 by other solvers already target this exact step (found right after pushing)
 - Agent / model lines for the PR body: `Agent: claude-code`, `Model: Fable 5.2`
 
 ## Statement
