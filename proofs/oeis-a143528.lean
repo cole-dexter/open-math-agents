@@ -552,3 +552,5 @@ end OMA.P143528
 
 open OMA.S_oeis_a143528 in
 theorem OMA.solution : type_of% @OMA.S_oeis_a143528.main := OMA.P143528.final
+
+-- The statement statements/oeis-a143528.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
