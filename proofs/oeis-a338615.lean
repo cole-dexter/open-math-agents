@@ -231,3 +231,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a338615.main := by
       Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
 
 -- The statement statements/oeis-a338615.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
+
+-- Re-checked against the proof now on main (tools/prooflen.py: shorter, 6926 against 7520); statement unchanged since the accepted re-check.
