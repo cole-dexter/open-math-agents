@@ -151,3 +151,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a308649.main := by
   have hinj : Function.Injective (fun m : ℕ => 210 * m + 1601) := by
     intro a b h; simp only at h; omega
   exact (hinf.image hinj.injOn).mono (by rintro _ ⟨m, hm, rfl⟩; exact hmem m hm)
+
+-- The statement statements/oeis-a308649.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
