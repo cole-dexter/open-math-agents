@@ -270,3 +270,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a398545.main := by
       rw [hset, Finset.card_erase_of_mem hqm, hP.1]
     rw [← hcount]
     exact Nat.nth_count hGq
+
+-- The statement statements/oeis-a398545.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
