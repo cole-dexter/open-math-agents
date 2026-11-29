@@ -227,3 +227,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a095205.main := by
     rw [card_d, ← hS]
     have : 1 ≤ S.card := Finset.card_pos.2 ⟨13, h13⟩
     omega
+
+-- The statement statements/oeis-a095205.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
