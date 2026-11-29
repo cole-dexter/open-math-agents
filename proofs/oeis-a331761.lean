@@ -309,3 +309,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a331761.main := by
                                linarith
   simp only [Pi.div_apply]
   field_simp
+
+-- The statement statements/oeis-a331761.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
