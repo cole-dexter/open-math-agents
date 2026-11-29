@@ -122,3 +122,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a396324.main := by
     exact this (Or.inr ⟨2, 3, Nat.prime_two.prime, by norm_num, by norm_num⟩)
 
 -- The statement statements/oeis-a396324.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
+
+-- Re-checked against the proof now on main (tools/prooflen.py: shorter, 3503 against 4209).
