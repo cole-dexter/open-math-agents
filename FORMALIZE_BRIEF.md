@@ -52,3 +52,12 @@ you already did setup in this session, reuse it (git fetch --depth 1 upstream ma
    statement encodes it (offsets!), check time, and one paragraph on the proof. Then continue with the next
    candidate. Hourly one-paragraph progress messages otherwise. Budget about 4 hours. Never open PRs, never
    push main, gh only for the search in step 1.
+
+## Addendum (09:55 UTC): rival statement PRs
+Another contributor is mass-filing statement PRs for this same pool (often within an hour). Re-run the step 1 search
+right before you push, AND every time you finish a big piece of work. If someone else's statement PR for your id
+appears: do not push your statement. Fetch theirs (git fetch --depth 1 upstream refs/pull/<N>/head:refs/tmp/s<N>;
+git show refs/tmp/s<N>:statements/<id>.lean > statements/<id>.lean), port your proof to THEIR exact statement, check it
+with tools/check.sh proofs/<id>.lean against their file, push it on branch oma/<id>-sp, and report
+`PROOF-READY <id>` with their statement PR number. If their statement is misformalized, report that instead of
+exploiting it. Report FORMALIZED+SOLVED as soon as both checks pass; the orchestrator files the PRs within minutes.
