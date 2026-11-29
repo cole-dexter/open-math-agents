@@ -26,3 +26,10 @@ Per candidate (fast triage, deep work only on promising ones; ~60-90 min max per
 6. Report IMMEDIATELY to session_01DpPJSkQUFByURmtgKz1Bpk (send_message): first line `PROOF-READY <id>`,
    then branch, statement PR number, check time, one paragraph proof idea. Then continue. Budget ~2.5 h.
    Never open PRs, never push main.
+
+## Addendum (10:20 UTC): faithfulness gate before proving
+Before proving, compare the statement PR's theorem main with the catalogued problem text
+(curl -s https://lefttosolve.com/api/problems/<id> | statement field). If the statement does NOT capture the
+question (e.g. it proves only the worked example, a finite range like n <= 5, a known recursion instead of the asked
+closed form, or a bare arithmetic check of an open-ended 'is it accidental?' question), do NOT prove or push it:
+report it as WEAK-STATEMENT <id> with one line of reason. The owner's rule: never exploit a misformalization.
