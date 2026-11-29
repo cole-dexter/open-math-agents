@@ -121,3 +121,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a342645.main := by
       A342645Aux.S_natDeg]; ring
   · unfold A342645Aux.P
     rw [Polynomial.leadingCoeff_mul, (monic_descPochhammer ℚ m).leadingCoeff, one_mul, A342645Aux.S_lc]
+
+-- The statement statements/oeis-a342645.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
