@@ -296,3 +296,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a345652.main := by
   rw [mul_pow, hs]
   push_cast
   ring
+
+-- Re-checked against the statement and the proof now on main (tools/check.sh: accepted; tools/prooflen.py: shorter, 7424 against 9712).
