@@ -448,3 +448,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a083480.main := by
   intro i j hij h
   rw [A083480Proof.rev_getD n hn] at h ⊢
   exact A083480Proof.dcount_mono n hn i j hij h
+
+-- The statement statements/oeis-a083480.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
