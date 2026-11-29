@@ -68,10 +68,10 @@ int main(int argc,char**argv){ N=atoi(argv[1]); heur=atoi(argv[2]); int r1=atoi(
   rowsOf.assign(N,{}); for(size_t i=0;i<rows.size();i++) for(int p=0;p<N;p++) if(rows[i][p]) rowsOf[p].push_back(i);
   S s; for(int p=0;p<N;p++) if(p<=r1||p>=r2) s.cand.set(p);
   choose(s,r1); choose(s,r2);
-  nodes.reserve(2000000);
-  for(int i=7;i<argc;i++){ string e=argv[i]; int v=atoi(e.c_str()+1); if(e[0]=='r') choose(s,v); else s.cand.reset(v);}
+  for(int i=7;i<argc;i++){ int x=atoi(argv[i]+1); if(argv[i][0]=='+') choose(s,x); else if(argv[i][0]=='-') s.cand.reset(x); else {fprintf(stderr,"bad preset\n"); return 3;} }
+  nodes.reserve(4000000);
   int root=build(s);
-  {int id=root; while(nodes[id].type==1) id=nodes[id].l; if(nodes[id].type==2){ int l=nodes[id].l,r=nodes[id].r; fprintf(stderr,"rootsplit p=%d red=%d blue=%d\n",nodes[id].p,nodes[l].splits,nodes[r].splits); int a=l; while(nodes[a].type==1) a=nodes[a].l; if(nodes[a].type==2) fprintf(stderr," red-> p=%d red=%d blue=%d\n",nodes[a].p,nodes[nodes[a].l].splits,nodes[nodes[a].r].splits); a=r; while(nodes[a].type==1) a=nodes[a].l; if(nodes[a].type==2) fprintf(stderr," blue-> p=%d red=%d blue=%d\n",nodes[a].p,nodes[nodes[a].l].splits,nodes[nodes[a].r].splits);} }
+  if(getenv("DUMP")){ int D=atoi(getenv("DUMP")); function<void(int,int,string)> dump=[&](int id,int d,string path){ Node&n=nodes[id]; if(n.type==0) return; if(n.type==1){ dump(n.l,d,path+" f"+to_string(n.p)); return; } fprintf(stderr,"%*s%s | split %d: total %d red %d blue %d\n",2*d,"",path.c_str(),n.p,n.splits,nodes[n.l].splits,nodes[n.r].splits); if(d<D){ dump(n.l,d+1,"+"+to_string(n.p)); dump(n.r,d+1,"-"+to_string(n.p)); } }; dump(root,0,""); return 0; }
   emit(root,1);
   printf("L %zu\n", tape.size());
   fprintf(stderr,"splits=%zu height=%d gates=%d maxTopDepth=%d maxGateHeight=%d\n",tape.size(),nodes[root].height,ngates,maxTop,maxGate);
