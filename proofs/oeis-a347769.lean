@@ -192,3 +192,5 @@ end OMA.A347769Aux
 open OMA.S_oeis_a347769 in
 theorem OMA.solution : type_of% @OMA.S_oeis_a347769.main :=
   OMA.A347769Aux.main_aux
+
+-- The statement statements/oeis-a347769.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
