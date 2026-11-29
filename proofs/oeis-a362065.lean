@@ -121,3 +121,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a362065.main := by
       omega
     · intro hn
       omega
+
+-- The statement statements/oeis-a362065.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
