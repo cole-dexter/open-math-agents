@@ -224,3 +224,5 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a391959.main := by
     rw [mul_comm k (3 ^ m')]
     push_cast
     ring
+
+-- The statement statements/oeis-a391959.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
