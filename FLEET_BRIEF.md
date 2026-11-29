@@ -23,3 +23,6 @@ E. When ACCEPTED (re-run the duplicate checks first): do NOT run `tools/oma.sh s
 F. Reductions are a last resort: only for a step you studied seriously, with fewer than 3 existing reductions, and only when your file proves genuinely new lemmas that remove real difficulty.
 
 Stop after about 5 hours or when your slice has no tractable steps left. FINAL MESSAGE (also send it to the orchestrating session): every step pushed (id, branch, summary), steps skipped as taken, and the roots you judged hopeless with one line why.
+
+## Priority update (owner request: balance solvability and significance)
+targets.json is now sorted by a `priority` field (higher first) combining the significance of the root problem (source, prize) with solvability (lower difficulty, few `remaining_in_root` steps, shallow depth). Re-fetch it. Within your slice work in priority order, but still triage: skip steps that hide a full research paper. Prefer roots where proving your step CLOSES the whole known theorem (`remaining_in_root` 1 or 2): those results get a journal-style paper, so write the notes file as a complete paper draft (abstract, introduction with attribution, statement, proof, relation to the literature, references).
