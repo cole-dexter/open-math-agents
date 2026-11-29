@@ -1,0 +1,10 @@
+oeis-a355240 | statementPR #82067 by gaudinfrederic | A355240: step counts until the Collatz orbit of `k > 4` returns to `k ± 1` | : {L : ℕ | ∃ k : ℕ, Counted k L} = ({3, 8, 13, 44, 75, 88, 101, 119} : Set ℕ)
+mo-360277 | statementPR #81927 by joaonevess |  | : ∀ n (hn : 0 < n) (A : Matrix (Fin n) (Fin n) ℝ), A ∈ orthogonalGroup (Fin n) ℝ → (∀ i, RowMax hn A i < 1) → A ∈ closure {B | B ∈ orthogona
+oeis-a218333 | statementPR #81895 by romechenko | OEIS A218333: The first qualifying isolated prime is never first overall | : ∀ n : ℕ, 2 ≤ n → ∃ p : ℕ, IsLeast {r : ℕ | Qualifies n r} p ∧ ∃ q < p, Isolated n q
+oeis-a091849 | statementPR #82083 by max-otc | OEIS A091849 | : ∀ n : ℕ, 7 ≤ n → n ≤ 23 → a n ≤ n
+mo-241747 | statementPR #81900 by Aryan-Poonacha | Almost invariant half space for a dual of a restricted operator | : ∀ (𝕜 X : Type*) [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X], ¬ FiniteDimensional 𝕜 X → ∀ (T : X →L[𝕜] X) (W : Su
+oeis-a257918 | statementPR #81640 by SudharsanAnimations | OEIS A257918: differences d(n) of Rule 1 with a(1) = 2 and d(1) = 2 | : Set.BijOn d {n | 1 ≤ n} {z : ℤ | z ≠ 0}
+oeis-a306657 | statementPR #81491 by romechenko | OEIS A306657: Primary Carmichael numbers with unbounded prime-factor counts | : Set.Infinite {k : ℕ | 3 ≤ k ∧ ∃ m : ℕ, IsPrimary m ∧ m.primeFactors.card = k}
+mo-414791 | statementPR #81468 by jarrettbranch | `w^4 + x^4 + y^2 + z^2` over a number field | : (∀ (K : Type) [Field K] [NumberField K] (a : K), (∀ σ : K →+* ℝ, 0 ≤ σ a) → ∃ w x y z : K, a = w ^ 4 + x ^ 4 + y ^ 2 + z ^ 2) ∧ (∀ n : ℕ, 
+mo-290928 | statementPR #81643 by marcusbuffett | Integrability of the Caputo remainder kernel | : ∀ (x : ℝ → ℝ), Differentiable ℝ x → ∀ (t₀ t α : ℝ), t₀ < t → 0 < α → α < 1 → MeasureTheory.IntegrableOn (fun τ => (x t - x τ) ^ 2 / (t - τ
+oeis-a264946 | statementPR #81629 by SudharsanAnimations | OEIS A264946: 3 X n arrays with n copies of each of 0, 1, 2, no equal horizontal neighbors | : (∀ n : ℕ, 1 ≤ n → R n (fun k => (a (n + k) : ℤ)) = 0) ∧ Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (3 : 

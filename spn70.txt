@@ -1,0 +1,10 @@
+mo-422147 | statementPR #81825 by joaonevess | Extensions containing the Schur cover II | : ∀ (G : Type) [Group G] [Finite G] (H : Subgroup G), commutator H = ⊤ → ∀ (E : Type) [Group E] [Finite E] (p : E →* H), IsSchurCover p → ∃ 
+mo-129067 | statementPR #81955 by mushfique-dgist |  | : ∀ (K : Type u) [Field K], (∀ (n k : ℕ+) (A B : Mat K n), rankDist (amplify k A) (amplify k B) = rankDist A B) ∧ (∀ (n : ℕ+) (A : Mat K n),
+oeis-a257339 | statementPR #81641 by SudharsanAnimations | OEIS A257339: clockwise spiral with each number coprime to its eight neighbors | : ∀ m : ℕ, 0 < m → ∃ n : ℕ, m ∈ tab n
+oeis-a178791 | statementPR #81525 by Ciphore | A178791: arithmetic mean of (2k+1)(-1)^k A_k, where A_k are the Apéry numbers A005259 | : (∀ n : ℕ, 1 ≤ n → (n : ℤ) ∣ weightedSum n) ∧ (∀ p : ℕ, p.Prime → 3 < p → a p ≡ (p : ℤ) * legendreSym 3 p [ZMOD (p : ℤ) ^ 3]) ∧ (∀ p : ℕ, ∀
+oeis-a326929 | statementPR #82099 by gaudinfrederic | A326929: numbers whose divisors and arithmetic mean of divisors are | : ∀ t : ℕ, 10 < t → spec t → ∃ a : ℕ, inA a ∧ (t = (4 * 10 ^ a - 7) / 3 ∨ t = (8 * 10 ^ a - 14) / 3)
+mo-199402 | statementPR #81454 by Genbox | Sum of perfect powers divided by n(n+1)(2n+1) | : ∀ n : ℕ, 1 ≤ n → A 1 n = 1 / 6 ∧ A 2 n = (3 * (n : ℚ) ^ 2 + 3 * n - 1) / 30 ∧ A 3 n = (3 * (n : ℚ) ^ 4 + 6 * n ^ 3 - 3 * n + 1) / 42 ∧ A 4
+mo-345359 | statementPR #81859 by marcusbuffett |  | : ∀ (R : Type) [CommRing R] [Nontrivial R], ringChar R ≠ 0 → ∀ n : ℕ, 2 ≤ n → ∃ a : Fin n → R, (∀ i, a i ≠ 0) ∧ ∑ i, a i = ∏ i, a i
+oeis-a234516 | statementPR #81628 by SudharsanAnimations | OEIS A234516: composite numbers sorted by decreasing alpha-deviation from primality | : ∀ m n : ℕ, 2 ≤ m → ¬ m.Prime → 2 ≤ n → ¬ n.Prime → m ≠ n → alpha m ≠ alpha n
+mo-250339 | statementPR #81261 by Genbox | Closed form of a series with doubly exponential decay | : ∀ a b : ℝ, 1 < a → 1 < b → Summable (fun i : ℕ => a ^ i * (1 / b) ^ (2 ^ i))
+oeis-a282529 | statementPR #82082 by romechenko | OEIS A282529: Irrationality, transcendence, and decimal normality of a factorial product | : Irrational value ∧ Transcendental ℚ value ∧ DecimalNormal value

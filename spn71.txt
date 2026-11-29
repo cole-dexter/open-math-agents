@@ -1,0 +1,9 @@
+mo-408357 | statementPR #81894 by Aryan-Poonacha | Join of two projections as a sum of orthogonal projections | : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (P Q : H →L[ℂ] H), IsStarProjection P → IsStarProjection Q →
+oeis-a289233 | statementPR #82015 by SudharsanAnimations | OEIS A289233: disjoint unit triangles in a triangular point grid | : ∀ n : ℕ, 1 ≤ n → a n = (n * (n + 1) - ((n + 3) % 12) / 6) / 6
+mo-92596 | statementPR #81904 by marcusbuffett | Perfect matching in a vertex-transitive hypergraph | : ∀ (r : ℕ) (V : Type) [Fintype V] [DecidableEq V] (E : Set (Fin r → V)), E.Nonempty → VertexTransitive E → HasPerfectMatching E
+oeis-a256557 | statementPR #81615 by SudharsanAnimations | OEIS A256557: a(n) = A166133(n)^2 - 1 | : (∀ k : ℕ, (cand (tab k)).Nonempty) ∧ (∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m ^ 2 - 1)
+mo-245556 | statementPR #81258 by Genbox | Another generalized Lehmer-Euler conjecture | : ((Finset.Icc 2 300).filter (fun n => ¬ n.Prime ∧ Nat.totient n ∣ 1 * (n - 1)) = ∅) ∧ ((Finset.Icc 2 300).filter (fun n => ¬ n.Prime ∧ Nat.
+oeis-a352797 | statementPR #81931 by romechenko | OEIS A352797: Prime signatures of divisor-record positions | : ∀ k : ℕ, IsRecordIndex k → Odd k ∧ ∀ p q : ℕ, p.Prime → q.Prime → 2 < p → p < q → k.factorization q ≤ k.factorization p
+mo-321862 | statementPR #82045 by Genbox | Euler's quadratic progression of forty distinct primes | : (∀ n ∈ Finset.Icc 1 40, Nat.Prime (n ^ 2 - n + 41)) ∧ Set.InjOn (fun n : ℕ => n ^ 2 - n + 41) (Set.Icc 1 40)
+mo-203435 | statementPR #81485 by Genbox | Infinitely many solutions of x^2 = 4 + 8 y^2 + 13 z^2 | : Set.Infinite {p : ℕ × ℕ × ℕ | 0 < p.1 ∧ 0 < p.2.1 ∧ p.2.1 = p.2.2 ∧ p.1 ^ 2 = 4 + 8 * p.2.1 ^ 2 + 13 * p.2.2 ^ 2}
+mo-396909 | statementPR #81985 by jarrettbranch | Sophomore's dream, sine, and the golden ratio | : ∫ x in Set.Ioi (0 : ℝ), Real.sin (x ^ (-x)) < (1 + Real.sqrt 5) / 2

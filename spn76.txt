@@ -1,0 +1,9 @@
+mo-394762 | statementPR #81421 by mushfique-dgist |  | : (∀ (R U : Type*) [Ring R] [AddCommGroup U] [Module R U] [IsSimpleModule R U] (φ : Module.End (Module.End R U) U) (X : Finset U), ∃ r : R, 
+mo-203728 | statementPR #81131 by Genbox | Expected number of left-to-right minima of a random permutation is the harmonic number | : ∀ n : ℕ, 1 ≤ n → n ≤ 5 → (∑ σ : Equiv.Perm (Fin n), (lrm σ : ℚ)) = (n.factorial : ℚ) * ∑ k ∈ Finset.range n, (1 : ℚ) / (k + 1)
+oeis-a342401 | statementPR #82096 by gaudinfrederic | A342401: record-setters for the number of distinct sums of distinct | : {k : ℕ | 1 ≤ k ∧ rec_ k} = {k : ℕ | han k ∧ k ≠ 3 ∧ k ≠ 10}
+oeis-a368133 | statementPR #81815 by romechenko | OEIS A368133: A greedy permutation from earlier prime divisors | : ∃ a : ℕ → ℕ, FollowsRule a ∧ ∀ m : ℕ, 0 < m → ∃ n, a n = m
+oeis-a338059 | statementPR #82030 by SudharsanAnimations | OEIS A338059: the Enots Wolley sequence with the missing prime powers interpolated | : (∀ n m : ℕ, 1 ≤ n → 1 ≤ m → a n = a m → n = m) ∧ (∀ v : ℕ, 1 ≤ v → ∃ n : ℕ, 1 ≤ n ∧ a n = v)
+mo-194409 | statementPR #81122 by Genbox | Polynomial expressions of roots of unity with integer norm | : (∀ w : ℂ, w ^ 7 = 1 → ∃ n : ℕ, ‖w ^ 3 + w + 1‖ ^ 2 = (n : ℝ)) ∧ (∀ w : ℂ, w ^ 13 = 1 → ∃ n : ℕ, ‖w ^ 6 + w ^ 5 + w ^ 2 + 1‖ ^ 2 = (n : ℝ))
+oeis-a341362 | statementPR #82098 by gaudinfrederic | A341362: first starts of `n` consecutive integers with equal Collatz | : ∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, Nat.iterate collatz t n = 1
+arxiv-2605.02186 | statementPR #81898 by mushfique-dgist |  | : ∀ (n : ℕ) (Φ Q : Symbol n) (T : Hardy n →L[ℂ] Hardy n), BoundedSymbol Φ → FiniteBP Q → (∀ᵐ x ∂AddCircle.haarAddCircle, Φ x = Q x * (Φ x)ᴴ)
+mo-378234 | statementPR #81422 by Aryan-Poonacha | Approximating compactly supported L² functions by Schwartz functions supported in the supp | : ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n) → ℂ), MemLp f 2 → HasCompactSupport f → ∃ g : ℕ → SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ, Tendst
