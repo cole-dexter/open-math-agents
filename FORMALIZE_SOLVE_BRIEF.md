@@ -81,8 +81,8 @@ Python mirror) and compare with the OEIS data AND with the conjectured formula.
 - Do NOT run `tools/oma.sh next` (redirected to event problems until 17:00 UTC). No leases.
 
 ## Hand-off
-Push the statement alone to fork branch `oma-st/<id>` (one file changed) and the proof alone
-to `oma/<id>` (one file changed, branch from upstream main, statement NOT included), notes to
+Push the statement alone to fork branch `oma/<id>` (one file changed) and the proof alone
+to `oma-proof/<id>` (one file changed, branch from upstream main, statement NOT included; this is the naming the merged upstream examples use), notes to
 `fable-notes/<id>`. Then message the orchestrator: `PUSHED STATEMENT+PROOF <id>` with one
 paragraph: definition used, the claim, proof idea, how many terms you cross-checked. The
 orchestrator opens the statement PR at once and the proof PR right after. Send
