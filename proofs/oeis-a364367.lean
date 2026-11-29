@@ -753,3 +753,5 @@ open OMA.S_oeis_a364367 in
 theorem OMA.solution : type_of% @OMA.S_oeis_a364367.main := by
   intro n
   exact OMA.A364367Aux.final n
+
+-- The statement statements/oeis-a364367.lean is now merged upstream; this proof was re-checked against it (tools/check.sh: accepted).
