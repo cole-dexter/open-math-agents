@@ -126,20 +126,123 @@ theorem L14_Q_ones (L t : ℕ) (ht : t ≤ L) (x : ℤ) :
 
 /-! ## Step 4: facts about A347205 -/
 
+/-- Helper for L15: `a(2^t - 1) = 1`. -/
+theorem L15h_ones (t : ℕ) : a (2 ^ t - 1) = 1 := by
+  induction t with
+  | zero => simpa using L05_a_zero
+  | succ t ih =>
+    have h1 := Nat.one_le_two_pow (n := t)
+    have e : 2 ^ (t + 1) - 1 = 2 * (2 ^ t - 1) + 1 := by rw [pow_succ]; omega
+    rw [e, L05_a_odd, ih]
+
+/-- Helper: odd form of `2^(t+1) - 1`. -/
+theorem L15h_odd (t : ℕ) : 2 ^ (t + 1) - 1 = 2 * (2 ^ t - 1) + 1 := by
+  have h1 := Nat.one_le_two_pow (n := t)
+  rw [pow_succ]; omega
+
 /-- L15. `a(2^m (2^t - 1)) = C(t+m, t)`. -/
 theorem L15_a_binom (m t : ℕ) : a (2 ^ m * (2 ^ t - 1)) = (t + m).choose t := by
-  sorry
+  induction t generalizing m with
+  | zero => simpa using L05_a_zero
+  | succ t iht =>
+    induction m with
+    | zero => simpa using L15h_ones (t + 1)
+    | succ m ihm =>
+      have hodd := L15h_odd t
+      have hpos : 0 < 2 ^ m * (2 ^ (t + 1) - 1) := by
+        rw [hodd]; positivity
+      have e1 : 2 ^ (m + 1) * (2 ^ (t + 1) - 1) = 2 * (2 ^ m * (2 ^ (t + 1) - 1)) := by
+        rw [pow_succ]; ring
+      have hv : padicValNat 2 (2 ^ m * (2 ^ (t + 1) - 1)) = m := by
+        rw [padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,
+          padicValNat.eq_zero_of_not_dvd (by omega), add_zero]
+      have e2 : 2 ^ m * (2 ^ (t + 1) - 1) - 2 ^ m = 2 ^ (m + 1) * (2 ^ t - 1) := by
+        rw [hodd, mul_add, mul_one, Nat.add_sub_cancel, pow_succ]; ring
+      rw [e1, L05_a_even _ hpos, hv, ihm, e2, iht (m + 1),
+        show t + 1 + (m + 1) = (t + m + 1) + 1 by ring, Nat.choose_succ_succ,
+        show t + 1 + m = t + m + 1 by ring, show t + (m + 1) = t + m + 1 by ring]
+      ring
+
+/-- Helper for L16: `v(2^s M + y) = v(y)` for `0 < y < 2^s`. -/
+theorem L16h_v (s M y : ℕ) (h0 : 0 < y) (hy : y < 2 ^ s) :
+    padicValNat 2 (2 ^ s * M + y) = padicValNat 2 y := by
+  induction s generalizing y with
+  | zero => simp at hy; omega
+  | succ s ih =>
+    rcases Nat.even_or_odd' y with ⟨y', rfl | rfl⟩
+    · have hy0 : 0 < y' := by omega
+      have hy' : y' < 2 ^ s := by rw [pow_succ] at hy; omega
+      have e : 2 ^ (s + 1) * M + 2 * y' = 2 * (2 ^ s * M + y') := by rw [pow_succ]; ring
+      rw [e, padicValNat.mul two_ne_zero (by omega), padicValNat.mul two_ne_zero (by omega),
+        ih y' hy0 hy']
+    · have e : 2 ^ (s + 1) * M + (2 * y' + 1) = 2 * (2 ^ s * M + y') + 1 := by
+        rw [pow_succ]; ring
+      rw [e, padicValNat.eq_zero_of_not_dvd (by omega),
+        padicValNat.eq_zero_of_not_dvd (by omega)]
+
+/-- Helper for L16: the even step of the recursion below a block of `s` low bits. -/
+theorem L16h_even (s M y : ℕ) (h0 : 0 < y) (hy : y < 2 ^ s) :
+    a (2 * (2 ^ s * M + y)) = a (2 ^ s * M + y) + a (2 ^ s * M + (y - 2 ^ padicValNat 2 y)) := by
+  rw [L05_a_even _ (by omega), L16h_v s M y h0 hy]
+  have : 2 ^ padicValNat 2 y ≤ y := Nat.le_of_dvd h0 pow_padicValNat_dvd
+  congr 2
+  omega
+
+/-- Helper for L16: the case `y = 0`. -/
+theorem L16h_zero (j z : ℕ) :
+    a (2 ^ (z + 1) * (2 ^ (j + 1) - 1)) =
+      a (2 ^ (z + 1) * (2 ^ j - 1)) + a (2 ^ z * (2 ^ (j + 1) - 1)) := by
+  rw [L15_a_binom, L15_a_binom, L15_a_binom,
+    show j + 1 + (z + 1) = (j + z + 1) + 1 by ring, Nat.choose_succ_succ,
+    show j + (z + 1) = j + z + 1 by ring, show j + 1 + z = j + z + 1 by ring]
 
 /-- L16. Lemma B. -/
 theorem L16_lemmaB (j z y : ℕ) (hy : y < 2 ^ z) :
     a (2 ^ (z + 1) * (2 ^ (j + 1) - 1) + y) =
       a (2 ^ (z + 1) * (2 ^ j - 1) + y) + a (2 ^ z * (2 ^ (j + 1) - 1) + y) := by
-  sorry
+  induction z generalizing y with
+  | zero =>
+    obtain rfl : y = 0 := by simpa using hy
+    simpa using L16h_zero j 0
+  | succ z ih =>
+    rcases Nat.even_or_odd' y with ⟨y', rfl | rfl⟩
+    · by_cases hy0 : y' = 0
+      · subst hy0
+        simpa using L16h_zero j (z + 1)
+      · have hy' : y' < 2 ^ z := by rw [pow_succ] at hy; omega
+        have hy'' : y' < 2 ^ (z + 1) := by rw [pow_succ]; omega
+        have hp : 0 < y' := by omega
+        have r1 : 2 ^ (z + 1 + 1) * (2 ^ (j + 1) - 1) + 2 * y' =
+            2 * (2 ^ (z + 1) * (2 ^ (j + 1) - 1) + y') := by rw [pow_succ 2 (z + 1)]; ring
+        have r2 : 2 ^ (z + 1 + 1) * (2 ^ j - 1) + 2 * y' =
+            2 * (2 ^ (z + 1) * (2 ^ j - 1) + y') := by rw [pow_succ 2 (z + 1)]; ring
+        have r3 : 2 ^ (z + 1) * (2 ^ (j + 1) - 1) + 2 * y' =
+            2 * (2 ^ z * (2 ^ (j + 1) - 1) + y') := by rw [pow_succ 2 z]; ring
+        rw [r1, r2, r3, L16h_even (z + 1) _ y' hp hy'', L16h_even (z + 1) _ y' hp hy'',
+          L16h_even z _ y' hp hy', ih y' hy', ih (y' - 2 ^ padicValNat 2 y') (lt_of_le_of_lt (Nat.sub_le _ _) hy')]
+        ring
+    · have hy' : y' < 2 ^ z := by rw [pow_succ] at hy; omega
+      have r1 : 2 ^ (z + 1 + 1) * (2 ^ (j + 1) - 1) + (2 * y' + 1) =
+          2 * (2 ^ (z + 1) * (2 ^ (j + 1) - 1) + y') + 1 := by rw [pow_succ 2 (z + 1)]; ring
+      have r2 : 2 ^ (z + 1 + 1) * (2 ^ j - 1) + (2 * y' + 1) =
+          2 * (2 ^ (z + 1) * (2 ^ j - 1) + y') + 1 := by rw [pow_succ 2 (z + 1)]; ring
+      have r3 : 2 ^ (z + 1) * (2 ^ (j + 1) - 1) + (2 * y' + 1) =
+          2 * (2 ^ z * (2 ^ (j + 1) - 1) + y') + 1 := by rw [pow_succ 2 z]; ring
+      rw [r1, r2, r3]
+      simp only [L05_a_odd]
+      exact ih y' hy'
 
 /-- L17. Lemma A. -/
 theorem L17_lemmaA (ℓ g x : ℕ) (hx : x < 2 ^ ℓ) :
     a (2 ^ (ℓ + g) + x) = a (2 ^ ℓ + x) + g * a x := by
-  sorry
+  induction g with
+  | zero => simp
+  | succ g ih =>
+    have hx' : x < 2 ^ (ℓ + g) := lt_of_lt_of_le hx (Nat.pow_le_pow_right (by norm_num) (by omega))
+    have hB := L16_lemmaB 0 (ℓ + g) x hx'
+    norm_num at hB
+    rw [show ℓ + (g + 1) = ℓ + g + 1 by ring, hB, ih]
+    ring
 
 /-! ## Step 5: conjecture 4, generalized -/
 
