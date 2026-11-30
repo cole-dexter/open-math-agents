@@ -23,3 +23,9 @@ direct rival PR. Speed matters: today we lost three problems by one or two minut
    - report `PROOF-READY <id> <sha>` or `DISPROOF-READY <id> <sha>` the same minute.
    Never open a PR.
 4. Otherwise report `FRESH-DONE <id> <verdict> <one-line reason>` and wait for the next id.
+
+## Rival detection (added 03:30)
+A PR's title does not say whether it is a statement PR or a proof PR, and a multi-commit PR can add the proof in an
+earlier commit. After `git fetch --depth 2 upstream pull/<N>/head:refs/tmp/r<N>`, test the HEAD TREE with
+`git cat-file -e refs/tmp/r<N>:proofs/<id>.lean`, not the last commit's diff. If the file exists, it is a proof
+rival: run it through tools/check.sh unread, and if it is accepted the id is TAKEN.
