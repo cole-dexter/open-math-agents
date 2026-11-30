@@ -1,119 +1,100 @@
 import OMAStatements.S_mo_265784
-import Mathlib
 
-namespace OMA.P_mo_265784
-
+namespace MO265784Proof
 open OMA.S_mo_265784
 
-noncomputable def c (n : ℕ) : ℕ := ⌊(n : ℝ) ^ Real.log n⌋₊
-
-noncomputable def d (n : ℕ) : ℕ := if n = 0 then 0 else c n
-
-lemma c_mono {a b : ℕ} (ha : 1 ≤ a) (hab : a ≤ b) : c a ≤ c b := by
-  unfold c
-  apply Nat.floor_le_floor
-  have ha' : (1 : ℝ) ≤ a := by exact_mod_cast ha
-  have hab' : (a : ℝ) ≤ b := by exact_mod_cast hab
-  have hl : 0 ≤ Real.log a := Real.log_nonneg ha'
-  calc (a : ℝ) ^ Real.log a ≤ (b : ℝ) ^ Real.log a :=
-        Real.rpow_le_rpow (by linarith) hab' hl
-    _ ≤ (b : ℝ) ^ Real.log b :=
-        Real.rpow_le_rpow_of_exponent_le (by linarith)
-          (Real.log_le_log (by linarith) hab')
-
-lemma c_big (h N₀ : ℕ) :
-    (3 ^ (h + 1) * (N₀ + 2)) ^ (h + 1) ≤ c (3 ^ (h + 1) * (N₀ + 2)) := by
-  unfold c
-  apply Nat.le_floor
-  set L : ℕ := 3 ^ (h + 1) * (N₀ + 2) with hL
-  have hL3 : 3 ^ (h + 1) ≤ L := Nat.le_mul_of_pos_right _ (by omega)
-  have hL3' : ((3 : ℝ) ^ (h + 1)) ≤ (L : ℝ) := by exact_mod_cast hL3
-  have h3pos : (0 : ℝ) < 3 ^ (h + 1) := by positivity
-  have hlog3 : 1 < Real.log 3 := by
-    rw [Real.lt_log_iff_exp_lt (by norm_num)]
-    have := Real.exp_one_lt_d9
-    linarith
-  have hlogL : ((h + 1 : ℕ) : ℝ) ≤ Real.log L := by
-    calc ((h + 1 : ℕ) : ℝ) ≤ (h + 1 : ℕ) * Real.log 3 := by
-          have : (0 : ℝ) ≤ ((h + 1 : ℕ) : ℝ) := by positivity
-          nlinarith
-      _ = Real.log ((3 : ℝ) ^ (h + 1)) := by rw [Real.log_pow]
-      _ ≤ Real.log L := Real.log_le_log h3pos hL3'
-  have hL1 : (1 : ℝ) ≤ L := by
-    have : (1 : ℝ) ≤ 3 ^ (h + 1) := one_le_pow₀ (by norm_num)
-    linarith
-  push_cast
-  rw [← Real.rpow_natCast]
-  exact Real.rpow_le_rpow_of_exponent_le hL1 (by exact_mod_cast hlogL)
-
-/-- Sums of exactly `k` elements of `T`. -/
-def R (T : Finset ℕ) : ℕ → Finset ℕ
+/-- Sums of lists of length at most j with entries in T0. -/
+def R (T0 : Finset ℕ) : ℕ → Finset ℕ
   | 0 => {0}
-  | k + 1 => Finset.image₂ (· + ·) T (R T k)
+  | j + 1 => ((R T0 j) ×ˢ T0).image (fun p => p.1 + p.2)
 
-lemma R_card (T : Finset ℕ) (k : ℕ) : (R T k).card ≤ T.card ^ k := by
-  induction k with
-  | zero => simp [R]
-  | succ k ih =>
-    simp only [R, pow_succ]
-    calc (Finset.image₂ (· + ·) T (R T k)).card ≤ T.card * (R T k).card :=
-          Finset.card_image₂_le _ _ _
-      _ ≤ T.card * T.card ^ k := Nat.mul_le_mul_left _ ih
-      _ = T.card ^ k * T.card := by ring
+lemma card_R (T0 : Finset ℕ) : ∀ j, (R T0 j).card ≤ T0.card ^ j
+  | 0 => by simp [R]
+  | j + 1 => by
+    rw [R, pow_succ]
+    exact (Finset.card_image_le).trans (by
+      rw [Finset.card_product]; exact Nat.mul_le_mul_right _ (card_R T0 j))
 
-lemma zero_mem_R (T : Finset ℕ) (h0 : 0 ∈ T) (k : ℕ) : 0 ∈ R T k := by
-  induction k with
-  | zero => simp [R]
-  | succ k ih => exact Finset.mem_image₂.2 ⟨0, h0, 0, ih, rfl⟩
+lemma zero_mem_R (T0 : Finset ℕ) (h0 : 0 ∈ T0) : ∀ j, 0 ∈ R T0 j
+  | 0 => by simp [R]
+  | j + 1 => by
+    rw [R]; exact Finset.mem_image.2 ⟨(0, 0), Finset.mem_product.2 ⟨zero_mem_R T0 h0 j, h0⟩, rfl⟩
 
-lemma sum_mem_R (T : Finset ℕ) (h0 : 0 ∈ T) (l : List ℕ) (hl : ∀ x ∈ l, x ∈ T) :
-    ∀ k, l.length ≤ k → l.sum ∈ R T k := by
-  induction l with
-  | nil => intro k _; simpa using zero_mem_R T h0 k
-  | cons x l ih =>
-    intro k hk
-    obtain ⟨k, rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by simp at hk; omega⟩
-    simp only [List.length_cons, add_le_add_iff_right] at hk
-    simp only [List.sum_cons]
-    exact Finset.mem_image₂.2 ⟨x, hl x (by simp), l.sum,
-      ih (fun y hy => hl y (by simp [hy])) k hk, rfl⟩
+lemma sum_mem_R (T0 : Finset ℕ) (h0 : 0 ∈ T0) :
+    ∀ j (l : List ℕ), l.length ≤ j → (∀ y ∈ l, y ∈ T0) → l.sum ∈ R T0 j
+  | 0, l, hl, _ => by
+    have hl0 : l = [] := List.length_eq_zero_iff.1 (by omega)
+    subst hl0; simp [R]
+  | j + 1, [], _, _ => by simpa using zero_mem_R T0 h0 (j + 1)
+  | j + 1, a :: t, hl, ht => by
+    rw [R, List.sum_cons]
+    refine Finset.mem_image.2 ⟨(t.sum, a), Finset.mem_product.2 ⟨?_, ht a (by simp)⟩, add_comm _ _⟩
+    exact sum_mem_R T0 h0 j t (by simp at hl; omega) (fun y hy => ht y (by simp [hy]))
 
-end OMA.P_mo_265784
+lemma pow_log_mono {K n : ℕ} (hK : 1 ≤ K) (h : K ≤ n) :
+    (K : ℝ) ^ Real.log K ≤ (n : ℝ) ^ Real.log n := by
+  have hK' : (1 : ℝ) ≤ K := by exact_mod_cast hK
+  have hn' : (K : ℝ) ≤ n := by exact_mod_cast h
+  calc (K : ℝ) ^ Real.log K ≤ (n : ℝ) ^ Real.log K :=
+        Real.rpow_le_rpow (by linarith) hn' (Real.log_nonneg hK')
+    _ ≤ (n : ℝ) ^ Real.log n :=
+        Real.rpow_le_rpow_of_exponent_le (by linarith) (Real.log_le_log (by linarith) hn')
 
-open OMA.S_mo_265784 OMA.P_mo_265784 in
+end MO265784Proof
+
+open MO265784Proof in
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_265784.main) := by
-  rintro ⟨h, N₀, hb⟩
-  set L : ℕ := 3 ^ (h + 1) * (N₀ + 2) with hL
-  have hLN : N₀ + 2 ≤ L := Nat.le_mul_of_pos_left _ (by positivity)
-  set T : Finset ℕ := (Finset.range L).image d with hT
-  have h0 : 0 ∈ T := Finset.mem_image.2 ⟨0, by simp; omega, by simp [d]⟩
-  have hTc : T.card ≤ L := by
-    calc T.card ≤ (Finset.range L).card := Finset.card_image_le
-      _ = L := Finset.card_range L
-  have hsub : Finset.Ico N₀ (c L) ⊆ R T h := by
-    intro m hm
-    rw [Finset.mem_Ico] at hm
-    obtain ⟨l, hlen, hC, hsum⟩ := hb m hm.1
-    rw [← hsum]
-    apply sum_mem_R T h0 l _ h hlen
-    intro x hx
-    obtain ⟨n, hn1, rfl⟩ := hC x hx
-    have hxle : ⌊(n : ℝ) ^ Real.log n⌋₊ ≤ m := hsum ▸ List.le_sum_of_mem hx
-    have hnL : n < L := by
-      by_contra hcon
-      have := c_mono (a := L) (by omega) (not_lt.1 hcon)
-      have hcn : c n = ⌊(n : ℝ) ^ Real.log n⌋₊ := rfl
-      omega
-    refine Finset.mem_image.2 ⟨n, Finset.mem_range.2 hnL, ?_⟩
-    simp [d, c, show n ≠ 0 by omega]
-  have hcard := Finset.card_le_card hsub
-  rw [Nat.card_Ico] at hcard
-  have h1 := R_card T h
-  have h2 : T.card ^ h ≤ L ^ h := Nat.pow_le_pow_left hTc h
-  have h3 := c_big h N₀
-  rw [← hL] at h3
-  have h4 : L ^ h + N₀ + 1 ≤ L ^ (h + 1) := by
-    have hLh : 1 ≤ L ^ h := Nat.one_le_pow _ _ (by omega)
-    rw [pow_succ]
+  rintro ⟨h, N₀, hrep⟩
+  set K : ℕ := 3 ^ (2 * h + 3) + N₀ + 2 with hKdef
+  have h3pos : 0 < 3 ^ (2 * h + 3) := by positivity
+  have hK1 : 1 ≤ K := by omega
+  have hK2 : 2 ≤ K := by omega
+  -- the large real bound
+  have hlog : (2 * h + 2 : ℝ) ≤ Real.log K := by
+    have h3 : (1 : ℝ) < Real.log 3 := by
+      rw [Real.lt_log_iff_exp_lt (by norm_num)]
+      have := Real.exp_one_lt_d9; linarith
+    have hle : ((3 ^ (2 * h + 3) : ℕ) : ℝ) ≤ K := by exact_mod_cast (by omega : 3 ^ (2 * h + 3) ≤ K)
+    have := Real.log_le_log (by positivity) hle
+    rw [Nat.cast_pow, Real.log_pow] at this
+    have hh : (0 : ℝ) ≤ h := by positivity
+    push_cast at this
     nlinarith
+  have hbig : ((K ^ (2 * h + 2) : ℕ) : ℝ) ≤ (K : ℝ) ^ Real.log K := by
+    rw [Nat.cast_pow, ← Real.rpow_natCast]
+    exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hK1) (by push_cast; linarith)
+  have hfl : K ^ (2 * h + 2) ≤ ⌊(K : ℝ) ^ Real.log K⌋₊ := Nat.le_floor hbig
+  -- arithmetic: K^(2h+2) ≥ (K+1)^h + N₀ + 2
+  have hpow : (K + 1) ^ h + N₀ + 2 ≤ K ^ (2 * h + 2) := by
+    have e1 : (K + 1) ^ (h + 1) ≤ K ^ (2 * h + 2) := by
+      rw [show 2 * h + 2 = 2 * (h + 1) by ring, pow_mul]
+      exact Nat.pow_le_pow_left (by nlinarith) _
+    have e2 : (K + 1) ^ h + N₀ + 2 ≤ (K + 1) ^ (h + 1) := by
+      have hp : 1 ≤ (K + 1) ^ h := Nat.one_le_pow _ _ (by omega)
+      have hNK : N₀ + 2 ≤ K := by omega
+      have hm := Nat.mul_le_mul_right K hp
+      rw [pow_succ]; nlinarith
+    omega
+  set x : ℕ := ⌊(K : ℝ) ^ Real.log K⌋₊ - 1 with hx
+  set T0 : Finset ℕ := insert 0 ((Finset.range K).image (fun n : ℕ => ⌊(n : ℝ) ^ Real.log n⌋₊))
+  have hT0 : T0.card ≤ K + 1 := by
+    refine (Finset.card_insert_le _ _).trans ?_
+    have := Finset.card_image_le (s := Finset.range K) (f := fun n : ℕ => ⌊(n : ℝ) ^ Real.log n⌋₊)
+    simp only [Finset.card_range] at this
+    omega
+  have hsub : Finset.Icc N₀ x ⊆ R T0 h := by
+    intro m hm
+    rw [Finset.mem_Icc] at hm
+    obtain ⟨l, hl, hC, hs⟩ := hrep m hm.1
+    rw [← hs]
+    refine sum_mem_R T0 (Finset.mem_insert_self _ _) h l hl fun y hy => ?_
+    obtain ⟨n, hn1, rfl⟩ := hC y hy
+    have hyle : ⌊(n : ℝ) ^ Real.log n⌋₊ ≤ m := hs ▸ List.le_sum_of_mem hy
+    have hnK : n < K := by
+      by_contra hc
+      have := Nat.floor_le_floor (pow_log_mono hK1 (not_lt.1 hc))
+      omega
+    exact Finset.mem_insert_of_mem (Finset.mem_image.2 ⟨n, Finset.mem_range.2 hnK, rfl⟩)
+  have hc := (Finset.card_le_card hsub).trans ((card_R T0 h).trans (Nat.pow_le_pow_left hT0 h))
+  rw [Nat.card_Icc] at hc
   omega
