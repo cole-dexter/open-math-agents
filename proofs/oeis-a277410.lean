@@ -232,12 +232,64 @@ theorem L11_solve (k : ℕ) (c : ℚ) (ρ : F) (hw : Wt (2 * k + 2) ρ)
       PowerSeries.constantCoeff (ev α) = 0 := by
   sorry
 
+/-! ### Helpers for L5: the recursive construction -/
+
+/-- `Rform β k` only depends on `β j` for `j < k`. -/
+theorem Rform_congr (β β' : ℕ → F) (k : ℕ) (h : ∀ j < k, β j = β' j) :
+    Rform β k = Rform β' k := by
+  have h1 : ∀ m, ∑ j ∈ Finset.range k, Polynomial.C (hdF (m - 1) (β j)) * Polynomial.X ^ j =
+      ∑ j ∈ Finset.range k, Polynomial.C (hdF (m - 1) (β' j)) * Polynomial.X ^ j := fun m =>
+    Finset.sum_congr rfl fun j hj => by rw [h j (Finset.mem_range.mp hj)]
+  have h2 : ∑ j ∈ Finset.range k, Polynomial.C (β j) * Polynomial.X ^ j =
+      ∑ j ∈ Finset.range k, Polynomial.C (β' j) * Polynomial.X ^ j :=
+    Finset.sum_congr rfl fun j hj => by rw [h j (Finset.mem_range.mp hj)]
+  unfold Rform
+  simp only [h1, h2]
+
+/-- The forcing constant of column `k`. -/
+def cK (k : ℕ) : ℚ := if k = 0 then 1 else 0
+
+/-- The hypotheses of `L11_solve` for column `k` and right-hand side `ρ`. -/
+def SolveHyp (k : ℕ) (ρ : F) : Prop :=
+  Wt (2 * k + 2) ρ ∧ (ρ.coeff 1 = 0 ∨ (ρ.coeff 1).natDegree + 2 ≤ 2 * k + 1) ∧
+    Polynomial.derivative (ρ.coeff 0) = Polynomial.C (1 - cK k)
+
+open Classical in
+/-- A chosen solution of the column ODE (junk `0` when the hypotheses fail). -/
+def solK (k : ℕ) (ρ : F) : F :=
+  if h : SolveHyp k ρ then Classical.choose (L11_solve k (cK k) ρ h.1 h.2.1 h.2.2) else 0
+
+theorem solK_spec (k : ℕ) (ρ : F) (h : SolveHyp k ρ) :
+    Good k (solK k ρ) ∧
+      δ (solK k ρ) = Polynomial.C (Polynomial.C (cK k)) + solK k ρ + δ ρ ∧
+      PowerSeries.constantCoeff (ev (solK k ρ)) = 0 := by
+  unfold solK
+  rw [dif_pos h]
+  exact Classical.choose_spec (L11_solve k (cK k) ρ h.1 h.2.1 h.2.2)
+
+/-- The formal columns, by strong recursion. -/
+def colF : ℕ → F
+  | k => solK k (Rform (fun j => if _h : j < k then colF j else 0) k)
+
 /-- L5 (recursive construction of the formal columns, from L10 and L11). -/
 theorem L5_formal :
     ∃ α : ℕ → F, ∀ k, Good k (α k) ∧
       δ (α k) = Polynomial.C (Polynomial.C (if k = 0 then (1 : ℚ) else 0)) + α k + δ (Rform α k) ∧
       PowerSeries.constantCoeff (ev (α k)) = 0 := by
-  sorry
+  refine ⟨colF, fun k => ?_⟩
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    have hR : Rform (fun j => if _h : j < k then colF j else 0) k = Rform colF k :=
+      Rform_congr _ _ k fun j hj => by simp [hj]
+    have hk : colF k = solK k (Rform colF k) := by rw [colF, hR]
+    have hgood : ∀ j < k, Good j (colF j) := fun j hj => (ih j hj).1
+    obtain ⟨hw, hres, hpoly⟩ := L10_R_structure colF k hgood
+    have hyp : SolveHyp k (Rform colF k) := by
+      refine ⟨hw, hres, ?_⟩
+      rw [hpoly]; unfold cK; split_ifs <;> norm_num
+    obtain ⟨h1, h2, h3⟩ := solK_spec k _ hyp
+    rw [hk]
+    exact ⟨h1, h2, h3⟩
 
 /-- L7 (identification, from L3, L4, L8a, L9 by strong induction). -/
 theorem L7_identify (α : ℕ → F) (hα : ∀ k, Good k (α k) ∧
