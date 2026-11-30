@@ -991,13 +991,226 @@ theorem coeff_zero_of_ode (c : ℚ) (α ρ : F) (hpoly : derivative (ρ.coeff 0)
 
 end Const
 
+/-! ### Helpers for L10: graded weights in the outer variable -/
+
+theorem l10_bnd_add {w e : ℕ} {s t : Polynomial ℚ} (hs : s = 0 ∨ s.natDegree + e ≤ w)
+    (ht : t = 0 ∨ t.natDegree + e ≤ w) : s + t = 0 ∨ (s + t).natDegree + e ≤ w := by
+  rcases hs with rfl | hs
+  · simpa using ht
+  rcases ht with rfl | ht
+  · simpa using Or.inr hs
+  right
+  have h := Polynomial.natDegree_add_le s t
+  rcases le_total s.natDegree t.natDegree with hst | hst
+  · rw [max_eq_right hst] at h; omega
+  · rw [max_eq_left hst] at h; omega
+
+theorem l10_bnd_mul {v w e f : ℕ} {s t : Polynomial ℚ} (hs : s = 0 ∨ s.natDegree + e ≤ v)
+    (ht : t = 0 ∨ t.natDegree + f ≤ w) : s * t = 0 ∨ (s * t).natDegree + (e + f) ≤ v + w := by
+  rcases hs with rfl | hs
+  · left; simp
+  rcases ht with rfl | ht
+  · left; simp
+  right
+  have := Polynomial.natDegree_mul_le (p := s) (q := t)
+  omega
+
+theorem l10_bnd_Cmul {w e : ℕ} (r : ℚ) {s : Polynomial ℚ} (hs : s = 0 ∨ s.natDegree + e ≤ w) :
+    Polynomial.C r * s = 0 ∨ (Polynomial.C r * s).natDegree + e ≤ w := by
+  rcases hs with rfl | hs
+  · left; simp
+  right
+  have := Polynomial.natDegree_C_mul_le r s
+  omega
+
+/-- Strict weight: weight `≤ w`, and the `z^0` part has weight `≤ w - 1`. -/
+def St (w : ℕ) (p : F) : Prop := Wt w p ∧ (p.coeff 0 = 0 ∨ (p.coeff 0).natDegree + 1 ≤ w)
+
+/-- The `z^1` part has weight `≤ w - 1`. -/
+def Dbl (w : ℕ) (p : F) : Prop := p.coeff 1 = 0 ∨ (p.coeff 1).natDegree + 3 ≤ w
+
+theorem St_zero (w : ℕ) : St w 0 := ⟨fun i => Or.inl (by simp), Or.inl (by simp)⟩
+
+theorem Dbl_zero (w : ℕ) : Dbl w 0 := Or.inl (by simp)
+
+theorem St_add (w : ℕ) (p q : F) (hp : St w p) (hq : St w q) : St w (p + q) :=
+  ⟨L10c_wt_add w p q hp.1 hq.1, by rw [Polynomial.coeff_add]; exact l10_bnd_add hp.2 hq.2⟩
+
+theorem Dbl_add (w : ℕ) (p q : F) (hp : Dbl w p) (hq : Dbl w q) : Dbl w (p + q) := by
+  unfold Dbl; rw [Polynomial.coeff_add]; exact l10_bnd_add hp hq
+
+theorem St_mul (v w : ℕ) (p q : F) (hp : St v p) (hq : St w q) : St (v + w) (p * q) := by
+  refine ⟨L10a_wt_mul v w p q hp.1 hq.1, ?_⟩
+  rw [Polynomial.mul_coeff_zero]
+  rcases l10_bnd_mul hp.2 hq.2 with h | h
+  · exact Or.inl h
+  · right; omega
+
+theorem Dbl_mul (v w : ℕ) (p q : F) (hp : St v p) (hq : St w q) : Dbl (v + w) (p * q) := by
+  unfold Dbl
+  have e : (p * q).coeff 1 = p.coeff 0 * q.coeff 1 + p.coeff 1 * q.coeff 0 := by
+    rw [Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_succ]; simp
+  rw [e]
+  apply l10_bnd_add
+  · rcases l10_bnd_mul hp.2 (hq.1 1) with h | h
+    · exact Or.inl h
+    · right; omega
+  · rcases l10_bnd_mul (hp.1 1) hq.2 with h | h
+    · exact Or.inl h
+    · right; omega
+
+theorem St_Cmul (w : ℕ) (r : ℚ) (p : F) (hp : St w p) :
+    St w (Polynomial.C (Polynomial.C r) * p) :=
+  ⟨fun i => by rw [Polynomial.coeff_C_mul]; exact l10_bnd_Cmul r (hp.1 i),
+    by rw [Polynomial.coeff_C_mul]; exact l10_bnd_Cmul r hp.2⟩
+
+theorem Dbl_Cmul (w : ℕ) (r : ℚ) (p : F) (hp : Dbl w p) :
+    Dbl w (Polynomial.C (Polynomial.C r) * p) := by
+  unfold Dbl; rw [Polynomial.coeff_C_mul]; exact l10_bnd_Cmul r hp
+
+theorem l10_iter_natDegree (m : ℕ) (q : Polynomial ℚ) :
+    (Polynomial.derivative^[m] q).natDegree ≤ q.natDegree := by
+  induction m generalizing q with
+  | zero => exact le_rfl
+  | succ m ih =>
+    rw [Function.iterate_succ_apply]
+    exact (ih _).trans ((Polynomial.natDegree_derivative_le q).trans (Nat.sub_le _ _))
+
+theorem Wt_iter_δ (w m : ℕ) (p : F) (hp : Wt w p) : Wt w (δ^[m] p) := by
+  induction m generalizing p with
+  | zero => exact hp
+  | succ m ih => rw [Function.iterate_succ_apply]; exact ih _ (L10b_wt_δ w p hp)
+
+theorem Good_Wt (j : ℕ) (b : F) (hb : Good j b) : Wt (2 * j + 2) b := by
+  intro i
+  rcases Nat.eq_zero_or_pos i with rfl | hi
+  · right; rw [hb.1, Polynomial.natDegree_neg, Polynomial.natDegree_one]; omega
+  · exact hb.2 i hi
+
+theorem St_hdF (j m : ℕ) (b : F) (hb : Good j b) : St (2 * j + 2) (hdF m b) := by
+  refine ⟨fun i => ?_, ?_⟩
+  · unfold hdF
+    rw [Polynomial.coeff_C_mul]
+    exact l10_bnd_Cmul _ (Wt_iter_δ _ _ _ (Good_Wt j b hb) i)
+  · rw [Const.coeff_zero_hdF, hb.1]
+    right
+    have h1 := Polynomial.natDegree_C_mul_le ((Nat.factorial m : ℚ)⁻¹)
+      (Polynomial.derivative^[m] (-1 : Polynomial ℚ))
+    have h2 := l10_iter_natDegree m (-1 : Polynomial ℚ)
+    rw [Polynomial.natDegree_neg, Polynomial.natDegree_one] at h2
+    omega
+
+/-- Graded weight on `F[Y]`: the `Y^j` coefficient has weight class `P (2 j + c)`. -/
+def YW (P : ℕ → F → Prop) (c : ℕ) (G : Polynomial F) : Prop := ∀ j, P (2 * j + c) (G.coeff j)
+
+theorem YW_mul (P Q R : ℕ → F → Prop) (hR0 : ∀ w, R w 0)
+    (hRadd : ∀ w p q, R w p → R w q → R w (p + q))
+    (hmul : ∀ v w p q, P v p → Q w q → R (v + w) (p * q))
+    (c d : ℕ) (G H : Polynomial F) (hG : YW P c G) (hH : YW Q d H) : YW R (c + d) (G * H) := by
+  intro j
+  rw [Polynomial.coeff_mul]
+  refine Finset.sum_induction _ (R (2 * j + (c + d))) (fun a b ha hb => hRadd _ _ _ ha hb)
+    (hR0 _) ?_
+  intro x hx
+  have hxi := Finset.HasAntidiagonal.mem_antidiagonal.mp hx
+  have e : 2 * x.1 + c + (2 * x.2 + d) = 2 * j + (c + d) := by omega
+  rw [← e]
+  exact hmul _ _ _ _ (hG x.1) (hH x.2)
+
+theorem coeffF_sum (g : ℕ → F) (k i : ℕ) :
+    (∑ j ∈ Finset.range k, Polynomial.C (g j) * Polynomial.X ^ j).coeff i =
+      if i < k then g i else 0 := by
+  rw [Polynomial.finsetSum_coeff]
+  simp only [Polynomial.coeff_C_mul_X_pow]
+  split_ifs with hi
+  · rw [Finset.sum_eq_single i]
+    · simp
+    · intro b _ hb; rw [if_neg (Ne.symm hb)]
+    · intro h; exact absurd (Finset.mem_range.mpr hi) h
+  · apply Finset.sum_eq_zero
+    intro b hb
+    rw [if_neg]
+    intro h; rw [h] at hi; exact hi (Finset.mem_range.mp hb)
+
+theorem YW_H (β : ℕ → F) (k m : ℕ) (hβ : ∀ j < k, Good j (β j)) :
+    YW St 2 (∑ j ∈ Finset.range k, Polynomial.C (hdF m (β j)) * Polynomial.X ^ j) := by
+  intro j
+  rw [coeffF_sum]
+  split_ifs with h
+  · exact St_hdF j m _ (hβ j h)
+  · exact St_zero _
+
+theorem YW_B (β : ℕ → F) (k : ℕ) (hk : 1 ≤ k) (hβ : ∀ j < k, Good j (β j)) :
+    YW St 2 ((∑ j ∈ Finset.range k, Polynomial.C (β j) * Polynomial.X ^ j) -
+      Polynomial.C (Polynomial.C Polynomial.X)) := by
+  intro i
+  rw [Polynomial.coeff_sub, coeffF_sum, Polynomial.coeff_C]
+  have hX : ((-1 : Polynomial ℚ) - Polynomial.X).natDegree ≤ 1 := by
+    have := Polynomial.natDegree_sub_le (-1 : Polynomial ℚ) Polynomial.X
+    rw [Polynomial.natDegree_neg, Polynomial.natDegree_one, Polynomial.natDegree_X] at this
+    omega
+  rcases Nat.eq_zero_or_pos i with rfl | hi
+  · rw [if_pos (by omega), if_pos rfl]
+    have hb := hβ 0 (by omega)
+    refine ⟨fun l => ?_, ?_⟩
+    · rw [Polynomial.coeff_sub, Polynomial.coeff_C]
+      rcases Nat.eq_zero_or_pos l with rfl | hl
+      · rw [if_pos rfl, hb.1]; right; omega
+      · rw [if_neg (by omega), sub_zero]; exact hb.2 l hl
+    · rw [Polynomial.coeff_sub, Polynomial.coeff_C, if_pos rfl, hb.1]; right; omega
+  · rw [if_neg (show ¬ (i = 0) by omega), sub_zero]
+    split_ifs with hik
+    · have hb := hβ i hik
+      refine ⟨Good_Wt i _ hb, ?_⟩
+      rw [hb.1, Polynomial.natDegree_neg, Polynomial.natDegree_one]; right; omega
+    · exact St_zero _
+
+theorem YW_pow (G : Polynomial F) (hG : YW St 2 G) (m : ℕ) :
+    YW St (2 * (m + 1)) (G ^ (m + 1)) := by
+  induction m with
+  | zero => simpa using hG
+  | succ m ih =>
+    have := YW_mul St St St St_zero St_add St_mul _ _ _ _ ih hG
+    rw [pow_succ, show 2 * (m + 1 + 1) = 2 * (m + 1) + 2 by ring]
+    exact this
+
+theorem l10_term (k m : ℕ) (hm1 : 1 ≤ m) (hm : m ≤ k) (r : ℚ) (H G : Polynomial F)
+    (hH : YW St 2 H) (hG : YW St 2 G) :
+    St (2 * k + 2) ((Polynomial.C (Polynomial.C (Polynomial.C r)) * Polynomial.X ^ m * H *
+        G ^ m).coeff k) ∧
+      Dbl (2 * k + 2) ((Polynomial.C (Polynomial.C (Polynomial.C r)) * Polynomial.X ^ m * H *
+        G ^ m).coeff k) := by
+  obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
+  have hQ := YW_pow G hG m'
+  have hS := YW_mul St St St St_zero St_add St_mul _ _ _ _ hH hQ (k - (m' + 1))
+  have hD := YW_mul St St Dbl Dbl_zero Dbl_add Dbl_mul _ _ _ _ hH hQ (k - (m' + 1))
+  have e : 2 * (k - (m' + 1)) + (2 + 2 * (m' + 1)) = 2 * k + 2 := by omega
+  rw [e] at hS hD
+  rw [show Polynomial.C (Polynomial.C (Polynomial.C r)) * Polynomial.X ^ (m' + 1) * H *
+      G ^ (m' + 1) = Polynomial.C (Polynomial.C (Polynomial.C r)) *
+      (Polynomial.X ^ (m' + 1) * (H * G ^ (m' + 1))) by ring,
+    Polynomial.coeff_C_mul, Polynomial.coeff_X_pow_mul', if_pos hm]
+  exact ⟨St_Cmul _ _ _ hS, Dbl_Cmul _ _ _ hD⟩
+
 /-- L10 (structure of the right-hand side): weight `≤ 2k+2`, resonant `z^1` part of weight
 `≤ 2k+1`, and polynomial part with derivative `[k ≥ 1]`. -/
 theorem L10_R_structure (β : ℕ → F) (k : ℕ) (hβ : ∀ j < k, Good j (β j)) :
     Wt (2 * k + 2) (Rform β k) ∧
       ((Rform β k).coeff 1 = 0 ∨ ((Rform β k).coeff 1).natDegree + 2 ≤ 2 * k + 1) ∧
       Polynomial.derivative ((Rform β k).coeff 0) = Polynomial.C (if k = 0 then (0 : ℚ) else 1) := by
-  sorry
+  have hall : St (2 * k + 2) (Rform β k) ∧ Dbl (2 * k + 2) (Rform β k) := by
+    unfold Rform
+    rw [Polynomial.finsetSum_coeff]
+    refine Finset.sum_induction _ (fun p => St (2 * k + 2) p ∧ Dbl (2 * k + 2) p)
+      (fun a b ha hb => ⟨St_add _ _ _ ha.1 hb.1, Dbl_add _ _ _ ha.2 hb.2⟩)
+      ⟨St_zero _, Dbl_zero _⟩ ?_
+    intro m hm
+    rw [Finset.mem_Icc] at hm
+    exact l10_term k m hm.1 hm.2 _ _ _ (YW_H β k (m - 1) hβ) (YW_B β k (by omega) hβ)
+  refine ⟨hall.1.1, ?_, Const.derivative_coeff_zero_Rform β k (fun j hj => (hβ j hj).1)⟩
+  rcases hall.2 with h | h
+  · exact Or.inl h
+  · right; omega
 
 /-- L11 (formal solver of `α' = c + α + ρ'`, `α(0) = 0`, with resonance). -/
 theorem L11_solve (k : ℕ) (c : ℚ) (ρ : F) (hw : Wt (2 * k + 2) ρ)
