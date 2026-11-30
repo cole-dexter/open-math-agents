@@ -142,24 +142,79 @@ theorem L8_ev_hd (m : ℕ) (p : F) : ev (hdF m p) = hdPS m (ev p) := by
 theorem L9_ev_R (β : ℕ → F) (k : ℕ) : ev (Rform β k) = Rfam (fun j => ev (β j)) k := by
   sorry
 
+/-! ### Helpers for Group C (weights) and L4b -/
+
+theorem wtc_add {w i : ℕ} {s t : Polynomial ℚ} (hs : s = 0 ∨ s.natDegree + 2 * i ≤ w)
+    (ht : t = 0 ∨ t.natDegree + 2 * i ≤ w) : s + t = 0 ∨ (s + t).natDegree + 2 * i ≤ w := by
+  rcases hs with rfl | hs
+  · simpa using ht
+  rcases ht with rfl | ht
+  · simpa using Or.inr hs
+  right
+  have h := Polynomial.natDegree_add_le s t
+  rcases le_total s.natDegree t.natDegree with hst | hst
+  · rw [max_eq_right hst] at h; omega
+  · rw [max_eq_left hst] at h; omega
+
+theorem coeff_δ (p : F) (i : ℕ) :
+    (δ p).coeff i = Polynomial.derivative (p.coeff i) + Polynomial.C (i : ℚ) * p.coeff i := by
+  unfold δ
+  rw [Polynomial.sum_def, Polynomial.finsetSum_coeff]
+  simp only [Polynomial.coeff_monomial]
+  by_cases h : i ∈ p.support
+  · rw [Finset.sum_eq_single i]
+    · simp
+    · intro b _ hb; rw [if_neg hb]
+    · intro h'; exact absurd h h'
+  · rw [Finset.sum_eq_zero]
+    · rw [Polynomial.notMem_support_iff.mp h]; simp
+    · intro b hb; rw [if_neg]; rintro rfl; exact h hb
+
 /-- L4b: constant coefficient of `ev`. -/
 theorem L4b_ev_const (p : F) :
     PowerSeries.constantCoeff (ev p) = ∑ i ∈ Finset.range (p.natDegree + 1), (p.coeff i).eval 0 := by
-  sorry
+  unfold ev
+  rw [Polynomial.coe_eval₂RingHom, Polynomial.eval₂_eq_sum_range, map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_mul, map_pow, PowerSeries.constantCoeff_exp, one_pow, mul_one,
+    Polynomial.coeToPowerSeries.ringHom_apply, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
+    Polynomial.coeff_coe, Polynomial.coeff_zero_eq_eval_zero]
 
 /-! ## Group C: weights (formal algebra) -/
 
 /-- L10a: weights add under products. -/
 theorem L10a_wt_mul (v w : ℕ) (p q : F) (hp : Wt v p) (hq : Wt w q) : Wt (v + w) (p * q) := by
-  sorry
+  intro i
+  rw [Polynomial.coeff_mul]
+  refine Finset.sum_induction _ (fun c : Polynomial ℚ => c = 0 ∨ c.natDegree + 2 * i ≤ v + w)
+    (fun a b ha hb => wtc_add ha hb) (Or.inl rfl) ?_
+  intro x hx
+  have hxi := Finset.HasAntidiagonal.mem_antidiagonal.mp hx
+  rcases hp x.1 with h1 | h1
+  · left; simp [h1]
+  rcases hq x.2 with h2 | h2
+  · left; simp [h2]
+  right
+  have := Polynomial.natDegree_mul_le (p := p.coeff x.1) (q := q.coeff x.2)
+  omega
 
 /-- L10b: `δ` does not raise weight. -/
 theorem L10b_wt_δ (w : ℕ) (p : F) (hp : Wt w p) : Wt w (δ p) := by
-  sorry
+  intro i
+  rw [coeff_δ]
+  rcases hp i with h | h
+  · left; simp [h]
+  apply wtc_add
+  · rcases eq_or_ne (Polynomial.derivative (p.coeff i)) 0 with h0 | h0
+    · exact Or.inl h0
+    · right; have := Polynomial.natDegree_derivative_le (p.coeff i); omega
+  · right; have := Polynomial.natDegree_C_mul_le (i : ℚ) (p.coeff i); omega
 
 /-- L10c: weights are monotone and closed under sums and scalars. -/
 theorem L10c_wt_add (w : ℕ) (p q : F) (hp : Wt w p) (hq : Wt w q) : Wt w (p + q) := by
-  sorry
+  intro i
+  rw [Polynomial.coeff_add]
+  exact wtc_add (hp i) (hq i)
 
 /-- L10 (structure of the right-hand side): weight `≤ 2k+2`, resonant `z^1` part of weight
 `≤ 2k+1`, and polynomial part with derivative `[k ≥ 1]`. -/
