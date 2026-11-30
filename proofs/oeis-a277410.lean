@@ -854,11 +854,35 @@ theorem L5_formal :
       PowerSeries.constantCoeff (ev (α k)) = 0 := by
   sorry
 
+/-- `Rfam c k` only depends on the columns `c j`, `j < k`. -/
+theorem Rfam_congr (c c' : ℕ → PowerSeries ℚ) (k : ℕ) (h : ∀ j < k, c j = c' j) :
+    Rfam c k = Rfam c' k := by
+  have h1 : ∀ m, ∑ j ∈ Finset.range k, Polynomial.C (hdPS m (c j)) * Polynomial.X ^ j =
+      ∑ j ∈ Finset.range k, Polynomial.C (hdPS m (c' j)) * Polynomial.X ^ j := fun m =>
+    Finset.sum_congr rfl (fun j hj => by rw [h j (Finset.mem_range.mp hj)])
+  have h2 : ∑ j ∈ Finset.range k, Polynomial.C (c j) * Polynomial.X ^ j =
+      ∑ j ∈ Finset.range k, Polynomial.C (c' j) * Polynomial.X ^ j :=
+    Finset.sum_congr rfl (fun j hj => by rw [h j (Finset.mem_range.mp hj)])
+  simp only [Rfam, h1, h2]
+
 /-- L7 (identification, from L3, L4, L8a, L9 by strong induction). -/
 theorem L7_identify (α : ℕ → F) (hα : ∀ k, Good k (α k) ∧
       δ (α k) = Polynomial.C (Polynomial.C (if k = 0 then (1 : ℚ) else 0)) + α k + δ (Rform α k) ∧
       PowerSeries.constantCoeff (ev (α k)) = 0) (k : ℕ) : col k = ev (α k) := by
-  sorry
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    obtain ⟨_, hδ, h0⟩ := hα k
+    have hR : Rfam (fun j => ev (α j)) k = Rfam col k :=
+      Rfam_congr _ _ k (fun j hj => (ih j hj).symm)
+    have hC : ∀ c : ℚ, ev (Polynomial.C (Polynomial.C c)) = PowerSeries.C c := by
+      intro c
+      show Polynomial.eval₂ Polynomial.coeToPowerSeries.ringHom (PowerSeries.exp ℚ)
+        (Polynomial.C (Polynomial.C c)) = PowerSeries.C c
+      rw [Polynomial.eval₂_C, Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_C]
+    have e1 := L8a_ev_δ (α k)
+    rw [hδ, map_add, map_add, hC, L8a_ev_δ, L9_ev_R, hR] at e1
+    obtain ⟨hf, hf0⟩ := L3_ode k
+    exact L4_unique _ _ _ _ hf e1.symm hf0 h0
 
 /-! ## Group D: Borel/Laplace transfer -/
 
