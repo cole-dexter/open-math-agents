@@ -126,21 +126,119 @@ theorem L14_Q_ones (L t : ℕ) (ht : t ≤ L) (x : ℤ) :
 
 /-! ## Step 4: facts about A347205 -/
 
+/-- L15v. `v(2^m · odd) = m`. -/
+theorem L15v (m o : ℕ) (ho : o % 2 = 1) : padicValNat 2 (2 ^ m * o) = m := by
+  rw [padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,
+    padicValNat.eq_zero_of_not_dvd (by omega), add_zero]
+
 /-- L15. `a(2^m (2^t - 1)) = C(t+m, t)`. -/
 theorem L15_a_binom (m t : ℕ) : a (2 ^ m * (2 ^ t - 1)) = (t + m).choose t := by
-  sorry
+  induction m generalizing t with
+  | zero =>
+    simp only [pow_zero, one_mul, add_zero, Nat.choose_self]
+    induction t with
+    | zero => simpa using L05_a_zero
+    | succ t ih =>
+      have : 2 ^ (t + 1) - 1 = 2 * (2 ^ t - 1) + 1 := by
+        rw [pow_succ]; have := Nat.one_le_two_pow (n := t); omega
+      rw [this, L05_a_odd, ih]
+  | succ m ihm =>
+    induction t with
+    | zero => simp [L05_a_zero]
+    | succ t iht =>
+      have h1 : 1 ≤ 2 ^ t := Nat.one_le_two_pow
+      have hodd : (2 ^ (t + 1) - 1) % 2 = 1 := by
+        rw [pow_succ]; omega
+      have hpos : 0 < 2 ^ m * (2 ^ (t + 1) - 1) := by
+        apply Nat.mul_pos (by positivity); rw [pow_succ]; omega
+      have e1 : 2 ^ (m + 1) * (2 ^ (t + 1) - 1) = 2 * (2 ^ m * (2 ^ (t + 1) - 1)) := by ring
+      have e2 : 2 ^ m * (2 ^ (t + 1) - 1) - 2 ^ m = 2 ^ (m + 1) * (2 ^ t - 1) := by
+        rw [pow_succ 2 t, pow_succ 2 m, Nat.mul_sub, Nat.mul_sub, mul_one, mul_one]
+        rw [show 2 ^ m * (2 ^ t * 2) = 2 ^ m * 2 * 2 ^ t by ring]
+        have : 2 ^ m * 2 ≤ 2 ^ m * 2 * 2 ^ t := Nat.le_mul_of_pos_right _ (by positivity)
+        omega
+      rw [e1, L05_a_even _ hpos, L15v m _ hodd, e2, ihm (t + 1), iht]
+      rw [show t + 1 + (m + 1) = (t + m + 1) + 1 by ring, Nat.choose_succ_succ',
+        show t + 1 + m = t + m + 1 by ring, show t + (m + 1) = t + m + 1 by ring]
+      ring
+
+/-- L16v. For `0 < y < 2^s`, the 2-adic valuation and the lowest-bit removal only see `y`. -/
+theorem L16v (s M y : ℕ) (hy0 : 0 < y) (hy : y < 2 ^ s) :
+    padicValNat 2 (2 ^ s * M + y) = padicValNat 2 y ∧
+      2 ^ s * M + y - 2 ^ padicValNat 2 y = 2 ^ s * M + (y - 2 ^ padicValNat 2 y) := by
+  obtain ⟨v, o, ho, rfl⟩ := Nat.exists_eq_two_pow_mul_odd (show y ≠ 0 by omega)
+  have ho2 : o % 2 = 1 := Nat.odd_iff.mp ho
+  have hvy : padicValNat 2 (2 ^ v * o) = v := L15v v o ho2
+  have hvs : v < s := by
+    have h1 : 2 ^ v ≤ 2 ^ v * o := Nat.le_mul_of_pos_right _ (by omega)
+    exact (Nat.pow_lt_pow_iff_right (by norm_num)).mp (lt_of_le_of_lt h1 hy)
+  rw [hvy]
+  constructor
+  · obtain ⟨r, rfl⟩ : ∃ r, s = v + r + 1 := ⟨s - v - 1, by omega⟩
+    have : 2 ^ (v + r + 1) * M + 2 ^ v * o = 2 ^ v * (2 ^ (r + 1) * M + o) := by ring
+    have hodd : (2 ^ (r + 1) * M + o) % 2 = 1 := by
+      rw [show 2 ^ (r + 1) * M + o = o + 2 * (2 ^ r * M) by ring, Nat.add_mul_mod_self_left]
+      exact ho2
+    rw [this, L15v v _ hodd]
+  · have : 2 ^ v ≤ 2 ^ v * o := Nat.le_mul_of_pos_right _ (by omega)
+    omega
 
 /-- L16. Lemma B. -/
 theorem L16_lemmaB (j z y : ℕ) (hy : y < 2 ^ z) :
     a (2 ^ (z + 1) * (2 ^ (j + 1) - 1) + y) =
       a (2 ^ (z + 1) * (2 ^ j - 1) + y) + a (2 ^ z * (2 ^ (j + 1) - 1) + y) := by
-  sorry
+  induction z generalizing y with
+  | zero =>
+    obtain rfl : y = 0 := by simpa using hy
+    simp only [add_zero, pow_zero, one_mul]
+    rw [show 2 ^ (0 + 1) = 2 ^ 1 by rfl, L15_a_binom, L15_a_binom,
+      show 2 ^ (j + 1) - 1 = 2 ^ 0 * (2 ^ (j + 1) - 1) by ring, L15_a_binom]
+    rw [Nat.choose_succ_self_right, Nat.choose_succ_self_right, Nat.choose_self]
+  | succ z ih =>
+    rcases Nat.even_or_odd y with ⟨y', hy'⟩ | ⟨y', hy'⟩
+    · rcases Nat.eq_zero_or_pos y' with rfl | hy0
+      · -- y = 0
+        obtain rfl : y = 0 := by omega
+        simp only [add_zero]
+        rw [L15_a_binom, L15_a_binom, L15_a_binom]
+        rw [show j + 1 + (z + 1 + 1) = (j + z + 2) + 1 by ring, Nat.choose_succ_succ',
+          show j + (z + 1 + 1) = j + z + 2 by ring, show j + 1 + (z + 1) = j + z + 2 by ring]
+      · -- y = 2 y', y' > 0
+        have hyz : y' < 2 ^ z := by rw [pow_succ] at hy; omega
+        subst hy'
+        have split : ∀ s X : ℕ, y' < 2 ^ s →
+            a (2 ^ (s + 1) * X + (y' + y')) =
+              a (2 ^ s * X + y') + a (2 ^ s * X + (y' - 2 ^ padicValNat 2 y')) := by
+          intro s X hs
+          obtain ⟨hv, hsub⟩ := L16v s X y' hy0 hs
+          have e : 2 ^ (s + 1) * X + (y' + y') = 2 * (2 ^ s * X + y') := by ring
+          rw [e, L05_a_even _ (by omega), hv, hsub]
+        have hyz1 : y' < 2 ^ (z + 1) :=
+          lt_of_lt_of_le hyz (Nat.pow_le_pow_right (by norm_num) (by omega))
+        have hy'' : y' - 2 ^ padicValNat 2 y' < 2 ^ z :=
+          lt_of_le_of_lt (Nat.sub_le _ _) hyz
+        rw [split (z + 1) _ hyz1, split (z + 1) _ hyz1, split z _ hyz, ih y' hyz, ih _ hy'']
+        ring
+    · -- y = 2 y' + 1
+      have hyz : y' < 2 ^ z := by rw [pow_succ] at hy; omega
+      subst hy'
+      have odd_strip : ∀ s X : ℕ, a (2 ^ (s + 1) * X + (2 * y' + 1)) = a (2 ^ s * X + y') := by
+        intro s X
+        rw [show 2 ^ (s + 1) * X + (2 * y' + 1) = 2 * (2 ^ s * X + y') + 1 by ring, L05_a_odd]
+      rw [odd_strip, odd_strip, odd_strip, ih y' hyz]
 
 /-- L17. Lemma A. -/
 theorem L17_lemmaA (ℓ g x : ℕ) (hx : x < 2 ^ ℓ) :
     a (2 ^ (ℓ + g) + x) = a (2 ^ ℓ + x) + g * a x := by
-  sorry
-
+  induction g with
+  | zero => simp
+  | succ g ih =>
+    have hxg : x < 2 ^ (ℓ + g) := lt_of_lt_of_le hx (Nat.pow_le_pow_right (by norm_num) (by omega))
+    have hB := L16_lemmaB 0 (ℓ + g) x hxg
+    simp only [zero_add, pow_one, pow_zero, Nat.sub_self, mul_zero, mul_one,
+      show (2 : ℕ) - 1 = 1 by norm_num] at hB
+    rw [show ℓ + (g + 1) = ℓ + g + 1 by ring, hB, ih]
+    ring
 
 /-- L18a. The A347205 identity behind the generic case. -/
 theorem L18a_generic (L l z y m : ℕ) (hz : z < l) (hy : y < 2 ^ z) (hlL : l < L) :
