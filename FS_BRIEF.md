@@ -50,3 +50,10 @@ the range the OEIS author checked, then certify the disproof in Lean.
 When the whole list is triaged, send `FS-DONE <k>` with counts: ids searched, skipped as not finitely refutable,
 bound reached per id (one line each is enough), and any near-misses worth a longer search.
 No budget restriction. Honesty first: a disproof that a reviewer would flag as a loophole is worth less than nothing.
+
+## Lists fs55 to fs59 (non-OEIS)
+
+These lists hold MathOverflow, Math.SE and arXiv statements whose `main` is a discrete universal or negated claim, with
+no proof on main. The same procedure applies. "Genuine" means the counterexample answers the source question as asked,
+not a reading made possible by a formalization slip. Check the source thread or paper for an existing counterexample
+before claiming novelty; if one is already there, report it as KNOWN.
