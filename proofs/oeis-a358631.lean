@@ -139,42 +139,128 @@ theorem L05_a_even (h : ℕ) (hh : 0 < h) : a (2 * h) = a h + a (h - 2 ^ padicVa
 
 /-! ## Step 1: bit facts and the dichotomy -/
 
+/-- L06a. `wt n = n % 2 + wt (n / 2)`. -/
+theorem L06a (n : ℕ) : wt n = n % 2 + wt (n / 2) := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp [wt]
+  · unfold wt
+    rw [Nat.digits_def' (by norm_num) hn, List.sum_cons]
+
 /-- L06. Binary weight facts. -/
 theorem L06_wt_double (k : ℕ) : wt (2 * k) = wt k := by
-  sorry
+  rw [L06a]; rw [show 2 * k % 2 = 0 by omega, show 2 * k / 2 = k by omega]; ring
 
 theorem L06_wt_double_add_one (k : ℕ) : wt (2 * k + 1) = wt k + 1 := by
-  sorry
+  rw [L06a]; rw [show (2 * k + 1) % 2 = 1 by omega, show (2 * k + 1) / 2 = k by omega]; ring
 
 theorem L06_wt_concat (s M y : ℕ) (hy : y < 2 ^ s) : wt (2 ^ s * M + y) = wt M + wt y := by
-  sorry
+  induction s generalizing y with
+  | zero =>
+    obtain rfl : y = 0 := by simpa using hy
+    simp [wt]
+  | succ s ih =>
+    rw [L06a, L06a y]
+    have h1 : (2 ^ (s + 1) * M + y) % 2 = y % 2 := by
+      rw [pow_succ, show 2 ^ s * 2 * M + y = y + 2 * (2 ^ s * M) by ring, Nat.add_mul_mod_self_left]
+    have h2 : (2 ^ (s + 1) * M + y) / 2 = 2 ^ s * M + y / 2 := by
+      rw [pow_succ, show 2 ^ s * 2 * M + y = y + 2 * (2 ^ s * M) by ring]; omega
+    have h3 : y / 2 < 2 ^ s := by rw [pow_succ] at hy; omega
+    rw [h1, h2, ih _ h3]; ring
 
 theorem L06_wt_ones (t : ℕ) : wt (2 ^ t - 1) = t := by
-  sorry
+  induction t with
+  | zero => simp [wt]
+  | succ t ih =>
+    have : 2 ^ (t + 1) - 1 = 2 * (2 ^ t - 1) + 1 := by
+      rw [pow_succ]; have := Nat.one_le_two_pow (n := t); omega
+    rw [this, L06_wt_double_add_one, ih]
 
 /-- L07. Dichotomy: all-ones or generic. -/
 theorem L07_dichotomy (A : ℕ) :
     (∃ t, A = 2 ^ t - 1) ∨
       ∃ l z y, z < l ∧ y < 2 ^ z ∧ A = 2 ^ (l + 1) - 2 ^ (z + 1) + y := by
-  sorry
+  induction A using Nat.strong_induction_on with
+  | _ A ih =>
+  rcases Nat.eq_zero_or_pos A with rfl | hA
+  · left; exact ⟨0, by simp⟩
+  · have hlt : A / 2 < A := by omega
+    rcases Nat.even_or_odd A with ⟨B, hB⟩ | ⟨B, hB⟩
+    · have hB' : A = 2 * B := by omega
+      rcases ih (A / 2) hlt with ⟨t, ht⟩ | ⟨l, z, y, hz, hy, he⟩
+      · right
+        have ht1 : 1 ≤ t := by
+          by_contra h0; push_neg at h0
+          obtain rfl : t = 0 := by omega
+          simp at ht; omega
+        refine ⟨t, 0, 0, by omega, by norm_num, ?_⟩
+        have h1 : 1 ≤ 2 ^ t := Nat.one_le_two_pow
+        rw [pow_succ]; simp; omega
+      · right
+        refine ⟨l + 1, z + 1, 2 * y, by omega, by rw [pow_succ]; omega, ?_⟩
+        have h1 : 2 ^ (z + 1) ≤ 2 ^ (l + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+        rw [pow_succ 2 (l + 1), pow_succ 2 (z + 1)]; omega
+    · have hB' : A = 2 * B + 1 := by omega
+      have hAB : A / 2 = B := by omega
+      rcases ih (A / 2) hlt with ⟨t, ht⟩ | ⟨l, z, y, hz, hy, he⟩
+      · left
+        refine ⟨t + 1, ?_⟩
+        have h1 : 1 ≤ 2 ^ t := Nat.one_le_two_pow
+        rw [pow_succ]; omega
+      · right
+        refine ⟨l + 1, z + 1, 2 * y + 1, by omega, by rw [pow_succ]; omega, ?_⟩
+        have h1 : 2 ^ (z + 1) ≤ 2 ^ (l + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+        rw [pow_succ 2 (l + 1), pow_succ 2 (z + 1)]; omega
 
 /-- L08. Leading-bit normal form of `n = 2^L + A`. -/
 theorem L08_log (L A : ℕ) (hA : A < 2 ^ L) : Nat.log 2 (2 ^ L + A) = L := by
-  sorry
+  rw [Nat.log_eq_iff (Or.inr ⟨by norm_num, by positivity⟩)]
+  constructor
+  · omega
+  · rw [pow_succ]; omega
 
 theorem L08_b1 (L A : ℕ) (hA : A < 2 ^ L) :
     b1 (2 ^ L + A) = if A = 0 then 0 else Nat.log 2 A + 1 := by
-  sorry
+  unfold b1
+  rw [L08_log L A hA, Nat.add_sub_cancel_left]
+  by_cases h : A = 0
+  · rw [if_pos h, if_neg (by omega)]
+  · rw [if_neg h, if_pos ⟨by positivity, by omega⟩]
 
 /-- L09. `b2` on all-ones numbers. -/
 theorem L09_b2_ones (t : ℕ) : b2 (2 ^ t - 1) = 2 ^ t - 1 := by
-  sorry
+  rcases t with _ | t
+  · simp [b2]
+  · have h1 : 1 ≤ 2 ^ t := Nat.one_le_two_pow
+    have hlog : Nat.log 2 (2 ^ (t + 1) - 1) = t := by
+      rw [Nat.log_eq_iff (Or.inr ⟨by norm_num, by rw [pow_succ]; omega⟩)]
+      constructor <;> rw [pow_succ] <;> omega
+    unfold b2
+    rw [if_pos (by rw [pow_succ]; omega), hlog]
+    have hx : 3 * 2 ^ t - (2 ^ (t + 1) - 1) - 1 = 2 ^ t + 0 := by rw [pow_succ]; omega
+    rw [hx, L08_b1 t 0 (by positivity)]
+    simp
 
 /-- L10. `b2` and `log` on generic numbers. -/
 theorem L10_generic (l z y : ℕ) (hz : z < l) (hy : y < 2 ^ z) :
     Nat.log 2 (2 ^ (l + 1) - 2 ^ (z + 1) + y) = l ∧
       b2 (2 ^ (l + 1) - 2 ^ (z + 1) + y) = 2 ^ (l + 1) - 2 ^ (z + 1) + y + 2 ^ z := by
-  sorry
+  have hzl : 2 ^ (z + 1) ≤ 2 ^ l := Nat.pow_le_pow_right (by norm_num) (by omega)
+  have hl2 : 2 ^ (l + 1) = 2 * 2 ^ l := by ring
+  have hz2 : 2 ^ (z + 1) = 2 * 2 ^ z := by ring
+  have hlog : Nat.log 2 (2 ^ (l + 1) - 2 ^ (z + 1) + y) = l := by
+    rw [Nat.log_eq_iff (Or.inr ⟨by norm_num, by omega⟩)]
+    constructor <;> omega
+  refine ⟨hlog, ?_⟩
+  unfold b2
+  rw [if_pos (by omega), hlog]
+  have hx : 3 * 2 ^ l - (2 ^ (l + 1) - 2 ^ (z + 1) + y) - 1 = 2 ^ l + (2 ^ (z + 1) - 1 - y) := by
+    omega
+  have hD : 2 ^ (z + 1) - 1 - y < 2 ^ l := by omega
+  rw [hx, L08_b1 l _ hD, if_neg (show ¬ (2 ^ (z + 1) - 1 - y = 0) by omega)]
+  have hlogD : Nat.log 2 (2 ^ (z + 1) - 1 - y) = z := by
+    rw [Nat.log_eq_iff (Or.inr ⟨by norm_num, by omega⟩)]
+    constructor <;> omega
+  rw [hlogD, if_pos (show 0 < z + 1 by omega), Nat.add_sub_cancel]
 
 /-! ## Step 2: vanishing -/
 
