@@ -1212,13 +1212,178 @@ theorem L10_R_structure (β : ℕ → F) (k : ℕ) (hβ : ∀ j < k, Good j (β 
   · exact Or.inl h
   · right; omega
 
+open Polynomial in
+theorem L11h_coeff_δ (p : F) (i : ℕ) :
+    (δ p).coeff i = derivative (p.coeff i) + C (i : ℚ) * p.coeff i := by
+  unfold δ
+  rw [Polynomial.sum_def, finsetSum_coeff]
+  simp only [coeff_monomial]
+  by_cases h : i ∈ p.support
+  · rw [Finset.sum_eq_single i]
+    · simp
+    · intro b _ hb; rw [if_neg hb]
+    · intro h'; exact absurd h h'
+  · rw [Finset.sum_eq_zero]
+    · rw [Polynomial.notMem_support_iff.mp h]; simp
+    · intro b hb; rw [if_neg]; rintro rfl; exact h hb
+
+open Polynomial in
+theorem L11h_lin (a : ℚ) (ha : a ≠ 0) : ∀ (n : ℕ) (r : Polynomial ℚ), r.natDegree = n →
+    ∃ q : Polynomial ℚ, derivative q + C a * q = r ∧ q.natDegree ≤ r.natDegree ∧
+      (r = 0 → q = 0) := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro r hr
+  have hq1 : ∃ q₁ : Polynomial ℚ, derivative q₁ + C a * q₁ = derivative r ∧
+      q₁.natDegree ≤ r.natDegree := by
+    by_cases h0 : r.natDegree = 0
+    · refine ⟨0, ?_, by simp⟩
+      rw [derivative_eq_zero.mpr h0]; simp
+    · obtain ⟨q₁, h1, h2, -⟩ := ih _ (hr ▸ natDegree_derivative_lt h0) (derivative r) rfl
+      exact ⟨q₁, h1, h2.trans (natDegree_derivative_le r |>.trans (Nat.sub_le _ _))⟩
+  obtain ⟨q₁, h1, h2⟩ := hq1
+  refine ⟨C a⁻¹ * r - C a⁻¹ * q₁, ?_, ?_, ?_⟩
+  · have hC : C a * C a⁻¹ = (1 : Polynomial ℚ) := by rw [← map_mul, mul_inv_cancel₀ ha, map_one]
+    rw [derivative_sub, derivative_C_mul, derivative_C_mul]
+    linear_combination -(C a⁻¹) * h1 + r * hC
+  · refine (natDegree_sub_le _ _).trans (max_le (natDegree_C_mul_le _ _) ?_)
+    exact (natDegree_C_mul_le _ _).trans h2
+  · intro hr0
+    subst hr0
+    have : q₁.natDegree = 0 := by simpa using h2
+    have hq : q₁ = C (q₁.coeff 0) := eq_C_of_natDegree_eq_zero this
+    rw [hq, derivative_C, derivative_zero, zero_add, ← map_mul] at h1
+    have : a * q₁.coeff 0 = 0 := C_injective (by simpa using h1)
+    rw [hq, (mul_eq_zero.mp this).resolve_left ha]; simp
+
+open Polynomial in
+theorem L11h_integ (r : Polynomial ℚ) : ∃ P : Polynomial ℚ, derivative P = r := by
+  induction r using Polynomial.induction_on' with
+  | add p q hp hq =>
+    obtain ⟨P, hP⟩ := hp; obtain ⟨Q, hQ⟩ := hq
+    exact ⟨P + Q, by rw [derivative_add, hP, hQ]⟩
+  | monomial n b =>
+    refine ⟨monomial (n + 1) (b / ((n : ℚ) + 1)), ?_⟩
+    rw [derivative_monomial, Nat.add_sub_cancel]
+    congr 1
+    push_cast
+    field_simp
+
+open Polynomial in
+theorem L11h_constCoeff_ev_monomial (i : ℕ) (q : Polynomial ℚ) :
+    PowerSeries.constantCoeff (ev (monomial i q)) = q.eval 0 := by
+  show PowerSeries.constantCoeff (Polynomial.eval₂ Polynomial.coeToPowerSeries.ringHom
+    (PowerSeries.exp ℚ) (monomial i q)) = _
+  rw [eval₂_monomial, map_mul, map_pow, PowerSeries.constantCoeff_exp, one_pow, mul_one,
+    Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.constantCoeff_coe,
+    Polynomial.coeff_zero_eq_eval_zero]
+
+open Polynomial in
 /-- L11 (formal solver of `α' = c + α + ρ'`, `α(0) = 0`, with resonance). -/
 theorem L11_solve (k : ℕ) (c : ℚ) (ρ : F) (hw : Wt (2 * k + 2) ρ)
     (hres : ρ.coeff 1 = 0 ∨ (ρ.coeff 1).natDegree + 2 ≤ 2 * k + 1)
     (hpoly : Polynomial.derivative (ρ.coeff 0) = Polynomial.C (1 - c)) :
     ∃ α : F, Good k α ∧ δ α = Polynomial.C (Polynomial.C c) + α + δ ρ ∧
       PowerSeries.constantCoeff (ev α) = 0 := by
-  sorry
+  have hs : ∀ (a : ℚ) (r : Polynomial ℚ), ∃ q : Polynomial ℚ, a ≠ 0 →
+      derivative q + C a * q = r ∧ q.natDegree ≤ r.natDegree ∧ (r = 0 → q = 0) := by
+    intro a r
+    by_cases ha : a = 0
+    · exact ⟨0, fun h => absurd ha h⟩
+    · obtain ⟨q, hq⟩ := L11h_lin a ha _ r rfl
+      exact ⟨q, fun _ => hq⟩
+  choose sol hsol using hs
+  obtain ⟨P, hP⟩ := L11h_integ (ρ.coeff 1)
+  set rhs : ℕ → Polynomial ℚ := fun i => derivative (ρ.coeff i) + C (i : ℚ) * ρ.coeff i with hrhs
+  set q0 : ℕ → Polynomial ℚ := fun i =>
+    if i = 0 then -1 else if i = 1 then ρ.coeff 1 + P else sol ((i : ℚ) - 1) (rhs i) with hq0
+  set M := ρ.natDegree + 2 with hM
+  set S : ℚ := ∑ i ∈ Finset.range M, (q0 i).eval 0 with hS
+  set α : F := (∑ i ∈ Finset.range M, monomial i (q0 i)) + monomial 1 (C (-S)) with hα
+  have hαc : ∀ i, α.coeff i = (if i < M then q0 i else 0) + (if i = 1 then C (-S) else 0) := by
+    intro i
+    rw [hα, coeff_add, finsetSum_coeff, coeff_monomial]
+    simp only [coeff_monomial]
+    rw [Finset.sum_ite_eq' (Finset.range M) i q0]
+    simp only [Finset.mem_range]
+    by_cases h1 : i = 1 <;> simp [h1, eq_comm]
+  have hρ0 : ∀ i, M ≤ i → ρ.coeff i = 0 := fun i hi =>
+    coeff_eq_zero_of_natDegree_lt (by omega)
+  have hq2 : ∀ i, 2 ≤ i → derivative (q0 i) + C ((i : ℚ) - 1) * q0 i = rhs i ∧
+      (q0 i).natDegree ≤ (rhs i).natDegree ∧ (rhs i = 0 → q0 i = 0) := by
+    intro i hi
+    have hne : (i : ℚ) - 1 ≠ 0 := by
+      have : (2 : ℚ) ≤ i := by exact_mod_cast hi
+      linarith
+    have : q0 i = sol ((i : ℚ) - 1) (rhs i) := by
+      rw [hq0]; simp only; rw [if_neg (by omega), if_neg (by omega)]
+    rw [this]; exact hsol _ _ hne
+  have hode : δ α = C (C c) + α + δ ρ := by
+    ext1 i
+    rw [coeff_add, coeff_add, L11h_coeff_δ, L11h_coeff_δ, hαc, coeff_C]
+    rcases Nat.lt_or_ge i 2 with hi | hi
+    · interval_cases i
+      · have h0M : 0 < M := by omega
+        simp only [h0M, if_true, hq0, if_true]
+        simp only [zero_ne_one, if_false, add_zero, derivative_neg, derivative_one, neg_zero,
+          Nat.cast_zero, map_zero, zero_mul, hpoly]
+        rw [map_sub, map_one]; ring
+      · have h1M : 1 < M := by omega
+        simp only [h1M, if_true, hq0, one_ne_zero, if_false, if_true]
+        rw [derivative_add, derivative_add, derivative_C, hP]
+        push_cast; simp; ring
+    · have hi0 : i ≠ 0 := by omega
+      have hi1 : i ≠ 1 := by omega
+      simp only [hi0, hi1, if_false, add_zero, zero_add]
+      by_cases hiM : i < M
+      · simp only [hiM, if_true]
+        obtain ⟨h1, -, -⟩ := hq2 i hi
+        rw [map_sub, map_one] at h1
+        rw [hrhs] at h1
+        simp only at h1
+        linear_combination h1
+      · simp only [hiM, if_false]
+        rw [hρ0 i (by omega)]; simp
+  refine ⟨α, ⟨?_, ?_⟩, hode, ?_⟩
+  · rw [hαc]; simp [hq0, show 0 < M by omega]
+  · intro i hi
+    rcases Nat.lt_or_ge i 2 with hi2 | hi2
+    · have : i = 1 := by omega
+      subst this
+      right
+      rw [hαc]
+      simp only [show 1 < M by omega, if_true, hq0, one_ne_zero, if_false]
+      rcases hres with h | h
+      · have hP0 : P.natDegree = 0 := derivative_eq_zero.mp (hP.trans h)
+        rw [h, zero_add]
+        refine le_trans (Nat.add_le_add_right ((natDegree_add_le _ _).trans
+          (max_le hP0.le (natDegree_C _).le)) 2) (by omega)
+      · have hPd : P.natDegree ≤ (ρ.coeff 1).natDegree + 1 := by
+          have := natDegree_derivative P
+          rw [hP] at this; omega
+        have := (natDegree_add_le (ρ.coeff 1 + P) (C (-S))).trans
+          (max_le ((natDegree_add_le _ _).trans (max_le (by omega) hPd)) (by simp))
+        omega
+    · have hi0 : i ≠ 0 := by omega
+      have hi1 : i ≠ 1 := by omega
+      rw [hαc]
+      simp only [hi1, if_false, add_zero]
+      by_cases hiM : i < M
+      · simp only [hiM, if_true]
+        obtain ⟨-, h2, h3⟩ := hq2 i hi2
+        rcases hw i with h | h
+        · left; apply h3; rw [hrhs]; simp [h]
+        · right
+          have : (rhs i).natDegree ≤ (ρ.coeff i).natDegree := by
+            rw [hrhs]
+            exact (natDegree_add_le _ _).trans (max_le ((natDegree_derivative_le _).trans
+              (Nat.sub_le _ _)) (natDegree_C_mul_le _ _))
+          omega
+      · left; simp [hiM]
+  · rw [hα, map_add, map_add, map_sum, map_sum]
+    simp only [L11h_constCoeff_ev_monomial, eval_C]
+    rw [← hS]; ring
 
 /-! ### Helpers for L5: the recursive construction -/
 
