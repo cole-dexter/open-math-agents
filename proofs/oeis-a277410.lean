@@ -132,20 +132,81 @@ theorem L4_unique (c : ℚ) (f g h : PowerSeries ℚ)
 
 /-- L8a: `ev` intertwines `δ` and `d/dx`. -/
 theorem L8a_ev_δ (p : F) : ev (δ p) = PowerSeries.derivative ℚ (ev p) := by
-  sorry
+  have hδadd : ∀ p q : F, δ (p + q) = δ p + δ q := by
+    intro p q
+    unfold δ
+    exact Polynomial.sum_add_index p q _ (fun i => by simp) (fun i a b => by
+      rw [← map_add]; congr 1; rw [Polynomial.derivative_add, mul_add]; ring)
+  have hδmon : ∀ (i : ℕ) (q : Polynomial ℚ), δ (Polynomial.monomial i q) =
+      Polynomial.monomial i (Polynomial.derivative q + Polynomial.C (i : ℚ) * q) := by
+    intro i q; unfold δ
+    exact Polynomial.sum_monomial_index _ _ (by simp)
+  have hexp : ∀ i : ℕ, PowerSeries.derivative ℚ (PowerSeries.exp ℚ ^ i) =
+      (i : PowerSeries ℚ) * PowerSeries.exp ℚ ^ i := by
+    intro i
+    induction i with
+    | zero => simp
+    | succ i ih =>
+      rw [pow_succ, Derivation.leibniz, ih, PowerSeries.derivative_exp, smul_eq_mul,
+        smul_eq_mul]
+      push_cast; ring
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => rw [hδadd, map_add, map_add, hp, hq, map_add]
+  | monomial i q =>
+    rw [hδmon]
+    show Polynomial.eval₂ Polynomial.coeToPowerSeries.ringHom (PowerSeries.exp ℚ)
+        (Polynomial.monomial i (Polynomial.derivative q + Polynomial.C (i : ℚ) * q)) =
+      PowerSeries.derivative ℚ (Polynomial.eval₂ Polynomial.coeToPowerSeries.ringHom
+        (PowerSeries.exp ℚ) (Polynomial.monomial i q))
+    rw [Polynomial.eval₂_monomial, Polynomial.eval₂_monomial, Derivation.leibniz, hexp,
+      Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coeToPowerSeries.ringHom_apply,
+      PowerSeries.derivative_coe, smul_eq_mul, smul_eq_mul, Polynomial.coe_add,
+      Polynomial.coe_mul, Polynomial.coe_C, map_natCast]
+    ring
 
 /-- L8: `ev` intertwines the Hasse derivatives. -/
 theorem L8_ev_hd (m : ℕ) (p : F) : ev (hdF m p) = hdPS m (ev p) := by
-  sorry
+  have hit : ∀ (n : ℕ) (p : F),
+      ev (δ^[n] p) = (⇑(PowerSeries.derivative ℚ))^[n] (ev p) := by
+    intro n
+    induction n with
+    | zero => intro p; rfl
+    | succ n ih =>
+      intro p
+      rw [Function.iterate_succ_apply', Function.iterate_succ_apply', L8a_ev_δ, ih]
+  have hC : ∀ c : ℚ, ev (Polynomial.C (Polynomial.C c)) = PowerSeries.C c := by
+    intro c
+    show Polynomial.eval₂ Polynomial.coeToPowerSeries.ringHom (PowerSeries.exp ℚ)
+      (Polynomial.C (Polynomial.C c)) = PowerSeries.C c
+    rw [Polynomial.eval₂_C, Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_C]
+  rw [hdF, hdPS, map_mul, hit, hC, PowerSeries.smul_eq_C_mul]
 
 /-- L9: `ev` maps `Rform` to `Rfam`. -/
 theorem L9_ev_R (β : ℕ → F) (k : ℕ) : ev (Rform β k) = Rfam (fun j => ev (β j)) k := by
-  sorry
+  have hC : ∀ c : ℚ, ev (Polynomial.C (Polynomial.C c)) = PowerSeries.C c := by
+    intro c
+    show Polynomial.eval₂ Polynomial.coeToPowerSeries.ringHom (PowerSeries.exp ℚ)
+      (Polynomial.C (Polynomial.C c)) = PowerSeries.C c
+    rw [Polynomial.eval₂_C, Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_C]
+  have hX : ev (Polynomial.C Polynomial.X) = PowerSeries.X := by
+    show Polynomial.eval₂ Polynomial.coeToPowerSeries.ringHom (PowerSeries.exp ℚ)
+      (Polynomial.C Polynomial.X) = PowerSeries.X
+    rw [Polynomial.eval₂_C, Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_X]
+  rw [Rform, Rfam, ← Polynomial.coeff_map]
+  congr 1
+  simp only [Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_sub,
+    Polynomial.map_C, Polynomial.map_X, L8_ev_hd, hC, hX, PowerSeries.smul_eq_C_mul, mul_one]
 
 /-- L4b: constant coefficient of `ev`. -/
 theorem L4b_ev_const (p : F) :
     PowerSeries.constantCoeff (ev p) = ∑ i ∈ Finset.range (p.natDegree + 1), (p.coeff i).eval 0 := by
-  sorry
+  show PowerSeries.constantCoeff (Polynomial.eval₂ Polynomial.coeToPowerSeries.ringHom
+    (PowerSeries.exp ℚ) p) = _
+  rw [Polynomial.eval₂_eq_sum_range, map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_mul, map_pow, PowerSeries.constantCoeff_exp, one_pow, mul_one,
+    Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.constantCoeff_coe,
+    Polynomial.coeff_zero_eq_eval_zero]
 
 /-! ## Group C: weights (formal algebra) -/
 
