@@ -141,27 +141,231 @@ theorem L17_lemmaA (ℓ g x : ℕ) (hx : x < 2 ^ ℓ) :
     a (2 ^ (ℓ + g) + x) = a (2 ^ ℓ + x) + g * a x := by
   sorry
 
+
+/-- L18a. The A347205 identity behind the generic case. -/
+theorem L18a_generic (L l z y m : ℕ) (hz : z < l) (hy : y < 2 ^ z) (hlL : l < L) :
+    a (2 ^ m * (2 * (2 ^ L + (2 ^ (l + 1) - 2 ^ (z + 1) + y)) + 1)) =
+      (L - l) * a (2 ^ m * (2 * (2 ^ (l + 1) - 2 ^ (z + 1) + y) + 1)) +
+        a (2 ^ m * (2 * (2 ^ (l + 1) - 2 ^ (z + 1) + y + 2 ^ z) + 1)) := by
+  obtain ⟨d, rfl⟩ : ∃ d, l = z + d + 1 := ⟨l - z - 1, by omega⟩
+  obtain ⟨g, rfl⟩ : ∃ g, L = z + d + 1 + g + 1 := ⟨L - (z + d + 1) - 1, by omega⟩
+  obtain ⟨e, he⟩ : ∃ e, 2 ^ d = e + 1 := ⟨2 ^ d - 1, by have := Nat.one_le_two_pow (n := d); omega⟩
+  have hAeq : 2 ^ (z + d + 1 + 1) - 2 ^ (z + 1) + y = 2 ^ (z + 1) * (2 * e + 1) + y := by
+    have h1 : 2 ^ (z + d + 1 + 1) = 2 ^ (z + 1) * (2 * e + 1) + 2 ^ (z + 1) := by
+      rw [show z + d + 1 + 1 = (z + 1) + d + 1 by ring, pow_succ, pow_add, he]; ring
+    omega
+  rw [hAeq, show z + d + 1 + g + 1 - (z + d + 1) = g + 1 by omega]
+  have hz2 : 2 ^ (z + 1) = 2 * 2 ^ z := by ring
+  -- Lemma A
+  have hxlt : 2 ^ m * (2 * (2 ^ (z + 1) * (2 * e + 1) + y) + 1) < 2 ^ (m + (z + d + 1) + 2) := by
+    have hb : 2 * (2 ^ (z + 1) * (2 * e + 1) + y) + 1 < 2 ^ (z + d + 1 + 2) := by
+      rw [show 2 ^ (z + d + 1 + 2) = 2 ^ z * 2 ^ d * 8 by ring, he, hz2]
+      nlinarith
+    calc 2 ^ m * (2 * (2 ^ (z + 1) * (2 * e + 1) + y) + 1) < 2 ^ m * 2 ^ (z + d + 1 + 2) :=
+          Nat.mul_lt_mul_of_pos_left hb (by positivity)
+      _ = 2 ^ (m + (z + d + 1) + 2) := by ring
+  have hA' := L17_lemmaA (m + (z + d + 1) + 2) g _ hxlt
+  -- Lemma B
+  have hY : 2 ^ m * (2 * y + 1) < 2 ^ (m + z + 1) := by
+    calc 2 ^ m * (2 * y + 1) < 2 ^ m * 2 ^ (z + 1) :=
+          Nat.mul_lt_mul_of_pos_left (by rw [hz2]; omega) (by positivity)
+      _ = 2 ^ (m + z + 1) := by ring
+  have hB := L16_lemmaB (d + 1) (m + z + 1) (2 ^ m * (2 * y + 1)) hY
+  have p1 : 2 ^ (d + 1) - 1 = 2 * e + 1 := by rw [pow_succ]; omega
+  have p2 : 2 ^ (d + 1 + 1) - 1 = 4 * e + 3 := by rw [pow_succ, pow_succ]; omega
+  rw [p1, p2] at hB
+  have eN : 2 ^ m * (2 * (2 ^ (z + d + 1 + g + 1) + (2 ^ (z + 1) * (2 * e + 1) + y)) + 1) =
+      2 ^ (m + (z + d + 1) + 2 + g) + 2 ^ m * (2 * (2 ^ (z + 1) * (2 * e + 1) + y) + 1) := by ring
+  have eL : 2 ^ (m + (z + d + 1) + 2) + 2 ^ m * (2 * (2 ^ (z + 1) * (2 * e + 1) + y) + 1) =
+      2 ^ (m + z + 1 + 1) * (4 * e + 3) + 2 ^ m * (2 * y + 1) := by
+    rw [show 2 ^ (m + (z + d + 1) + 2) = 2 ^ (m + z + 3) * 2 ^ d by ring, he]; ring
+  have eB1 : 2 ^ (m + z + 1 + 1) * (2 * e + 1) + 2 ^ m * (2 * y + 1) =
+      2 ^ m * (2 * (2 ^ (z + 1) * (2 * e + 1) + y) + 1) := by ring
+  have eB2 : 2 ^ (m + z + 1) * (4 * e + 3) + 2 ^ m * (2 * y + 1) =
+      2 ^ m * (2 * (2 ^ (z + 1) * (2 * e + 1) + y + 2 ^ z) + 1) := by ring
+  rw [eN, hA', eL, hB, eB1, eB2]
+  ring
+
+/-- L18b. The A347205 identity behind the all-ones case. -/
+theorem L18b_ones (L t m : ℕ) (ht : t ≤ L) :
+    a (2 ^ m * (2 * (2 ^ L + (2 ^ t - 1)) + 1)) =
+      (t + 2 + m).choose (t + 2) + (L - t) * (t + 1 + m).choose (t + 1) := by
+  have h1 : 1 ≤ 2 ^ t := Nat.one_le_two_pow
+  have hx : 2 ^ m * (2 ^ (t + 1) - 1) < 2 ^ (m + t + 1) := by
+    have h2 : 1 ≤ 2 ^ (t + 1) := Nat.one_le_two_pow
+    calc 2 ^ m * (2 ^ (t + 1) - 1) < 2 ^ m * 2 ^ (t + 1) :=
+          Nat.mul_lt_mul_of_pos_left (by omega) (by positivity)
+      _ = 2 ^ (m + t + 1) := by ring
+  have hA := L17_lemmaA (m + t + 1) (L - t) (2 ^ m * (2 ^ (t + 1) - 1)) hx
+  have e1 : 2 ^ m * (2 * (2 ^ L + (2 ^ t - 1)) + 1) =
+      2 ^ (m + t + 1 + (L - t)) + 2 ^ m * (2 ^ (t + 1) - 1) := by
+    rw [show m + t + 1 + (L - t) = m + L + 1 by omega]
+    have : 2 * (2 ^ L + (2 ^ t - 1)) + 1 = 2 ^ (L + 1) + (2 ^ (t + 1) - 1) := by
+      rw [pow_succ, pow_succ]; omega
+    rw [this, mul_add]; ring_nf
+  have e2 : 2 ^ (m + t + 1) + 2 ^ m * (2 ^ (t + 1) - 1) = 2 ^ m * (2 ^ (t + 2) - 1) := by
+    have h3 : 1 ≤ 2 ^ (t + 1) := Nat.one_le_two_pow
+    have : 2 ^ (t + 2) - 1 = 2 ^ (t + 1) + (2 ^ (t + 1) - 1) := by rw [pow_succ 2 (t + 1)]; omega
+    rw [this, mul_add]; ring_nf
+  rw [e1, hA, e2, L15_a_binom, L15_a_binom]
+
 /-! ## Step 5: conjecture 4, generalized -/
+
+/-- L18c. In the generic case, `wt (A + 2^z) = wt A + 1`. -/
+theorem L18c_wt (l z y : ℕ) (hz : z < l) (hy : y < 2 ^ z) :
+    wt (2 ^ (l + 1) - 2 ^ (z + 1) + y + 2 ^ z) = wt (2 ^ (l + 1) - 2 ^ (z + 1) + y) + 1 := by
+  obtain ⟨d, rfl⟩ : ∃ d, l = z + d + 1 := ⟨l - z - 1, by omega⟩
+  have hD : 1 ≤ 2 ^ (d + 1) := Nat.one_le_two_pow
+  have hD2 : 1 ≤ 2 ^ (d + 2) := Nat.one_le_two_pow
+  have e1 : 2 ^ (z + d + 1 + 1) - 2 ^ (z + 1) + y = 2 ^ (z + 1) * (2 ^ (d + 1) - 1) + y := by
+    have : 2 ^ (z + d + 1 + 1) = 2 ^ (z + 1) * 2 ^ (d + 1) := by ring
+    rw [this, Nat.mul_sub, mul_one]
+  have e2 : 2 ^ (z + d + 1 + 1) - 2 ^ (z + 1) + y + 2 ^ z = 2 ^ z * (2 ^ (d + 2) - 1) + y := by
+    have h3 : 2 ^ (z + d + 1 + 1) = 2 ^ z * 2 ^ (d + 2) := by ring
+    have h4 : 2 ^ (z + 1) = 2 * 2 ^ z := by ring
+    have h5 : 2 ^ z ≤ 2 ^ z * 2 ^ (d + 2) := Nat.le_mul_of_pos_right _ (by positivity)
+    have h6 : 2 * 2 ^ z ≤ 2 ^ z * 2 ^ (d + 2) := by
+      rw [show 2 ^ (d + 2) = 4 * 2 ^ d by ring]; nlinarith [Nat.one_le_two_pow (n := d)]
+    rw [h3, h4, Nat.mul_sub, mul_one]; omega
+  have hy1 : y < 2 ^ (z + 1) := lt_of_lt_of_le hy (Nat.pow_le_pow_right (by norm_num) (by omega))
+  rw [e2, e1, L06_wt_concat _ _ _ hy1, L06_wt_concat _ _ _ hy, L06_wt_ones, L06_wt_ones]
+  omega
 
 /-- L18. The master identity `Q_n(m) = (wt n + 1)! a(2^m (2n+1))`. -/
 theorem L18_master (n m : ℕ) :
     Q n (m : ℤ) = ((wt n + 1).factorial * a (2 ^ m * (2 * n + 1)) : ℕ) := by
-  sorry
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · rw [L12_Q_zero]
+    have h := L15_a_binom m 1
+    have hw0 : wt 0 = 0 := by simp [wt]
+    simp only [pow_one, show (2 : ℕ) - 1 = 1 by norm_num, mul_one] at h
+    rw [hw0, show 2 * 0 + 1 = 1 by norm_num, mul_one, h, Nat.choose_one_right]
+    push_cast; ring
+  · set L := Nat.log 2 n with hL
+    set A := n - 2 ^ L with hAdef
+    have hle : 2 ^ L ≤ n := Nat.pow_log_le_self 2 (by omega)
+    have hlt : n < 2 ^ (L + 1) := Nat.lt_pow_succ_log_self (by norm_num) n
+    have hnA : n = 2 ^ L + A := by omega
+    have hA : A < 2 ^ L := by rw [pow_succ] at hlt; omega
+    have hwn : wt n = wt A + 1 := by
+      rw [hnA, show 2 ^ L + A = 2 ^ L * 1 + A by ring, L06_wt_concat _ _ _ hA]
+      have : wt 1 = 1 := by simp [wt]
+      omega
+    rcases L07_dichotomy A with ⟨t, ht⟩ | ⟨l, z, y, hz, hy, hAe⟩
+    · -- all-ones case
+      have htL : t ≤ L := by
+        by_contra hc
+        have : 2 ^ L ≤ 2 ^ t - 1 := by
+          have := Nat.pow_le_pow_right (show 0 < 2 by norm_num) (show L + 1 ≤ t by omega)
+          rw [pow_succ] at this; omega
+        omega
+      have ihA := ih A (by omega)
+      have hwA : wt A = t := by rw [ht, L06_wt_ones]
+      have h2A : 2 * A + 1 = 2 ^ (t + 1) - 1 := by
+        rw [ht, pow_succ]; have := Nat.one_le_two_pow (n := t); omega
+      rw [h2A, L15_a_binom, hwA] at ihA
+      rw [hnA, ht, L14_Q_ones L t htL, ← ht, ihA, ← hnA, hwn, hwA, hnA, ht, L18b_ones L t m htL]
+      have key := Nat.add_one_mul_choose_eq (t + 1 + m) (t + 1)
+      rw [show t + 1 + m + 1 = t + 2 + m by omega,
+        show t + 1 + 1 = t + 2 by omega] at key
+      rw [show t + 1 + 1 = t + 2 by omega, Nat.factorial_succ (t + 1)]
+      have hcast : ((L - t : ℕ) : ℤ) = (L : ℤ) - t := by push_cast [Nat.cast_sub htL]; ring
+      have keyz : ((t + 2 + m : ℕ) : ℤ) * ((t + 1 + m).choose (t + 1) : ℕ) =
+          ((t + 2 + m).choose (t + 2) : ℕ) * ((t + 2 : ℕ) : ℤ) := by exact_mod_cast key
+      push_cast at keyz ⊢
+      rw [hcast]
+      linear_combination ((t + 1).factorial : ℤ) * keyz
+    · -- generic case
+      have hl : 2 ^ l ≤ A := by
+        rw [hAe]
+        have h1 : 2 ^ (z + 1) ≤ 2 ^ l := Nat.pow_le_pow_right (by norm_num) (by omega)
+        have h2 : 2 ^ (l + 1) = 2 * 2 ^ l := by ring
+        omega
+      have hlL : l < L := by
+        by_contra hc
+        have : 2 ^ L ≤ 2 ^ l := Nat.pow_le_pow_right (by norm_num) (by omega)
+        omega
+      have hB : A + 2 ^ z < 2 ^ (l + 1) := by
+        rw [hAe]
+        have h1 : 2 ^ (z + 1) ≤ 2 ^ (l + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+        have h2 : 2 ^ (z + 1) = 2 * 2 ^ z := by ring
+        omega
+      have hlL' : 2 ^ (l + 1) ≤ 2 ^ L := Nat.pow_le_pow_right (by norm_num) (by omega)
+      have ihA := ih A (by omega)
+      have ihB := ih (A + 2 ^ z) (by omega)
+      have hwB : wt (A + 2 ^ z) = wt A + 1 := by rw [hAe]; exact L18c_wt l z y hz hy
+      rw [hnA, hAe, L13_Q_generic L l z y hz hy (hAe ▸ hA), ← hAe, ihA, ihB, hwB, ← hnA, hwn,
+        hnA, hAe, L18a_generic L l z y m hz hy hlL, ← hAe]
+      rw [show wt A + 1 + 1 = wt A + 2 by omega, Nat.factorial_succ (wt A + 1)]
+      push_cast
+      ring
 
 /-! ## Step 6: conjectures 1, 2, 4 -/
 
 /-- L19. `Q_n(0) = T(n,1)`. -/
 theorem L19_Q_eval_zero (n : ℕ) : Q n 0 = (T n 1 : ℤ) := by
-  sorry
+  unfold Q
+  rw [Finset.sum_eq_single 1]
+  · simp
+  · intro i hi hne
+    rw [Finset.mem_Icc] at hi
+    rw [zero_pow (by omega), zero_mul]
+  · intro h; exact absurd (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩) h
 
 /-- L20. `Q_n(-1) = 0`. -/
 theorem L20_Q_neg_one (n : ℕ) : Q n (-1) = 0 := by
-  sorry
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · rw [L12_Q_zero]; norm_num
+  · set L := Nat.log 2 n with hL
+    set A := n - 2 ^ L with hAdef
+    have hle : 2 ^ L ≤ n := Nat.pow_log_le_self 2 (by omega)
+    have hlt : n < 2 ^ (L + 1) := Nat.lt_pow_succ_log_self (by norm_num) n
+    have hnA : n = 2 ^ L + A := by omega
+    have hA : A < 2 ^ L := by rw [pow_succ] at hlt; omega
+    rcases L07_dichotomy A with ⟨t, ht⟩ | ⟨l, z, y, hz, hy, hAe⟩
+    · have htL : t ≤ L := by
+        by_contra hc
+        have : 2 ^ L ≤ 2 ^ t - 1 := by
+          have := Nat.pow_le_pow_right (show 0 < 2 by norm_num) (show L + 1 ≤ t by omega)
+          rw [pow_succ] at this; omega
+        omega
+      have ihA := ih A (by omega)
+      rw [hnA, ht, L14_Q_ones L t htL, ← ht, ihA, mul_zero]
+    · have hl : 2 ^ l ≤ A := by
+        rw [hAe]
+        have h1 : 2 ^ (z + 1) ≤ 2 ^ l := Nat.pow_le_pow_right (by norm_num) (by omega)
+        have h2 : 2 ^ (l + 1) = 2 * 2 ^ l := by ring
+        omega
+      have hlL : l < L := by
+        by_contra hc
+        have : 2 ^ L ≤ 2 ^ l := Nat.pow_le_pow_right (by norm_num) (by omega)
+        omega
+      have hB : A + 2 ^ z < 2 ^ (l + 1) := by
+        rw [hAe]
+        have h1 : 2 ^ (z + 1) ≤ 2 ^ (l + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+        have h2 : 2 ^ (z + 1) = 2 * 2 ^ z := by ring
+        omega
+      have hlL' : 2 ^ (l + 1) ≤ 2 ^ L := Nat.pow_le_pow_right (by norm_num) (by omega)
+      have ihA := ih A (by omega)
+      have ihB := ih (A + 2 ^ z) (by omega)
+      rw [hnA, hAe, L13_Q_generic L l z y hz hy (hAe ▸ hA), ← hAe, ihA, ihB]
+      ring
 
 /-- L21. The alternating sum is `-Q_n(-1)`. -/
 theorem L21_alt_sum (n : ℕ) :
     ∑ k ∈ Finset.Icc 1 (wt n + 2), (-1 : ℤ) ^ k * (T n k : ℤ) = -Q n (-1) := by
-  sorry
+  unfold Q
+  rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Finset.mem_Icc] at hk
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  rw [show j + 1 - 1 = j by omega, pow_succ]
+  ring
 
 /-- L22. Conjecture 4 in `ℕ` from the master identity. -/
 theorem L22_conj4 (m k : ℕ) :
