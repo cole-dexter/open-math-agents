@@ -52,10 +52,111 @@ lemma congr_of_root {k : ℕ} {v w : ℤ × ℤ} (hv : IsSeg k v) (hw : IsSeg k 
     (h : root k v = root k w ∨ root k v = -root k w) : Congr v w := by
   sorry
 
+theorem gD2b_isUnit {p k : ℕ} [NeZero (p ^ k)] (hp : p.Prime) (hk : k ≠ 0) (y : ZMod (p ^ k))
+    (hy : (ZMod.castHom (dvd_pow_self p hk) (ZMod p)) y ≠ 0) : IsUnit y := by
+  rw [ZMod.castHom_apply, ZMod.cast_eq_val] at hy
+  rw [← ZMod.natCast_zmod_val y, ZMod.isUnit_iff_coprime]
+  apply Nat.Coprime.pow_right
+  rw [Nat.coprime_comm, Nat.Prime.coprime_iff_not_dvd hp]
+  intro hd
+  exact hy ((ZMod.natCast_eq_zero_iff _ _).mpr hd)
+
+theorem gD2b_pp (p k : ℕ) (hp : p.Prime) (hk : k ≠ 0) (hodd : Odd (p ^ k)) [NeZero (p ^ k)] :
+    (Finset.univ.filter (fun x : ZMod (p ^ k) => x ^ 2 = -1)).card ≤ 2 := by
+  have : Fact p.Prime := ⟨hp⟩
+  have hp2 : p ≠ 2 := by
+    rintro rfl
+    exact (Nat.not_even_iff_odd.mpr hodd) ((Nat.even_pow' hk).mpr even_two)
+  have h2 : (2 : ZMod p) ≠ 0 := by
+    intro h
+    have : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
+    rw [ZMod.natCast_eq_zero_iff] at this
+    exact hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp this)
+  by_cases h : ∃ r : ZMod (p ^ k), r ^ 2 = -1
+  · obtain ⟨r, hr⟩ := h
+    calc (Finset.univ.filter (fun x : ZMod (p ^ k) => x ^ 2 = -1)).card
+        ≤ ({r, -r} : Finset (ZMod (p ^ k))).card := by
+          apply Finset.card_le_card
+          intro x hx
+          rw [Finset.mem_filter] at hx
+          have hx2 := hx.2
+          set ψ := ZMod.castHom (dvd_pow_self p hk) (ZMod p) with hψ
+          have hprod : (x - r) * (x + r) = 0 := by
+            have : (x - r) * (x + r) = x ^ 2 - r ^ 2 := by ring
+            rw [this, hx2, hr, sub_self]
+          have hψx : ψ x ≠ 0 := by
+            intro h0
+            have := congrArg ψ hx2
+            rw [map_pow, h0, map_neg, map_one] at this
+            simp at this
+          have hsum : ψ (x - r) + ψ (x + r) = 2 * ψ x := by
+            rw [map_sub, map_add]; ring
+          by_cases hpl : ψ (x + r) = 0
+          · have hmi : ψ (x - r) ≠ 0 := by
+              intro hm
+              rw [hm, hpl, add_zero] at hsum
+              exact mul_ne_zero h2 hψx hsum.symm
+            have hu := gD2b_isUnit hp hk _ hmi
+            have : x + r = 0 := by
+              exact hu.mul_right_eq_zero.mp hprod
+            simp only [Finset.mem_insert, Finset.mem_singleton]
+            right; exact eq_neg_of_add_eq_zero_left this
+          · have hu := gD2b_isUnit hp hk _ hpl
+            have : x - r = 0 := by
+              exact hu.mul_left_eq_zero.mp hprod
+            simp only [Finset.mem_insert, Finset.mem_singleton]
+            left; exact sub_eq_zero.mp this
+      _ ≤ 2 := Finset.card_le_two
+  · push Not at h
+    rw [Finset.card_eq_zero.mpr]
+    · omega
+    · exact Finset.filter_false_of_mem (fun x _ => h x)
+
+theorem gD2b_ncard (n : ℕ) (hn0 : n ≠ 0) (hn : Odd n) :
+    Nat.card {x : ZMod n // x ^ 2 = -1} ≤ 2 ^ n.primeFactors.card := by
+  induction n using Nat.recOnPosPrimePosCoprime with
+  | prime_pow p k hp hk =>
+    have : NeZero (p ^ k) := ⟨hn0⟩
+    rw [Nat.card_eq_fintype_card, Fintype.card_subtype, Nat.primeFactors_prime_pow hk.ne' hp,
+      Finset.card_singleton, pow_one]
+    exact gD2b_pp p k hp hk.ne' hn
+  | zero => exact absurd rfl hn0
+  | one =>
+    have : Subsingleton (ZMod 1) := inferInstance
+    have : Nat.card {x : ZMod 1 // x ^ 2 = -1} ≤ 1 := by
+      rw [Nat.card_eq_fintype_card]; exact Fintype.card_le_one_iff_subsingleton.mpr inferInstance
+    simpa using this
+  | coprime a b ha hb hab iha ihb =>
+    have ha0 : a ≠ 0 := by omega
+    have hb0 : b ≠ 0 := by omega
+    have : NeZero a := ⟨ha0⟩
+    have : NeZero b := ⟨hb0⟩
+    have hoa : Odd a := (Nat.odd_mul.mp hn).1
+    have hob : Odd b := (Nat.odd_mul.mp hn).2
+    have e := ZMod.chineseRemainder hab
+    have hinj : Nat.card {x : ZMod (a * b) // x ^ 2 = -1} ≤
+        Nat.card ({u : ZMod a // u ^ 2 = -1} × {v : ZMod b // v ^ 2 = -1}) := by
+      refine Nat.card_le_card_of_injective
+        (fun x => (⟨(e x.1).1, ?_⟩, ⟨(e x.1).2, ?_⟩)) ?_
+      · have := congrArg Prod.fst (congrArg e x.2)
+        rw [map_pow, map_neg, map_one] at this
+        simpa using this
+      · have := congrArg Prod.snd (congrArg e x.2)
+        rw [map_pow, map_neg, map_one] at this
+        simpa using this
+      · intro x y hxy
+        simp only [Prod.mk.injEq, Subtype.mk.injEq] at hxy
+        exact Subtype.ext (e.injective (Prod.ext hxy.1 hxy.2))
+    rw [Nat.card_prod] at hinj
+    rw [Nat.Coprime.primeFactors_mul hab, Finset.card_union_of_disjoint hab.disjoint_primeFactors,
+      pow_add]
+    exact hinj.trans (Nat.mul_le_mul (iha ha0 hoa) (ihb hb0 hob))
+
 /-- D2: modulo an odd `n`, `-1` has at most `2 ^ ω(n)` square roots. -/
 lemma card_sqrt_neg_one_le (n : ℕ) [NeZero n] (hn : Odd n) :
     (Finset.univ.filter (fun x : ZMod n => x ^ 2 = -1)).card ≤ 2 ^ n.primeFactors.card := by
-  sorry
+  rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
+  exact gD2b_ncard n (NeZero.ne n) hn
 
 /-- D3: a walk of length `L` gives `2 L` distinct square roots of `-1` modulo `k ^ 2`. -/
 lemma walk_two_mul_le {k : ℕ} {l : List (ℤ × ℤ)} (h : IsWalk k l) :
