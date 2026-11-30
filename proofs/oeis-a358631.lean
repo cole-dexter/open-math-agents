@@ -171,29 +171,112 @@ theorem L22_conj4 (m k : ℕ) :
   unfold Q at h
   exact_mod_cast h
 
+
+/-! ## Group G1 helpers -/
+
+theorem G1_wt_eq_zero (k : ℕ) (h : wt k = 0) : k = 0 := by
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    rcases Nat.even_or_odd' k with ⟨q, rfl | rfl⟩
+    · rcases Nat.eq_zero_or_pos q with rfl | hq
+      · rfl
+      · rw [L06_wt_double] at h
+        have := ih q (by omega) h
+        omega
+    · rw [L06_wt_double_add_one] at h
+      omega
+
+theorem G1_wt_le_of_lt (k n : ℕ) (hk : k < 2 ^ n) : wt k ≤ n := by
+  induction n generalizing k with
+  | zero =>
+    have : k = 0 := by simpa using hk
+    subst this; simp [wt]
+  | succ n ih =>
+    rcases Nat.even_or_odd' k with ⟨q, rfl | rfl⟩
+    · rw [L06_wt_double]
+      have := ih q (by rw [pow_succ] at hk; omega)
+      omega
+    · rw [L06_wt_double_add_one]
+      have := ih q (by rw [pow_succ] at hk; omega)
+      omega
+
+theorem G1_sum_range_two_mul {M : Type*} [AddCommMonoid M] (f : ℕ → M) (m : ℕ) :
+    ∑ k ∈ Finset.range (2 * m), f k = ∑ k ∈ Finset.range m, (f (2 * k) + f (2 * k + 1)) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [show 2 * (m + 1) = 2 * m + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ, ih,
+      Finset.sum_range_succ, add_assoc]
+
 /-! ## Step 7: conjecture 3 -/
 
 /-- L23. Row sums: `Σ_j T(k,j) = (wt k + 1)! (a k + a (2k))`. -/
 theorem L23_row_sum (k : ℕ) :
     ∑ j ∈ Finset.Icc 1 (wt k + 2), (T k j : ℤ) =
       ((wt k + 1).factorial * (a k + a (2 * k)) : ℕ) := by
-  sorry
+  have h := L18_master k 1
+  have h2 : a (2 ^ 1 * (2 * k + 1)) = a k + a (2 * k) := by
+    rw [pow_one, L05_a_even _ (by omega), padicValNat.eq_zero_of_not_dvd (by omega), L05_a_odd]
+    simp
+  rw [h2] at h
+  unfold Q at h
+  simpa using h
 
 /-- L24. `a(2^j (2k+1)) = Σ_{i ≤ j} a(2^i k)`. -/
 theorem L24_a_odd_part (j k : ℕ) :
     a (2 ^ j * (2 * k + 1)) = ∑ i ∈ Finset.range (j + 1), a (2 ^ i * k) := by
-  sorry
+  induction j with
+  | zero => simp [L05_a_odd]
+  | succ j ih =>
+    have hpos : 0 < 2 ^ j * (2 * k + 1) := by positivity
+    have hv : padicValNat 2 (2 ^ j * (2 * k + 1)) = j := by
+      rw [padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,
+        padicValNat.eq_zero_of_not_dvd (by omega)]
+      simp
+    have e1 : 2 ^ (j + 1) * (2 * k + 1) = 2 * (2 ^ j * (2 * k + 1)) := by ring
+    have e2 : 2 ^ j * (2 * k + 1) - 2 ^ j = 2 ^ (j + 1) * k := by
+      have : 2 ^ j * (2 * k + 1) = 2 ^ (j + 1) * k + 2 ^ j := by ring
+      omega
+    rw [e1, L05_a_even _ hpos, hv, e2, ih, Finset.sum_range_succ _ (j + 1)]
 
 /-- L25. Base values and recursion of `H`. -/
 theorem L25_H_zero_weight (n j : ℕ) : H n j 0 = 1 := by
-  sorry
+  unfold H
+  have hz : ∀ k, wt k = 0 → k = 0 := G1_wt_eq_zero
+  have : (Finset.range (2 ^ n)).filter (fun k => wt k = 0) = {0} := by
+    ext k
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
+    constructor
+    · rintro ⟨-, h⟩; exact hz k h
+    · rintro rfl; exact ⟨by positivity, by simp [wt]⟩
+  rw [this, Finset.sum_singleton, mul_zero, L05_a_zero]
 
 theorem L25_H_zero_bits (j w : ℕ) : H 0 j (w + 1) = 0 := by
-  sorry
+  unfold H
+  apply Finset.sum_eq_zero
+  intro k hk
+  simp only [Finset.mem_filter, Finset.mem_range, pow_zero] at hk
+  obtain ⟨hk1, hk2⟩ := hk
+  have : k = 0 := by omega
+  subst this
+  simp [wt] at hk2
 
 theorem L25_H_step (n j w : ℕ) :
     H (n + 1) j (w + 1) = H n (j + 1) (w + 1) + ∑ i ∈ Finset.range (j + 1), H n i w := by
-  sorry
+  unfold H
+  simp only [Finset.sum_filter]
+  rw [pow_succ, mul_comm (2 ^ n) 2, G1_sum_range_two_mul]
+  rw [Finset.sum_add_distrib]
+  congr 1
+  · apply Finset.sum_congr rfl
+    intro k _
+    rw [L06_wt_double, pow_succ, mul_assoc, mul_comm 2 k]
+  · rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [L06_wt_double_add_one, L24_a_odd_part]
+    simp only [add_left_inj]
+    split_ifs <;> simp
 
 /-- L26. Closed form of `H` for `w ≥ 1`. -/
 theorem L26_H_closed (n j w : ℕ) (hw : 1 ≤ w) :
@@ -210,7 +293,21 @@ theorem L27_identity_d (n w : ℕ) :
 theorem L28_fiber (n : ℕ) :
     ∑ k ∈ Finset.range (2 ^ n), (wt k + 1).factorial * (a k + a (2 * k)) =
       ∑ w ∈ Finset.range (n + 1), (w + 1).factorial * (H n 0 w + H n 1 w) := by
-  sorry
+  have hmaps : ∀ k ∈ Finset.range (2 ^ n), wt k ∈ Finset.range (n + 1) := by
+    intro k hk
+    simp only [Finset.mem_range] at hk ⊢
+    have := G1_wt_le_of_lt k n hk
+    omega
+  rw [← Finset.sum_fiberwise_of_maps_to hmaps]
+  apply Finset.sum_congr rfl
+  intro w _
+  unfold H
+  rw [← Finset.sum_add_distrib, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  simp only [Finset.mem_filter] at hk
+  rw [hk.2]
+  simp
 
 /-- L29. The weighted sum equals `2 ρ(n+2, n)`. -/
 theorem L29_to_rho (n : ℕ) :
