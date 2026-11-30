@@ -98,17 +98,136 @@ theorem L10_generic (l z y : ℕ) (hz : z < l) (hy : y < 2 ^ z) :
       b2 (2 ^ (l + 1) - 2 ^ (z + 1) + y) = 2 ^ (l + 1) - 2 ^ (z + 1) + y + 2 ^ z := by
   sorry
 
+/-! ### Helpers for Group C -/
+
+theorem wt_one : wt 1 = 1 := by
+  simp [wt]
+
+theorem wt_zero : wt 0 = 0 := by
+  simp [wt]
+
+/-- `wt (2^L + A) = wt A + 1` for `A < 2^L`. -/
+theorem wt_top (L A : ℕ) (hA : A < 2 ^ L) : wt (2 ^ L + A) = wt A + 1 := by
+  have := L06_wt_concat L 1 A hA
+  rw [mul_one, wt_one] at this
+  rw [this]; ring
+
+theorem generic_form (l z y : ℕ) (hz : z < l) :
+    2 ^ (l + 1) - 2 ^ (z + 1) + y = 2 ^ (z + 1) * (2 ^ (l - z) - 1) + y := by
+  have h : 2 ^ (l + 1) = 2 ^ (z + 1) * 2 ^ (l - z) := by
+    rw [← pow_add]; congr 1; omega
+  rw [h, Nat.mul_sub_one]
+
+theorem wt_generic (l z y : ℕ) (hz : z < l) (hy : y < 2 ^ z) :
+    wt (2 ^ (l + 1) - 2 ^ (z + 1) + y) = (l - z) + wt y := by
+  rw [generic_form l z y hz, L06_wt_concat (z + 1) _ y (by
+    calc y < 2 ^ z := hy
+      _ ≤ 2 ^ (z + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)), L06_wt_ones]
+
+theorem wt_generic_b2 (l z y : ℕ) (hz : z < l) (hy : y < 2 ^ z) :
+    wt (2 ^ (l + 1) - 2 ^ (z + 1) + y + 2 ^ z) = wt (2 ^ (l + 1) - 2 ^ (z + 1) + y) + 1 := by
+  rw [wt_generic l z y hz hy, generic_form l z y hz]
+  have e : 2 ^ (z + 1) * (2 ^ (l - z) - 1) + y + 2 ^ z =
+      2 ^ (z + 1) * (2 ^ (l - z) - 1) + (2 ^ z + y) := by ring
+  have hlt : 2 ^ z + y < 2 ^ (z + 1) := by rw [pow_succ]; omega
+  rw [e, L06_wt_concat (z + 1) _ _ hlt, L06_wt_ones, wt_top z y hy]
+  ring
+
+theorem generic_pos (l z y : ℕ) (hz : z < l) : 0 < 2 ^ (l + 1) - 2 ^ (z + 1) + y := by
+  rw [generic_form l z y hz]
+  have h1 : 1 ≤ 2 ^ (l - z) - 1 := by
+    have : 2 ≤ 2 ^ (l - z) := by
+      calc 2 = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ (l - z) := Nat.pow_le_pow_right (by norm_num) (by omega)
+    omega
+  have h2 : 0 < 2 ^ (z + 1) := by positivity
+  nlinarith
+
+theorem log_ones (t : ℕ) (ht : 1 ≤ t) : Nat.log 2 (2 ^ t - 1) = t - 1 := by
+  obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
+  have hp : 2 ≤ 2 ^ (s + 1) := by
+    rw [pow_succ]; have : 1 ≤ 2 ^ s := Nat.one_le_two_pow; omega
+  rw [Nat.log_eq_iff (Or.inr ⟨by norm_num, by omega⟩)]
+  simp only [Nat.add_sub_cancel]
+  constructor
+  · rw [pow_succ]; have : 1 ≤ 2 ^ s := Nat.one_le_two_pow; omega
+  · have : 1 ≤ 2 ^ (s + 1) := Nat.one_le_two_pow; omega
+
+theorem b1_ones (L t : ℕ) (ht : t ≤ L) : b1 (2 ^ L + (2 ^ t - 1)) = t := by
+  have hA : 2 ^ t - 1 < 2 ^ L := by
+    have : 2 ^ t ≤ 2 ^ L := Nat.pow_le_pow_right (by norm_num) ht
+    have : 1 ≤ 2 ^ t := Nat.one_le_two_pow
+    omega
+  rw [L08_b1 L _ hA]
+  by_cases h0 : t = 0
+  · subst h0; simp
+  · have h2 : 2 ≤ 2 ^ t := by
+      calc 2 = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ t := Nat.pow_le_pow_right (by norm_num) (by omega)
+    rw [if_neg (by omega), log_ones t (by omega)]
+    omega
+
+/-- `P A 1 = 1` for every `A` (including `A = 0`). -/
+theorem P_one_all (A : ℕ) : P A 1 = 1 := by
+  rcases Nat.eq_zero_or_pos A with rfl | hA
+  · rw [L04_P_zero]; simp
+  · exact L04_P_one A hA
+
+/-- Decomposition `n = 2^L + A`, `A < 2^L` with `L = log n`. -/
+theorem decomp (n : ℕ) (hn : 0 < n) :
+    n = 2 ^ Nat.log 2 n + (n - 2 ^ Nat.log 2 n) ∧ n - 2 ^ Nat.log 2 n < 2 ^ Nat.log 2 n := by
+  have h1 := Nat.pow_log_le_self 2 (show n ≠ 0 by omega)
+  have h2 := Nat.lt_pow_succ_log_self (by norm_num : 1 < 2) n
+  rw [pow_succ] at h2
+  omega
+
+/-- `Q` as a sum over exponents. -/
+theorem Q_eq (n : ℕ) (x : ℤ) :
+    Q n x = ∑ e ∈ Finset.range (wt n + 2), x ^ e * (P n (wt n + 2 - e) : ℤ) := by
+  unfold Q T
+  have h : ∀ (M : ℕ) (f : ℕ → ℤ), ∑ i ∈ Finset.Icc 1 M, f i = ∑ e ∈ Finset.range M, f (e + 1) := by
+    intro M f
+    induction M with
+    | zero => simp
+    | succ M ih => rw [Finset.sum_Icc_succ_top (by omega), ih, Finset.sum_range_succ]
+  rw [h]
+  apply Finset.sum_congr rfl
+  intro e he
+  simp only [Nat.add_sub_cancel]
+  congr 3
+  omega
+
+
 /-! ## Step 2: vanishing -/
 
 /-- L11. `P(n,k) = 0` for `k ≥ wt n + 3`. -/
 theorem L11_P_vanish (n k : ℕ) (hk : wt n + 3 ≤ k) : P n k = 0 := by
-  sorry
+  induction n using Nat.strong_induction_on generalizing k with
+  | _ n ih =>
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · rw [L04_P_zero, if_neg (by rw [wt_zero] at hk; omega)]
+    · obtain ⟨hnd, hA⟩ := decomp n hn
+      have hwt : wt n = wt (n - 2 ^ Nat.log 2 n) + 1 := by
+        conv_lhs => rw [hnd]
+        exact wt_top _ _ hA
+      have hbounds := L03_bounds n hn
+      rw [L04_P_step n k hn (by omega)]
+      have h1 : P (n - 2 ^ Nat.log 2 n) (k - 1) = 0 := ih _ hbounds.1 (k - 1) (by omega)
+      have h2 : P (b2 (n - 2 ^ Nat.log 2 n)) k = 0 := by
+        apply ih _ hbounds.2
+        have : wt (b2 (n - 2 ^ Nat.log 2 n)) ≤ wt (n - 2 ^ Nat.log 2 n) + 1 := by
+          rcases L07_dichotomy (n - 2 ^ Nat.log 2 n) with ⟨t, ht⟩ | ⟨l, z, y, hz, hy, hAe⟩
+          · rw [ht, L09_b2_ones]; omega
+          · rw [hAe, (L10_generic l z y hz hy).2, wt_generic_b2 l z y hz hy]
+        omega
+      rw [h1, h2]; simp
 
 /-! ## Step 3: row polynomial recursion -/
 
 /-- L12. `Q_0 = 1 + x`. -/
 theorem L12_Q_zero (x : ℤ) : Q 0 x = 1 + x := by
-  sorry
+  rw [Q_eq, wt_zero]
+  simp [Finset.sum_range_succ, L04_P_zero]
 
 /-- L13. Generic case: `Q_n = c Q_A + Q_{b2 A}` with `c = (wt A + 2)(L - l)`. -/
 theorem L13_Q_generic (L l z y : ℕ) (hz : z < l) (hy : y < 2 ^ z)
@@ -117,12 +236,90 @@ theorem L13_Q_generic (L l z y : ℕ) (hz : z < l) (hy : y < 2 ^ z)
       ((wt (2 ^ (l + 1) - 2 ^ (z + 1) + y) + 2) * (L - l) : ℕ) *
           Q (2 ^ (l + 1) - 2 ^ (z + 1) + y) x +
         Q (2 ^ (l + 1) - 2 ^ (z + 1) + y + 2 ^ z) x := by
-  sorry
+  have hApos := generic_pos l z y hz
+  have hlogA := (L10_generic l z y hz hy).1
+  have hb2 := (L10_generic l z y hz hy).2
+  have hlL : l < L := by
+    have h1 := Nat.pow_log_le_self 2 (show 2 ^ (l + 1) - 2 ^ (z + 1) + y ≠ 0 by omega)
+    rw [hlogA] at h1
+    exact (Nat.pow_lt_pow_iff_right (by norm_num)).mp (lt_of_le_of_lt h1 hA)
+  have hnpos : 0 < 2 ^ L + (2 ^ (l + 1) - 2 ^ (z + 1) + y) := by positivity
+  have hlog := L08_log L _ hA
+  have hsub : 2 ^ L + (2 ^ (l + 1) - 2 ^ (z + 1) + y) -
+      2 ^ Nat.log 2 (2 ^ L + (2 ^ (l + 1) - 2 ^ (z + 1) + y)) = 2 ^ (l + 1) - 2 ^ (z + 1) + y := by
+    rw [hlog]; omega
+  have hb1 : b1 (2 ^ L + (2 ^ (l + 1) - 2 ^ (z + 1) + y)) = l + 1 := by
+    rw [L08_b1 L _ hA, if_neg (by omega), hlogA]
+  have hwn := wt_top L _ hA
+  have hwB := wt_generic_b2 l z y hz hy
+  generalize hAg : 2 ^ (l + 1) - 2 ^ (z + 1) + y = A at *
+  have hterm : ∀ e ∈ Finset.range (wt A + 2),
+      x ^ e * (P (2 ^ L + A) (wt A + 1 + 2 - e) : ℤ) =
+        (((wt A + 2) * (L - l) : ℕ) : ℤ) * (x ^ e * (P A (wt A + 2 - e) : ℤ)) +
+          x ^ e * (P (A + 2 ^ z) (wt A + 1 + 2 - e) : ℤ) := by
+    intro e he
+    rw [Finset.mem_range] at he
+    rw [L04_P_step _ _ hnpos (by omega), hsub, hlog, hb1, hb2,
+      show wt A + 1 + 2 - e - 1 = wt A + 2 - e by omega, show L - (l + 1) + 1 = L - l by omega]
+    push_cast; ring
+  have hQB : Q (A + 2 ^ z) x =
+      ∑ e ∈ Finset.range (wt A + 2), x ^ e * (P (A + 2 ^ z) (wt A + 1 + 2 - e) : ℤ) +
+        x ^ (wt A + 2) := by
+    rw [Q_eq, hwB, Finset.sum_range_succ, show wt A + 1 + 2 - (wt A + 2) = 1 by omega, P_one_all]
+    push_cast; ring
+  rw [Q_eq _ x, hwn, Finset.sum_range_succ, show wt A + 1 + 2 - (wt A + 2) = 1 by omega,
+    L04_P_one _ hnpos, Finset.sum_congr rfl hterm, Finset.sum_add_distrib, ← Finset.mul_sum, hQB,
+    Q_eq A x]
+  push_cast; ring
 
 /-- L14. All-ones case: `Q_n = (c + x) Q_A` with `c = (t+2)(L-t+1)`. -/
 theorem L14_Q_ones (L t : ℕ) (ht : t ≤ L) (x : ℤ) :
     Q (2 ^ L + (2 ^ t - 1)) x = (((t + 2) * (L - t + 1) : ℕ) + x) * Q (2 ^ t - 1) x := by
-  sorry
+  have hA : 2 ^ t - 1 < 2 ^ L := by
+    have : 2 ^ t ≤ 2 ^ L := Nat.pow_le_pow_right (by norm_num) ht
+    have : 1 ≤ 2 ^ t := Nat.one_le_two_pow
+    omega
+  have hwA := L06_wt_ones t
+  have hnpos : 0 < 2 ^ L + (2 ^ t - 1) := by positivity
+  have hlog := L08_log L _ hA
+  have hsub : 2 ^ L + (2 ^ t - 1) - 2 ^ Nat.log 2 (2 ^ L + (2 ^ t - 1)) = 2 ^ t - 1 := by
+    rw [hlog]; omega
+  have hb1 := b1_ones L t ht
+  have hb2 := L09_b2_ones t
+  have hwn := wt_top L _ hA
+  generalize hAg : 2 ^ t - 1 = A at *
+  rw [hwA] at hwn
+  have hterm : ∀ e ∈ Finset.range (t + 2),
+      x ^ e * (P (2 ^ L + A) (t + 1 + 2 - e) : ℤ) =
+        (((t + 2) * (L - t + 1) : ℕ) : ℤ) * (x ^ e * (P A (t + 2 - e) : ℤ)) +
+          x ^ e * (P A (t + 3 - e) : ℤ) := by
+    intro e he
+    rw [Finset.mem_range] at he
+    rw [L04_P_step _ _ hnpos (by omega), hsub, hlog, hb1, hb2, hwA,
+      show t + 1 + 2 - e - 1 = t + 2 - e by omega, show t + 1 + 2 - e = t + 3 - e by omega]
+    push_cast; ring
+  have hL : ∑ e ∈ Finset.range (t + 2), x ^ e * (P A (t + 3 - e) : ℤ) =
+      ∑ e ∈ Finset.range (t + 1), x ^ (e + 1) * (P A (t + 2 - e) : ℤ) := by
+    rw [Finset.sum_range_succ', Nat.sub_zero, L11_P_vanish A (t + 3) (by omega)]
+    simp only [Nat.cast_zero, mul_zero, add_zero]
+    apply Finset.sum_congr rfl
+    intro e he
+    rw [show t + 3 - (e + 1) = t + 2 - e by omega]
+  have hR : x * Q A x =
+      ∑ e ∈ Finset.range (t + 1), x ^ (e + 1) * (P A (t + 2 - e) : ℤ) + x ^ (t + 2) := by
+    rw [Q_eq A x, hwA, Finset.mul_sum, Finset.sum_range_succ, show t + 2 - (t + 1) = 1 by omega,
+      P_one_all]
+    push_cast
+    rw [show x * (x ^ (t + 1) * 1) = x ^ (t + 2) by ring]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro e _
+    ring
+  rw [Q_eq _ x, hwn, Finset.sum_range_succ, show t + 1 + 2 - (t + 1 + 1) = 1 by omega,
+    L04_P_one _ hnpos, Finset.sum_congr rfl hterm, Finset.sum_add_distrib, ← Finset.mul_sum, hL]
+  have hsplit : ∀ c : ℤ, (c + x) * Q A x = c * Q A x + x * Q A x := fun c => add_mul _ _ _
+  rw [hsplit, hR, Q_eq A x, hwA]
+  push_cast; ring
 
 /-! ## Step 4: facts about A347205 -/
 
