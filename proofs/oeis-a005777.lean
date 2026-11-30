@@ -1,9 +1,15 @@
 import OMAStatements.S_oeis_a005777
 
-/-! Proof of the conjectured generating function for A005777.
-Rows of a placement are encoded as letters (offset 0..3, or row skipped); a 16 state automaton
-reads the word, the count is a sum of matrix power entries, and those satisfy a linear
-recurrence checked on explicit Krylov tables. -/
+/-! Formal proof of the generating function for A005777 conjectured by Kotesovec (2016).
+
+Prior art: Whitehead, Four-discordant permutations, J. Austral. Math. Soc. Ser. A 28 (1979)
+369-377, eq. (15), gives the bivariate rational generating function of the 4-discordant rook
+polynomials, and the conjectured generating function follows from it by coefficient extraction.
+This file is an independent formal proof, not a new mathematical result.
+
+Method: the rows of a placement are encoded as letters (offset 0..3, or row skipped). A 16 state
+automaton reads the word, so the count is a sum of matrix power entries. Those entries satisfy a
+linear recurrence, checked on explicit Krylov tables. -/
 
 namespace A5777
 open OMA.S_oeis_a005777
