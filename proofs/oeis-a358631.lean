@@ -24,40 +24,118 @@ def rho (p q : ℕ) : ℕ := ∑ w ∈ Finset.range (q + 1), w.factorial * p.cho
 
 /-! ## Step 0: fuel and unfolding -/
 
-/-- L01. Fuel independence of `Pf`. -/
-theorem L01_Pf_fuel (f n k : ℕ) (h : n < f) : Pf f n k = P n k := by
-  sorry
-
-/-- L02. Fuel independence of `af`. -/
-theorem L02_af_fuel (f n : ℕ) (h : n < f) : af f n = A347205 n := by
-  sorry
+/-- L03a. For `A > 0`, `b2 A < 2^(log A + 1)`. -/
+theorem L03a_b2_lt (A : ℕ) (hA : 0 < A) : b2 A < 2 ^ (Nat.log 2 A + 1) := by
+  have h1 : 2 ^ Nat.log 2 A ≤ A := Nat.pow_log_le_self 2 (by omega)
+  have h2 : A < 2 ^ (Nat.log 2 A + 1) := Nat.lt_pow_succ_log_self (by norm_num) A
+  have h2' : A < 2 * 2 ^ Nat.log 2 A := by rw [pow_succ] at h2; omega
+  obtain ⟨LA, hLA⟩ : ∃ LA, Nat.log 2 A = LA := ⟨_, rfl⟩
+  rw [hLA] at h1 h2 h2' ⊢
+  obtain ⟨x, hx⟩ : ∃ x, 3 * 2 ^ LA - A - 1 = x := ⟨_, rfl⟩
+  have hxlo : 2 ^ LA ≤ x := by omega
+  have hxhi : x < 2 * 2 ^ LA := by omega
+  have hlogx : Nat.log 2 x = LA := by
+    rw [Nat.log_eq_iff (Or.inr ⟨by norm_num, by omega⟩)]; exact ⟨hxlo, by rw [pow_succ]; omega⟩
+  unfold b2
+  rw [if_pos hA, hLA, hx]
+  unfold b1
+  rw [hlogx]
+  by_cases hc : 0 < x ∧ 0 < x - 2 ^ LA
+  · rw [if_pos hc, if_pos (by omega), Nat.add_sub_cancel]
+    have hD := Nat.pow_log_le_self 2 (show x - 2 ^ LA ≠ 0 by omega)
+    rw [pow_succ]; omega
+  · rw [if_neg hc, if_neg (by omega)]; rw [pow_succ]; omega
 
 /-- L03. Both recursive arguments of `P` are smaller. -/
 theorem L03_bounds (n : ℕ) (hn : 0 < n) :
     n - 2 ^ Nat.log 2 n < n ∧ b2 (n - 2 ^ Nat.log 2 n) < n := by
-  sorry
+  have h1 : 2 ^ Nat.log 2 n ≤ n := Nat.pow_log_le_self 2 (by omega)
+  have h2 : n < 2 ^ (Nat.log 2 n + 1) := Nat.lt_pow_succ_log_self (by norm_num) n
+  have h3 : 1 ≤ 2 ^ Nat.log 2 n := Nat.one_le_two_pow
+  refine ⟨by omega, ?_⟩
+  set A := n - 2 ^ Nat.log 2 n with hA
+  rcases Nat.eq_zero_or_pos A with h0 | hpos
+  · rw [h0]; unfold b2; simp; omega
+  · have hb := L03a_b2_lt A hpos
+    have hAlt : A < 2 ^ Nat.log 2 n := by rw [pow_succ] at h2; omega
+    have hlog : Nat.log 2 A + 1 ≤ Nat.log 2 n := by
+      have := Nat.log_lt_of_lt_pow (by omega) hAlt
+      omega
+    have : 2 ^ (Nat.log 2 A + 1) ≤ 2 ^ Nat.log 2 n := Nat.pow_le_pow_right (by norm_num) hlog
+    omega
+
+/-- L01a. Any two sufficient fuels agree. -/
+theorem L01a (f : ℕ) : ∀ g n k, n < f → n < g → Pf f n k = Pf g n k := by
+  induction f with
+  | zero => intro g n k h; omega
+  | succ f ih =>
+    intro g n k hf hg
+    obtain ⟨g, rfl⟩ : ∃ g', g = g' + 1 := ⟨g - 1, by omega⟩
+    unfold Pf
+    by_cases h : n = 0 ∨ k = 1
+    · rw [if_pos h, if_pos h]
+    · rw [if_neg h, if_neg h]
+      have hn : 0 < n := by omega
+      obtain ⟨b1', b2'⟩ := L03_bounds n hn
+      rw [ih g _ _ (by omega) (by omega), ih g _ _ (by omega) (by omega)]
+
+/-- L01. Fuel independence of `Pf`. -/
+theorem L01_Pf_fuel (f n k : ℕ) (h : n < f) : Pf f n k = P n k :=
+  L01a f (n + 1) n k h (by omega)
+
+/-- L02a. Any two sufficient fuels agree for `af`. -/
+theorem L02a (f : ℕ) : ∀ g n, n < f → n < g → af f n = af g n := by
+  induction f with
+  | zero => intro g n h; omega
+  | succ f ih =>
+    intro g n hf hg
+    obtain ⟨g, rfl⟩ : ∃ g', g = g' + 1 := ⟨g - 1, by omega⟩
+    unfold af
+    by_cases h0 : n = 0
+    · rw [if_pos h0, if_pos h0]
+    · rw [if_neg h0, if_neg h0]
+      have hlt : n / 2 < f := by omega
+      have hlt' : n / 2 < g := by omega
+      have hs := Nat.sub_le (n / 2) (2 ^ padicValNat 2 (n / 2))
+      by_cases h1 : n % 2 = 1
+      · rw [if_pos h1, if_pos h1, ih g _ hlt hlt']
+      · rw [if_neg h1, if_neg h1, ih g _ hlt hlt',
+          ih g (n / 2 - 2 ^ padicValNat 2 (n / 2)) (lt_of_le_of_lt hs hlt) (lt_of_le_of_lt hs hlt')]
+
+/-- L02. Fuel independence of `af`. -/
+theorem L02_af_fuel (f n : ℕ) (h : n < f) : af f n = A347205 n :=
+  L02a f (n + 1) n h (by omega)
 
 /-- L04. Unfolding of `P`. -/
 theorem L04_P_zero (k : ℕ) : P 0 k = if k < 3 then 1 else 0 := by
-  sorry
+  unfold P Pf; simp
 
 theorem L04_P_one (n : ℕ) (hn : 0 < n) : P n 1 = 1 := by
-  sorry
+  simp [P, Pf, hn.ne']
 
 theorem L04_P_step (n k : ℕ) (hn : 0 < n) (hk : k ≠ 1) :
     P n k = (wt (n - 2 ^ Nat.log 2 n) + 2) * P (n - 2 ^ Nat.log 2 n) (k - 1) *
         (Nat.log 2 n - b1 n + 1) + P (b2 (n - 2 ^ Nat.log 2 n)) k := by
-  sorry
+  obtain ⟨h1, h2⟩ := L03_bounds n hn
+  conv_lhs => unfold P Pf
+  rw [if_neg (by omega), L01_Pf_fuel _ _ _ h1, L01_Pf_fuel _ _ _ h2]
 
 /-- L05. The A347205 recursion. -/
 theorem L05_a_zero : a 0 = 1 := by
-  sorry
+  show af 1 0 = 1; rfl
 
 theorem L05_a_odd (k : ℕ) : a (2 * k + 1) = a k := by
-  sorry
+  show af (2 * k + 1 + 1) (2 * k + 1) = A347205 k
+  unfold af
+  rw [if_neg (by omega), if_pos (by omega), show (2 * k + 1) / 2 = k by omega]
+  exact L02_af_fuel _ _ (by omega)
 
 theorem L05_a_even (h : ℕ) (hh : 0 < h) : a (2 * h) = a h + a (h - 2 ^ padicValNat 2 h) := by
-  sorry
+  show af (2 * h + 1) (2 * h) = A347205 h + A347205 (h - 2 ^ padicValNat 2 h)
+  unfold af
+  rw [if_neg (by omega), if_neg (by omega), show 2 * h / 2 = h by omega]
+  have hs := Nat.sub_le h (2 ^ padicValNat 2 h)
+  rw [L02_af_fuel _ _ (by omega), L02_af_fuel _ _ (by omega)]
 
 /-! ## Step 1: bit facts and the dichotomy -/
 
