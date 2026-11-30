@@ -82,51 +82,644 @@ def Dk (k : ℕ) : PowerSeries ℚ :=
 
 /-! ## Group A: the iteration (bivariate, hardest) -/
 
-/-- L1 (support). `iter` has no monomial `x^n y^k` with `n ≤ k` at stage `n` (indeed `A - x` only
-has monomials with `k ≤ n - 2`). -/
-theorem L1_support (n k : ℕ) (h : n ≤ k) : a n k = 0 := by
-  sorry
-
-/-- L2 (stabilization): coefficient `n` of `iter i` is final once `i ≥ n`. -/
-theorem L2_stable (i n : ℕ) (h : n ≤ i) : (iter i).coeff n = (iter n).coeff n := by
-  sorry
-
-/-- L3a (polynomial Taylor formula with a polynomial increment). -/
 theorem L3a_taylor (p h : Polynomial (Polynomial ℚ)) (N : ℕ) (hN : p.natDegree ≤ N) :
     p.comp (Polynomial.X + h) =
       ∑ m ∈ Finset.range (N + 1), Polynomial.hasseDeriv m p * h ^ m := by
-  sorry
+  conv_lhs => rw [p.as_sum_range' (N + 1) (by omega)]
+  conv_rhs => rw [p.as_sum_range' (N + 1) (by omega)]
+  simp only [map_sum, Polynomial.sum_comp, Finset.sum_mul, Polynomial.monomial_comp,
+    Polynomial.hasseDeriv_monomial]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun n hn => ?_)
+  rw [add_comm, add_pow, Finset.mul_sum]
+  have hn' : n + 1 ≤ N + 1 := by simp at hn; omega
+  rw [← Finset.sum_range_add_sum_Ico _ hn']
+  have hz : ∑ x ∈ Finset.Ico (n + 1) (N + 1),
+      (Polynomial.monomial (n - x)) ((n.choose x : Polynomial ℚ) * p.coeff n) * h ^ x = 0 := by
+    apply Finset.sum_eq_zero
+    intro m hm
+    simp at hm
+    rw [Nat.choose_eq_zero_of_lt (by omega)]
+    simp
+  rw [hz, add_zero]
+  refine Finset.sum_congr rfl (fun m hm => ?_)
+  simp at hm
+  rw [← Polynomial.C_mul_X_pow_eq_monomial]
+  simp only [Polynomial.C_mul, Polynomial.C_eq_natCast]
+  ring
 
-/-- L3b (iteration in Taylor form). -/
 theorem L3b_iter_taylor (i N : ℕ) (hN : (integ (iter i)).natDegree ≤ N) :
     iter (i + 1) = Polynomial.X + integ (iter i) +
       ∑ m ∈ Finset.Icc 1 N, Polynomial.hasseDeriv m (integ (iter i)) *
         (Polynomial.C Polynomial.X * (iter i - Polynomial.X)) ^ m := by
-  sorry
+  have harg : Polynomial.C Polynomial.X * iter i + Polynomial.C (1 - Polynomial.X) * Polynomial.X =
+      Polynomial.X + Polynomial.C Polynomial.X * (iter i - Polynomial.X) := by
+    rw [map_sub, map_one]; ring
+  rw [iter, harg, L3a_taylor _ _ N hN, Finset.sum_range_succ', add_assoc]
+  congr 1
+  rw [add_comm]
+  congr 1
+  · simp
+  · rw [← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_eq_sum_range]
+    refine Finset.sum_congr (by simp) (fun m _ => ?_)
+    rw [add_comm 1 m]
 
-/-- L3c (column equation, undifferentiated). -/
+open Polynomial in
+theorem integ_coeff_succ (p : Polynomial (Polynomial ℚ)) (n : ℕ) :
+    (integ p).coeff (n + 1) = C (((n : ℚ) + 1)⁻¹) * p.coeff n := by
+  unfold integ
+  rw [Polynomial.sum_def, finsetSum_coeff]
+  simp only [coeff_monomial]
+  rw [Finset.sum_eq_single n]
+  · simp
+  · intro b _ hb; simp [hb]
+  · intro h; simp [Polynomial.notMem_support_iff.mp h]
+
+open Polynomial in
+theorem integ_coeff_zero (p : Polynomial (Polynomial ℚ)) : (integ p).coeff 0 = 0 := by
+  unfold integ
+  rw [Polynomial.sum_def, finsetSum_coeff]
+  simp [coeff_monomial]
+
+open Polynomial in
+theorem integ_add (p q : Polynomial (Polynomial ℚ)) : integ (p + q) = integ p + integ q := by
+  ext n : 1
+  rcases n with _ | n
+  · simp [integ_coeff_zero]
+  · simp [integ_coeff_succ, mul_add]
+
+open Polynomial in
+theorem integ_sub (p q : Polynomial (Polynomial ℚ)) : integ (p - q) = integ p - integ q := by
+  ext n : 1
+  rcases n with _ | n
+  · simp [integ_coeff_zero]
+  · simp [integ_coeff_succ, mul_sub]
+
+open Polynomial in
+theorem dvd_integ (a : ℕ) (p : Polynomial (Polynomial ℚ)) (h : X ^ a ∣ p) : X ^ (a + 1) ∣ integ p := by
+  rw [Polynomial.X_pow_dvd_iff] at h ⊢
+  intro d hd
+  rcases d with _ | d
+  · exact integ_coeff_zero p
+  · rw [integ_coeff_succ, h d (by omega), mul_zero]
+
+open Polynomial in
+theorem dvd_comp (a : ℕ) (q S : Polynomial (Polynomial ℚ)) (hq : X ^ a ∣ q) (hS : X ∣ S) :
+    X ^ a ∣ q.comp S := by
+  obtain ⟨r, rfl⟩ := hq
+  rw [mul_comp, X_pow_comp]
+  exact Dvd.dvd.mul_right (pow_dvd_pow_of_dvd hS a) _
+
+open Polynomial in
+theorem iter_coeff_zero (i : ℕ) : (iter i).coeff 0 = 0 := by
+  induction i with
+  | zero => simp [iter]
+  | succ i ih =>
+    rw [iter, coeff_add, coeff_X_zero, zero_add, coeff_zero_eq_eval_zero, eval_comp]
+    have h0 : (C X * iter i + C (1 - X) * X : Polynomial (Polynomial ℚ)).eval 0 = 0 := by
+      simp [← coeff_zero_eq_eval_zero, ih]
+    rw [h0, ← coeff_zero_eq_eval_zero, integ_coeff_zero]
+
+open Polynomial in
+theorem X_dvd_arg (i : ℕ) : (X : Polynomial (Polynomial ℚ)) ∣ C X * iter i + C (1 - X) * X := by
+  rw [X_dvd_iff]
+  simp [iter_coeff_zero]
+
+open Polynomial in
+theorem X_sq_dvd_integ (i : ℕ) : (X : Polynomial (Polynomial ℚ)) ^ 2 ∣ integ (iter i) := by
+  have : (X : Polynomial (Polynomial ℚ)) ^ 1 ∣ iter i := by
+    rw [pow_one, X_dvd_iff]; exact iter_coeff_zero i
+  simpa using dvd_integ 1 _ this
+
+-- G(u) - G(v) is divisible by X * (u - v) when X^2 divides G and X divides u, v.
+open Polynomial in
+theorem comp_sub_dvd (G u v : Polynomial (Polynomial ℚ)) (hG : X ^ 2 ∣ G) (hu : X ∣ u) (hv : X ∣ v) :
+    X * (u - v) ∣ G.comp u - G.comp v := by
+  obtain ⟨H, rfl⟩ := hG
+  simp only [mul_comp, X_pow_comp]
+  have h1 : u - v ∣ H.comp u - H.comp v := by
+    have := Polynomial.sub_dvd_eval_sub u v (H.map C)
+    simpa [eval_map, comp] using this
+  have e : u ^ 2 * H.comp u - v ^ 2 * H.comp v =
+      u ^ 2 * (H.comp u - H.comp v) + (u - v) * ((u + v) * H.comp v) := by ring
+  rw [e]
+  obtain ⟨a, ha⟩ := hu
+  obtain ⟨b, hb⟩ := hv
+  obtain ⟨t, ht⟩ := h1
+  refine dvd_add ?_ ?_
+  · rw [ht, ha]; exact ⟨X * a ^ 2 * t, by ring⟩
+  · rw [ha, hb] at *
+    exact ⟨(a + b) * H.comp (X * b), by ring⟩
+
+open Polynomial in
+theorem iter_step_dvd (i : ℕ) : (X : Polynomial (Polynomial ℚ)) ^ (i + 1) ∣ iter (i + 1) - iter i := by
+  induction i with
+  | zero =>
+    have hS := X_dvd_arg 0
+    rw [iter, iter, add_sub_cancel_left, zero_add, pow_one]
+    have := dvd_comp 2 (integ (iter 0)) _ (X_sq_dvd_integ 0) hS
+    exact (dvd_pow_self X (by norm_num)).trans this
+  | succ i ih =>
+    have e : iter (i + 1 + 1) - iter (i + 1) =
+        (integ (iter (i + 1)) - integ (iter i)).comp (C X * iter (i + 1) + C (1 - X) * X) +
+        ((integ (iter i)).comp (C X * iter (i + 1) + C (1 - X) * X) -
+          (integ (iter i)).comp (C X * iter i + C (1 - X) * X)) := by
+      have h1 : iter (i + 1 + 1) = X + (integ (iter (i + 1))).comp
+          (C X * iter (i + 1) + C (1 - X) * X) := rfl
+      have h2 : iter (i + 1) = X + (integ (iter i)).comp (C X * iter i + C (1 - X) * X) := rfl
+      rw [h1]
+      rw [show (X + (integ (iter (i + 1))).comp (C X * iter (i + 1) + C (1 - X) * X)) - iter (i + 1) =
+        (X + (integ (iter (i + 1))).comp (C X * iter (i + 1) + C (1 - X) * X)) -
+          (X + (integ (iter i)).comp (C X * iter i + C (1 - X) * X)) from
+        congrArg (fun t => (X + (integ (iter (i + 1))).comp (C X * iter (i + 1) + C (1 - X) * X)) - t) h2]
+      rw [sub_comp]; ring
+    rw [e]
+    refine dvd_add ?_ ?_
+    · rw [← integ_sub]
+      exact dvd_comp _ _ _ (dvd_integ _ _ ih) (X_dvd_arg (i + 1))
+    · have := comp_sub_dvd (integ (iter i)) _ _ (X_sq_dvd_integ i) (X_dvd_arg (i + 1)) (X_dvd_arg i)
+      refine Dvd.dvd.trans ?_ this
+      have e2 : C X * iter (i + 1) + C (1 - X) * X - (C X * iter i + C (1 - X) * X) =
+          C X * (iter (i + 1) - iter i) := by ring
+      rw [e2, pow_succ, mul_comm (X ^ (i + 1)) X]
+      exact mul_dvd_mul_left X (Dvd.dvd.mul_left ih _)
+
+theorem L2_stable (i n : ℕ) (h : n ≤ i) : (iter i).coeff n = (iter n).coeff n := by
+  induction i, h using Nat.le_induction with
+  | base => rfl
+  | succ i hni ih =>
+    rw [← ih]
+    have := iter_step_dvd i
+    rw [Polynomial.X_pow_dvd_iff] at this
+    have := this n (by omega)
+    rw [Polynomial.coeff_sub, sub_eq_zero] at this
+    exact this
+
+def Ex (e : ℤ) (p : Polynomial (Polynomial ℚ)) : Prop :=
+  ∀ n k, (p.coeff n).coeff k ≠ 0 → e ≤ (n : ℤ) - k
+
+theorem Ex_zero (e : ℤ) : Ex e 0 := by intro n k h; simp at h
+
+theorem Ex_mono {e e' : ℤ} {p : Polynomial (Polynomial ℚ)} (h : e' ≤ e) (hp : Ex e p) : Ex e' p :=
+  fun n k hnk => le_trans h (hp n k hnk)
+
+theorem Ex_add {e : ℤ} {p q : Polynomial (Polynomial ℚ)} (hp : Ex e p) (hq : Ex e q) : Ex e (p + q) := by
+  intro n k h
+  rw [Polynomial.coeff_add, Polynomial.coeff_add] at h
+  by_cases h1 : (p.coeff n).coeff k = 0
+  · rw [h1, zero_add] at h; exact hq n k h
+  · exact hp n k h1
+
+theorem Ex_neg {e : ℤ} {p : Polynomial (Polynomial ℚ)} (hp : Ex e p) : Ex e (-p) := by
+  intro n k h
+  rw [Polynomial.coeff_neg, Polynomial.coeff_neg, neg_ne_zero] at h
+  exact hp n k h
+
+theorem Ex_sub {e : ℤ} {p q : Polynomial (Polynomial ℚ)} (hp : Ex e p) (hq : Ex e q) : Ex e (p - q) := by
+  rw [sub_eq_add_neg]; exact Ex_add hp (Ex_neg hq)
+
+theorem Ex_sum {e : ℤ} {ι : Type*} (s : Finset ι) (f : ι → Polynomial (Polynomial ℚ))
+    (h : ∀ i ∈ s, Ex e (f i)) : Ex e (∑ i ∈ s, f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [Ex_zero]
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha]
+    exact Ex_add (h a (by simp)) (ih (fun i hi => h i (by simp [hi])))
+
+theorem Ex_mul {e1 e2 : ℤ} {p q : Polynomial (Polynomial ℚ)} (hp : Ex e1 p) (hq : Ex e2 q) :
+    Ex (e1 + e2) (p * q) := by
+  intro n k h
+  rw [Polynomial.coeff_mul, Polynomial.finsetSum_coeff] at h
+  obtain ⟨⟨a, b⟩, hab, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  rw [Polynomial.coeff_mul] at hne
+  obtain ⟨⟨k1, k2⟩, hk, hne2⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hab hk
+  have h1 := hp a k1 (left_ne_zero_of_mul hne2)
+  have h2 := hq b k2 (right_ne_zero_of_mul hne2)
+  simp only at hab hk h1 h2
+  omega
+
+theorem Ex_pow {e : ℤ} {p : Polynomial (Polynomial ℚ)} (hp : Ex e p) (m : ℕ) : Ex (m * e) (p ^ m) := by
+  induction m with
+  | zero =>
+    intro n k h
+    rw [pow_zero, Polynomial.coeff_one] at h
+    split_ifs at h with hn
+    · subst hn; rw [Polynomial.coeff_one] at h; split_ifs at h with hk
+      · subst hk; simp
+      · simp at h
+    · simp at h
+  | succ m ih =>
+    rw [pow_succ]
+    have := Ex_mul ih hp
+    refine Ex_mono (le_of_eq ?_) this
+    push_cast; ring
+
+theorem Ex_X : Ex 1 (Polynomial.X : Polynomial (Polynomial ℚ)) := by
+  intro n k h
+  rw [Polynomial.coeff_X] at h
+  split_ifs at h with hn
+  · subst hn; rw [Polynomial.coeff_one] at h; split_ifs at h with hk
+    · subst hk; simp
+    · simp at h
+  · simp at h
+
+theorem Ex_C (c : Polynomial ℚ) : Ex (-(c.natDegree : ℤ)) (Polynomial.C c) := by
+  intro n k h
+  rw [Polynomial.coeff_C] at h
+  split_ifs at h with hn
+  · subst hn
+    have := Polynomial.le_natDegree_of_ne_zero h
+    simp; omega
+  · simp at h
+
+theorem Ex_integ {e : ℤ} {p : Polynomial (Polynomial ℚ)} (hp : Ex e p) : Ex (e + 1) (integ p) := by
+  intro n k h
+  rcases n with _ | n
+  · rw [integ_coeff_zero] at h; simp at h
+  · rw [integ_coeff_succ, Polynomial.coeff_C_mul] at h
+    have := hp n k (right_ne_zero_of_mul h)
+    push_cast; omega
+
+theorem Ex_comp {e : ℤ} {q S : Polynomial (Polynomial ℚ)} (hq : Ex e q) (hS : Ex 1 S) :
+    Ex e (q.comp S) := by
+  rw [Polynomial.comp_eq_sum_left, Polynomial.sum_def]
+  apply Ex_sum
+  intro n hn
+  have hqn : q.coeff n ≠ 0 := Polynomial.mem_support_iff.mp hn
+  have hb := hq n (q.coeff n).natDegree (by
+    rw [Polynomial.coeff_natDegree]; exact Polynomial.leadingCoeff_ne_zero.mpr hqn)
+  have := Ex_mul (Ex_C (q.coeff n)) (Ex_pow hS n)
+  refine Ex_mono ?_ this
+  push_cast; omega
+
+theorem Ex_iter (i : ℕ) : Ex 2 (iter i - Polynomial.X) := by
+  induction i with
+  | zero => simp [iter, Ex_zero]
+  | succ i ih =>
+    have hA : Ex 1 (iter i) := by
+      have := Ex_add (Ex_mono (by norm_num) ih) Ex_X
+      simpa using this
+    have hS : Ex 1 (Polynomial.C Polynomial.X * iter i + Polynomial.C (1 - Polynomial.X) * Polynomial.X) := by
+      have e : (Polynomial.C Polynomial.X * iter i + Polynomial.C (1 - Polynomial.X) * Polynomial.X :
+          Polynomial (Polynomial ℚ)) = Polynomial.X + Polynomial.C Polynomial.X * (iter i - Polynomial.X) := by
+        rw [map_sub, map_one]; ring
+      rw [e]
+      refine Ex_add Ex_X ?_
+      have := Ex_mul (Ex_C Polynomial.X) ih
+      refine Ex_mono ?_ this
+      rw [Polynomial.natDegree_X]; norm_num
+    have hG : Ex 2 (integ (iter i)) := by
+      have e : iter i = (iter i - Polynomial.X) + Polynomial.X := by ring
+      rw [e, integ_add]
+      refine Ex_add (Ex_mono (by norm_num) (Ex_integ ih)) ?_
+      simpa using Ex_integ Ex_X
+    show Ex 2 (Polynomial.X + (integ (iter i)).comp _ - Polynomial.X)
+    rw [add_sub_cancel_left]
+    exact Ex_comp hG hS
+
+theorem L1_support (n k : ℕ) (h : n ≤ k) : a n k = 0 := by
+  unfold a
+  have e : iter n = (iter n - Polynomial.X) + Polynomial.X := by ring
+  rw [e, Polynomial.coeff_add, Polynomial.coeff_add]
+  have h1 : ((iter n - Polynomial.X).coeff n).coeff k = 0 := by
+    by_contra hne
+    have := Ex_iter n n k hne
+    omega
+  rw [h1, zero_add, Polynomial.coeff_X]
+  split_ifs with h1n
+  · subst h1n; rw [Polynomial.coeff_one, if_neg (by omega)]
+  · simp
+
+/-- The swap `Q[y][x] → (Q[[x]])[y]`. -/
+def Φ : Polynomial (Polynomial ℚ) →+* Polynomial (PowerSeries ℚ) :=
+  Polynomial.eval₂RingHom (Polynomial.mapRingHom (algebraMap ℚ (PowerSeries ℚ)))
+    (Polynomial.C PowerSeries.X)
+
+theorem Φ_coeff (p : Polynomial (Polynomial ℚ)) (n k : ℕ) :
+    PowerSeries.coeff n ((Φ p).coeff k) = (p.coeff n).coeff k := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => simp [hp, hq]
+  | monomial m c =>
+    simp only [Φ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_monomial,
+      Polynomial.coe_mapRingHom, ← Polynomial.C_pow, Polynomial.coeff_mul_C,
+      Polynomial.coeff_map, Polynomial.coeff_monomial]
+    rw [PowerSeries.coeff_mul_X_pow']
+    by_cases h : m = n
+    · subst h; simp
+    · rw [if_neg h, Polynomial.coeff_zero]
+      split_ifs with h1
+      · simp [PowerSeries.coeff_C]; omega
+      · rfl
+
+theorem Φ_CX : Φ (Polynomial.C Polynomial.X) = Polynomial.X := by
+  simp [Φ]
+
+theorem Φ_X : Φ Polynomial.X = Polynomial.C PowerSeries.X := by
+  simp [Φ]
+
+theorem coeff_iter_deriv (m n : ℕ) (f : PowerSeries ℚ) :
+    PowerSeries.coeff n ((⇑(PowerSeries.derivative ℚ))^[m] f) =
+      ((Nat.factorial (n + m) : ℚ) / Nat.factorial n) * PowerSeries.coeff (n + m) f := by
+  induction m generalizing n with
+  | zero =>
+    have : (Nat.factorial n : ℚ) ≠ 0 := by positivity
+    simp [div_self this]
+  | succ m ih =>
+    rw [Function.iterate_succ_apply', PowerSeries.coeff_derivative, ih]
+    rw [show n + 1 + m = n + (m + 1) by omega]
+    have h1 : (Nat.factorial (n + (m + 1)) : ℚ) = Nat.factorial (n + m) * (n + m + 1 : ℕ) := by
+      rw [show n + (m + 1) = (n + m) + 1 by omega, Nat.factorial_succ]; push_cast; ring
+    have h2 : (Nat.factorial (n + 1) : ℚ) = Nat.factorial n * (n + 1 : ℕ) := by
+      rw [Nat.factorial_succ]; push_cast; ring
+    rw [h1, h2]
+    have : (Nat.factorial n : ℚ) ≠ 0 := by positivity
+    field_simp
+    push_cast; ring
+
+theorem coeff_hdPS (m n : ℕ) (f : PowerSeries ℚ) :
+    PowerSeries.coeff n (hdPS m f) = ((n + m).choose m : ℚ) * PowerSeries.coeff (n + m) f := by
+  rw [hdPS, map_smul, coeff_iter_deriv, smul_eq_mul]
+  rw [Nat.cast_choose ℚ (by omega : m ≤ n + m), show n + m - m = n by omega]
+  have : (Nat.factorial n : ℚ) ≠ 0 := by positivity
+  have : (Nat.factorial m : ℚ) ≠ 0 := by positivity
+  field_simp
+
+theorem Φ_hasse (m : ℕ) (p : Polynomial (Polynomial ℚ)) (j : ℕ) :
+    (Φ (Polynomial.hasseDeriv m p)).coeff j = hdPS m ((Φ p).coeff j) := by
+  ext n
+  rw [Φ_coeff, coeff_hdPS, Φ_coeff, Polynomial.hasseDeriv_coeff, ← Polynomial.C_eq_natCast,
+    Polynomial.coeff_C_mul]
+
+theorem Φ_integ (p : Polynomial (Polynomial ℚ)) (j : ℕ) :
+    (Φ (integ p)).coeff j = integPS ((Φ p).coeff j) := by
+  ext n
+  rw [Φ_coeff, integPS, PowerSeries.coeff_mk]
+  rcases n with _ | n
+  · simp [integ_coeff_zero]
+  · rw [integ_coeff_succ, Polynomial.coeff_C_mul, Φ_coeff]
+    simp; ring
+
+theorem hdPS_integ (m : ℕ) (hm : 1 ≤ m) (f : PowerSeries ℚ) :
+    hdPS m (integPS f) = ((m : ℚ)⁻¹) • hdPS (m - 1) f := by
+  obtain ⟨m, rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
+  ext n
+  rw [coeff_hdPS, map_smul, coeff_hdPS, smul_eq_mul, integPS, PowerSeries.coeff_mk,
+    if_neg (by omega), show n + (m + 1) - 1 = n + (m + 1 - 1) by omega]
+  have h := Nat.add_one_mul_choose_eq (n + m) m
+  have h' : ((n + m + 1 : ℕ) : ℚ) * ((n + m).choose m : ℚ) = ((n + m + 1).choose (m + 1) : ℚ) * (m + 1 : ℕ) := by
+    exact_mod_cast h
+  rw [show n + (m + 1) = n + m + 1 by omega, show m + 1 - 1 = m by omega]
+  have hn : ((n + m + 1 : ℕ) : ℚ) ≠ 0 := by positivity
+  have hm' : ((m + 1 : ℕ) : ℚ) ≠ 0 := by positivity
+  push_cast at h' hn hm' ⊢
+  field_simp
+  linear_combination (-PowerSeries.coeff (n + m) f) * h'
+
+theorem hdPS_zero (m : ℕ) : hdPS m 0 = 0 := by
+  rw [hdPS, Function.iterate_fixed (map_zero _), smul_zero]
+
+def polyOf (c : ℕ → PowerSeries ℚ) (J : ℕ) : Polynomial (PowerSeries ℚ) :=
+  ∑ j ∈ Finset.range J, Polynomial.C (c j) * Polynomial.X ^ j
+
+def ExprF (c : ℕ → PowerSeries ℚ) (M J : ℕ) : Polynomial (PowerSeries ℚ) :=
+  ∑ m ∈ Finset.Icc 1 M,
+    Polynomial.C (((m : ℚ)⁻¹) • (1 : PowerSeries ℚ)) * Polynomial.X ^ m *
+      polyOf (fun j => hdPS (m - 1) (c j)) J * (polyOf c J - Polynomial.C PowerSeries.X) ^ m
+
+theorem Rfam_eq (c : ℕ → PowerSeries ℚ) (k : ℕ) : Rfam c k = (ExprF c k k).coeff k := rfl
+
+theorem polyOf_dvd (c : ℕ → PowerSeries ℚ) (k J : ℕ) (hJ : k ≤ J) :
+    (Polynomial.X : Polynomial (PowerSeries ℚ)) ^ k ∣ polyOf c J - polyOf c k := by
+  unfold polyOf
+  rw [← Finset.sum_range_add_sum_Ico _ hJ, add_sub_cancel_left]
+  apply Finset.dvd_sum
+  intro j hj
+  simp at hj
+  exact Dvd.dvd.mul_left (pow_dvd_pow _ hj.1) _
+
+theorem ExprF_trunc (c : ℕ → PowerSeries ℚ) (k M J : ℕ) (hM : k ≤ M) (hJ : k ≤ J) :
+    (ExprF c M J).coeff k = (ExprF c k k).coeff k := by
+  have hX : ∀ m, 1 ≤ m → m ≤ k →
+      (Polynomial.X : Polynomial (PowerSeries ℚ)) ^ (k + 1) ∣
+        Polynomial.C (((m : ℚ)⁻¹) • (1 : PowerSeries ℚ)) * Polynomial.X ^ m *
+          polyOf (fun j => hdPS (m - 1) (c j)) J * (polyOf c J - Polynomial.C PowerSeries.X) ^ m -
+        Polynomial.C (((m : ℚ)⁻¹) • (1 : PowerSeries ℚ)) * Polynomial.X ^ m *
+          polyOf (fun j => hdPS (m - 1) (c j)) k * (polyOf c k - Polynomial.C PowerSeries.X) ^ m := by
+    intro m hm1 hmk
+    set P := polyOf (fun j => hdPS (m - 1) (c j)) J
+    set P0 := polyOf (fun j => hdPS (m - 1) (c j)) k
+    set Q := polyOf c J - Polynomial.C PowerSeries.X
+    set Q0 := polyOf c k - Polynomial.C PowerSeries.X
+    have h1 : (Polynomial.X : Polynomial (PowerSeries ℚ)) ^ k ∣ P - P0 := polyOf_dvd _ k J hJ
+    have h2 : (Polynomial.X : Polynomial (PowerSeries ℚ)) ^ k ∣ Q ^ m - Q0 ^ m := by
+      refine (Dvd.dvd.trans ?_ (sub_dvd_pow_sub_pow Q Q0 m))
+      have : Q - Q0 = polyOf c J - polyOf c k := by simp only [Q, Q0]; ring
+      rw [this]; exact polyOf_dvd c k J hJ
+    have e : Polynomial.C (((m : ℚ)⁻¹) • (1 : PowerSeries ℚ)) * Polynomial.X ^ m * P * Q ^ m -
+        Polynomial.C (((m : ℚ)⁻¹) • (1 : PowerSeries ℚ)) * Polynomial.X ^ m * P0 * Q0 ^ m =
+        Polynomial.C (((m : ℚ)⁻¹) • (1 : PowerSeries ℚ)) * Polynomial.X ^ m *
+          ((P - P0) * Q ^ m + P0 * (Q ^ m - Q0 ^ m)) := by ring
+    rw [e]
+    have hk : (Polynomial.X : Polynomial (PowerSeries ℚ)) ^ (k + 1) ∣ Polynomial.X ^ m * Polynomial.X ^ k := by
+      rw [← pow_add]; exact pow_dvd_pow _ (by omega)
+    have hin : (Polynomial.X : Polynomial (PowerSeries ℚ)) ^ k ∣ (P - P0) * Q ^ m + P0 * (Q ^ m - Q0 ^ m) :=
+      dvd_add (Dvd.dvd.mul_right h1 _) (Dvd.dvd.mul_left h2 _)
+    have h3 := hk.trans (mul_dvd_mul_left (Polynomial.X ^ m) hin)
+    rw [mul_assoc]
+    exact Dvd.dvd.mul_left h3 _
+  set T : ℕ → ℕ → Polynomial (PowerSeries ℚ) := fun m J =>
+    Polynomial.C (((m : ℚ)⁻¹) • (1 : PowerSeries ℚ)) * Polynomial.X ^ m *
+      polyOf (fun j => hdPS (m - 1) (c j)) J * (polyOf c J - Polynomial.C PowerSeries.X) ^ m with hT
+  have hsplit : ExprF c k k = ∑ m ∈ Finset.Icc 1 M, if m ≤ k then T m k else 0 := by
+    rw [← Finset.sum_filter]
+    have : (Finset.Icc 1 M).filter (fun m => m ≤ k) = Finset.Icc 1 k := by
+      ext m; simp; omega
+    rw [this]; rfl
+  have hdiff : (Polynomial.X : Polynomial (PowerSeries ℚ)) ^ (k + 1) ∣ ExprF c M J - ExprF c k k := by
+    rw [hsplit, show ExprF c M J = ∑ m ∈ Finset.Icc 1 M, T m J from rfl, ← Finset.sum_sub_distrib]
+    apply Finset.dvd_sum
+    intro m hm
+    simp at hm
+    split_ifs with hmk
+    · exact hX m hm.1 hmk
+    · rw [sub_zero]
+      have : (Polynomial.X : Polynomial (PowerSeries ℚ)) ^ (k + 1) ∣ Polynomial.X ^ m :=
+        pow_dvd_pow _ (by omega)
+      simp only [hT]
+      rw [mul_comm (Polynomial.C _) (Polynomial.X ^ m), mul_assoc, mul_assoc]
+      exact Dvd.dvd.mul_right this _
+  rw [Polynomial.X_pow_dvd_iff] at hdiff
+  have := hdiff k (by omega)
+  rw [Polynomial.coeff_sub, sub_eq_zero] at this
+  exact this
+
+
+theorem map_polyOf {S : Type*} [CommRing S] (π : PowerSeries ℚ →+* S) (d : ℕ → PowerSeries ℚ) (J : ℕ) :
+    (polyOf d J).map π = ∑ j ∈ Finset.range J, Polynomial.C (π (d j)) * Polynomial.X ^ j := by
+  simp [polyOf, Polynomial.map_sum]
+
+theorem map_ExprF {S : Type*} [CommRing S] (π : PowerSeries ℚ →+* S) (c : ℕ → PowerSeries ℚ) (M J : ℕ) :
+    (ExprF c M J).map π = ∑ m ∈ Finset.Icc 1 M,
+      Polynomial.C (π (((m : ℚ)⁻¹) • (1 : PowerSeries ℚ))) * Polynomial.X ^ m *
+        (polyOf (fun j => hdPS (m - 1) (c j)) J).map π *
+          ((polyOf c J).map π - Polynomial.C (π PowerSeries.X)) ^ m := by
+  simp [ExprF, Polynomial.map_sum]
+
+theorem ExprF_agree (c c' : ℕ → PowerSeries ℚ) (k n : ℕ)
+    (h : ∀ j < k, ∀ n' ≤ n + k, PowerSeries.coeff n' (c j) = PowerSeries.coeff n' (c' j)) :
+    PowerSeries.coeff n ((ExprF c k k).coeff k) = PowerSeries.coeff n ((ExprF c' k k).coeff k) := by
+  obtain ⟨I, hI⟩ : ∃ I : Ideal (PowerSeries ℚ), I = Ideal.span {PowerSeries.X ^ (n + 1)} := ⟨_, rfl⟩
+  obtain ⟨π, hπ⟩ : ∃ π : PowerSeries ℚ →+* PowerSeries ℚ ⧸ I, π = Ideal.Quotient.mk I := ⟨_, rfl⟩
+  have key : ∀ f g : PowerSeries ℚ, (∀ n' ≤ n, PowerSeries.coeff n' f = PowerSeries.coeff n' g) →
+      π f = π g := by
+    intro f g hfg
+    rw [hπ]
+    apply Ideal.Quotient.eq.mpr
+    rw [hI, Ideal.mem_span_singleton, PowerSeries.X_pow_dvd_iff]
+    intro m hm
+    rw [map_sub, hfg m (by omega), sub_self]
+  have back : ∀ f g : PowerSeries ℚ, π f = π g → PowerSeries.coeff n f = PowerSeries.coeff n g := by
+    intro f g hfg
+    rw [hπ] at hfg
+    have := Ideal.Quotient.eq.mp hfg
+    rw [hI, Ideal.mem_span_singleton, PowerSeries.X_pow_dvd_iff] at this
+    have := this n (by omega)
+    rw [map_sub, sub_eq_zero] at this
+    exact this
+  have hc : ∀ j ∈ Finset.range k, π (c j) = π (c' j) :=
+    fun j hj => key _ _ (fun n' hn' => h j (Finset.mem_range.mp hj) n' (by omega))
+  have hhd : ∀ m ∈ Finset.Icc 1 k, ∀ j ∈ Finset.range k,
+      π (hdPS (m - 1) (c j)) = π (hdPS (m - 1) (c' j)) := by
+    intro m hm j hj
+    simp at hm
+    apply key
+    intro n' hn'
+    rw [coeff_hdPS, coeff_hdPS, h j (Finset.mem_range.mp hj) _ (by omega)]
+  have hmap : (ExprF c k k).map π = (ExprF c' k k).map π := by
+    rw [map_ExprF, map_ExprF]
+    refine Finset.sum_congr rfl (fun m hm => ?_)
+    have e1 : (polyOf (fun j => hdPS (m - 1) (c j)) k).map π =
+        (polyOf (fun j => hdPS (m - 1) (c' j)) k).map π := by
+      rw [map_polyOf, map_polyOf]
+      exact Finset.sum_congr rfl (fun j hj => by rw [hhd m hm j hj])
+    have e2 : (polyOf c k).map π = (polyOf c' k).map π := by
+      rw [map_polyOf, map_polyOf]
+      exact Finset.sum_congr rfl (fun j hj => by rw [hc j hj])
+    rw [e1, e2]
+  have := congrArg (fun P => P.coeff k) hmap
+  simp only [Polynomial.coeff_map] at this
+  exact back _ _ this
+
+theorem polyOf_of_natDegree (p : Polynomial (PowerSeries ℚ)) (J : ℕ) (hJ : p.natDegree < J) :
+    p = polyOf (fun j => p.coeff j) J := by
+  unfold polyOf
+  conv_lhs => rw [p.as_sum_range' J hJ]
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  rw [Polynomial.C_mul_X_pow_eq_monomial]
+
+theorem coeff_polyOf (d : ℕ → PowerSeries ℚ) (J j : ℕ) :
+    (polyOf d J).coeff j = if j < J then d j else 0 := by
+  unfold polyOf
+  rw [Polynomial.finsetSum_coeff]
+  simp only [Polynomial.coeff_C_mul_X_pow]
+  split_ifs with hj
+  · rw [Finset.sum_eq_single j]
+    · simp
+    · intro b _ hb; rw [if_neg (Ne.symm hb)]
+    · intro h; exact absurd (Finset.mem_range.mpr hj) h
+  · apply Finset.sum_eq_zero
+    intro b hb
+    rw [if_neg]
+    intro h; rw [h] at hj; exact hj (Finset.mem_range.mp hb)
+
+theorem coeff_integPS (f : PowerSeries ℚ) (n : ℕ) :
+    PowerSeries.coeff n (integPS f) = if n = 0 then 0 else PowerSeries.coeff (n - 1) f / n := by
+  simp [integPS]
+
 theorem L3c_column (k : ℕ) :
     col k = (if k = 0 then PowerSeries.X else 0) + integPS (col k) + Rfam col k := by
-  sorry
+  ext n
+  set i := n + k with hi
+  set c : ℕ → PowerSeries ℚ := fun j => (Φ (iter i)).coeff j with hc
+  have hagree : ∀ j, ∀ n' ≤ i, PowerSeries.coeff n' (c j) = PowerSeries.coeff n' (col j) := by
+    intro j n' hn'
+    simp only [hc, Φ_coeff, col, a, PowerSeries.coeff_mk, L2_stable i n' hn']
+  set N := max k (integ (iter i)).natDegree with hN
+  set J := max k ((Φ (iter i)).natDegree + 1) with hJ
+  have hL3b := L3b_iter_taylor i N (le_max_right _ _)
+  have hA : Φ (iter i) = polyOf c J := polyOf_of_natDegree _ J (by omega)
+  have hHD : ∀ m ∈ Finset.Icc 1 N, Φ (Polynomial.hasseDeriv m (integ (iter i))) =
+      Polynomial.C (((m : ℚ)⁻¹) • (1 : PowerSeries ℚ)) * polyOf (fun j => hdPS (m - 1) (c j)) J := by
+    intro m hm
+    simp at hm
+    ext1 j
+    rw [Φ_hasse, Φ_integ, hdPS_integ m hm.1, Polynomial.coeff_C_mul, coeff_polyOf, smul_one_mul]
+    split_ifs with hjJ
+    · rfl
+    · have : (Φ (iter i)).coeff j = 0 := Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
+      rw [this, hdPS_zero, smul_zero]
+  have hE : Φ (∑ m ∈ Finset.Icc 1 N, Polynomial.hasseDeriv m (integ (iter i)) *
+      (Polynomial.C Polynomial.X * (iter i - Polynomial.X)) ^ m) = ExprF c N J := by
+    rw [map_sum, ExprF]
+    refine Finset.sum_congr rfl (fun m hm => ?_)
+    rw [map_mul, map_pow, map_mul, map_sub, Φ_CX, Φ_X, hHD m hm, hA, mul_pow]
+    ring
+  have e := congrArg (fun p => PowerSeries.coeff n ((Φ p).coeff k)) hL3b
+  rw [Φ_coeff, L2_stable (i + 1) n (by omega), map_add, map_add, hE, Φ_X,
+    Polynomial.coeff_add, Polynomial.coeff_add, map_add, map_add, Φ_integ, Polynomial.coeff_C,
+    ExprF_trunc c k N J (le_max_left _ _) (le_max_left _ _),
+    ExprF_agree c col k n (fun j _ n' hn' => hagree j n' (by omega))] at e
+  rw [map_add, map_add, Rfam_eq]
+  have hl : PowerSeries.coeff n (col k) = (((iter n).coeff n).coeff k) := by
+    simp [col, a]
+  rw [hl, e]
+  congr 1
+  congr 1
+  rw [coeff_integPS, coeff_integPS]
+  split_ifs with hn0
+  · rfl
+  · rw [hagree k (n - 1) (by omega)]
 
-/-- L3d: the formal integral is a right inverse of the derivative. -/
 theorem L3d_deriv_integ (f : PowerSeries ℚ) : PowerSeries.derivative ℚ (integPS f) = f := by
-  sorry
+  ext n
+  rw [PowerSeries.coeff_derivative, coeff_integPS, if_neg (Nat.succ_ne_zero n), Nat.add_sub_cancel]
+  push_cast
+  field_simp
 
-/-- L3 (column ODE). -/
 theorem L3_ode (k : ℕ) :
     PowerSeries.derivative ℚ (col k) =
         PowerSeries.C (if k = 0 then (1 : ℚ) else 0) + col k +
           PowerSeries.derivative ℚ (Rfam col k) ∧
       PowerSeries.constantCoeff (col k) = 0 := by
-  sorry
+  constructor
+  · conv_lhs => rw [L3c_column k]
+    rw [map_add, map_add, L3d_deriv_integ]
+    congr 2
+    split_ifs
+    · rw [PowerSeries.derivative_X, map_one]
+    · rw [map_zero, map_zero]
+  · rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]
+    simp only [col, PowerSeries.coeff_mk]
+    exact L1_support 0 k (Nat.zero_le k)
 
-/-- L4 (uniqueness for the ODE `f' = c + f + h'`, `f(0) = 0`). -/
 theorem L4_unique (c : ℚ) (f g h : PowerSeries ℚ)
     (hf : PowerSeries.derivative ℚ f = PowerSeries.C c + f + PowerSeries.derivative ℚ h)
     (hg : PowerSeries.derivative ℚ g = PowerSeries.C c + g + PowerSeries.derivative ℚ h)
     (hf0 : PowerSeries.constantCoeff f = 0) (hg0 : PowerSeries.constantCoeff g = 0) : f = g := by
-  sorry
+  have hd : PowerSeries.derivative ℚ (f - g) = f - g := by
+    rw [map_sub, hf, hg]; ring
+  have key : ∀ n, PowerSeries.coeff n (f - g) = 0 := by
+    intro n
+    induction n with
+    | zero => rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, map_sub, hf0, hg0, sub_zero]
+    | succ n ih =>
+      have e := congrArg (PowerSeries.coeff n) hd
+      rw [PowerSeries.coeff_derivative, ih] at e
+      have hn : ((n : ℚ) + 1) ≠ 0 := by positivity
+      exact (mul_eq_zero.mp e).resolve_right hn
+  exact sub_eq_zero.mp (PowerSeries.ext (fun n => by rw [key n, map_zero]))
 
 /-! ## Group B: evaluation of formal exponential polynomials -/
 
